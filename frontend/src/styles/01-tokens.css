@@ -1,0 +1,136 @@
+/*
+ * Tokens de diseno (PLANIFICACION 7.2). Direccion V4 «Despacho» (docs/diseno/DIRECCION-V4.md):
+ * papel marfil, tinta azul marino, filetes y sello en dorado viejo. Tema unico claro (sin modo oscuro).
+ * Los pares de texto se validan con scripts/contraste.mjs (>= 4,5:1); el dorado #a8832f es solo decorativo.
+ */
+@layer tokens {
+  :root {
+    color-scheme: light;
+
+    /* color: papel, hoja y tinta */
+    --c-bg: #f7f4ec; /* papel */
+    --c-bg-deep: #f0eadd; /* hundido */
+    --c-surface-1: #fffdf8; /* hoja (tarjetas) */
+    --c-surface-2: #f0eadd; /* hundido / hover */
+    --c-surface-3: #ebe4d3; /* pulsado, pista de controles */
+    --c-marino: #13284a; /* valores fijos para las zonas marino (barra lateral, bandas) */
+    --c-marfil: #f7f4ec;
+    --c-primary: #13284a; /* marino */
+    --c-primary-hover: #0c1c36;
+    --c-primary-active: #253857; /* ítem activo sobre marino */
+    --c-on-primary: #f7f4ec; /* marfil sobre marino */
+    --c-on-primary-2: #c8cedc; /* marfil atenuado sobre marino */
+    --c-text: #1a2233; /* tinta */
+    --c-text-2: #475066;
+    --c-text-3: #6a665c;
+    --c-gold: #a8832f; /* dorado viejo: SOLO decorativo (filetes, bordes de sello, activo) */
+    --c-gold-ink: #76591b; /* dorado tinta: texto dorado */
+    --c-border: #ddd5c3; /* línea */
+    --c-border-strong: #c4b897; /* línea fuerte (decorativa) */
+    --c-border-input: #857d63; /* borde de campos: >= 3:1 sobre la hoja (WCAG 1.4.11) */
+    --c-success: #2f6b4a;
+    --c-warning: #8a5a00;
+    --c-danger: #9b2c2c;
+    --c-info: #2b4a7a;
+    --c-neutral: #475066;
+
+    /* velos y capas (planos, sin cristal) */
+    --veil: rgb(247 244 236 / 0.94);
+    --scrim: rgb(26 34 51 / 0.5);
+    --lp-panel: var(--c-surface-1);
+    --lp-panel-solid: var(--c-surface-1);
+    --lp-hundido: var(--c-surface-2);
+    --lp-sombra: rgb(60 45 20 / 0.18);
+
+    /* tipografia */
+    --font-sans:
+      'Open Sauce One', 'Open Sauce Fallback', 'Segoe UI Variable Text', system-ui, -apple-system,
+      'Helvetica Neue', arial, sans-serif;
+    --font-serif: 'Newsreader', 'Iowan Old Style', georgia, serif; /* titulares, direccion V3 */
+    --sello-giro: -1.5deg;
+    --fs-display: clamp(2.5rem, 1.1rem + 5.8vw, 5.25rem);
+    --fs-h1: clamp(2rem, 1.2rem + 3.6vw, 3.75rem);
+    --fs-h2: clamp(1.625rem, 1.1rem + 2.2vw, 2.75rem);
+    --fs-h3: clamp(1.25rem, 1.05rem + 0.9vw, 1.625rem);
+    --fs-lead: clamp(1.0625rem, 0.98rem + 0.4vw, 1.3125rem);
+    --fs-body: 1rem;
+    --fs-small: 0.875rem;
+    --fs-caption: 0.75rem;
+    --fs-min: 0.75rem; /* suelo de legibilidad: nada por debajo de 12 px (S6-UI H-07) */
+    --lh-tight: 1.06;
+    --lh-snug: 1.3;
+    --lh-body: 1.6;
+    --tracking-title: -0.02em;
+    --tracking-label: 0.08em;
+
+    /* espacio (base 4) */
+    --s-1: 0.25rem;
+    --s-2: 0.5rem;
+    --s-3: 0.75rem;
+    --s-4: 1rem;
+    --s-5: 1.5rem;
+    --s-6: 2rem;
+    --s-7: 3rem;
+    --s-8: 4.5rem;
+    --s-9: 7rem;
+    --section-y: clamp(3.75rem, 2.5rem + 5vw, 7rem);
+    --fs-hero: clamp(2.5rem, 1.35rem + 4.3vw, 4.5rem);
+    --gutter: clamp(1rem, 0.4rem + 3vw, 3rem);
+    --container: 1200px;
+
+    /* radios */
+    --r-sm: 4px;
+    --r-md: 6px;
+    --r-lg: 8px;
+    --r-xl: 12px;
+    --r-pill: 999px;
+
+    /* sombras cálidas, muy suaves */
+    --shadow-card: 0 1px 2px rgb(60 45 20 / 0.06), 0 4px 14px -6px rgb(60 45 20 / 0.06);
+    --shadow-pop: 0 14px 36px -10px rgb(60 45 20 / 0.2), 0 0 0 1px var(--c-border);
+    --ring: 0 0 0 2px var(--c-bg), 0 0 0 4px var(--c-primary);
+
+    /* movimiento */
+    --dur-1: 120ms;
+    --dur-2: 200ms;
+    --dur-3: 320ms;
+    --dur-4: 600ms;
+    --dur-5: 900ms;
+    --dur-6: 1400ms;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    --ease-spring: linear(0, 0.28 8%, 0.72 20%, 1.04 32%, 1.06 40%, 0.99 56%, 1 100%);
+
+    /* z-index (capas sistemicas) */
+    --z-base: 0;
+    --z-sticky: 20;
+    --z-nav: 40;
+    --z-sheet: 60;
+    --z-dialog: 70;
+    --z-toast: 90;
+
+    /* safe-area */
+    --safe-t: env(safe-area-inset-top, 0px);
+    --safe-b: env(safe-area-inset-bottom, 0px);
+    --safe-l: env(safe-area-inset-left, 0px);
+    --safe-r: env(safe-area-inset-right, 0px);
+    --bottom-nav-h: calc(64px + var(--safe-b));
+    --header-h: 64px;
+    --sidebar-w: 256px;
+  }
+
+  @media (prefers-contrast: more) {
+    :root {
+      --c-border: #b3a882;
+      --c-border-strong: #857d63;
+      --c-text-3: #475066;
+    }
+  }
+}
+
+@property --p {
+  syntax: '<number>';
+  initial-value: 0;
+  inherits: true;
+}

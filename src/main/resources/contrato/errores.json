@@ -1,0 +1,1513 @@
+{
+ "codigos": {
+  "ABOGADO_PODER_INVALIDO": [
+   422
+  ],
+  "ACTUACION_INCOHERENTE": [
+   422
+  ],
+  "ACTUACION_NO_RESPONSABLE": [
+   403
+  ],
+  "ADJUNTO_INCOHERENTE": [
+   422
+  ],
+  "ADJUNTO_INMUTABLE": [
+   409
+  ],
+  "ADJUNTO_NO_PENDIENTE": [
+   409
+  ],
+  "ADJUNTO_RETIRADO": [
+   409
+  ],
+  "ADJUNTO_TRANSICION_INVALIDA": [
+   409
+  ],
+  "ADJUNTO_VENCIDO": [
+   409
+  ],
+  "APROBACION_BLOQUEADA": [
+   409
+  ],
+  "ARCHIVO_DEMASIADO_GRANDE": [
+   413
+  ],
+  "ARCHIVO_NO_DISPONIBLE": [
+   409
+  ],
+  "ARCHIVO_RECHAZADO": [
+   422
+  ],
+  "ARCHIVO_REQUERIDO": [
+   422
+  ],
+  "ARCHIVO_VACIO": [
+   422
+  ],
+  "ASIGNACION_SIN_MOTIVO": [
+   422
+  ],
+  "ASISTENTE_INVALIDO": [
+   422
+  ],
+  "AUTOAPROBACION_PROHIBIDA": [
+   403
+  ],
+  "AUTODESACTIVACION_PROHIBIDA": [
+   409
+  ],
+  "AUTORIZACION_INMUTABLE": [
+   409
+  ],
+  "AUTORIZACION_YA_REVOCADA": [
+   409
+  ],
+  "AUTORRESTABLECIMIENTO_PROHIBIDO": [
+   409
+  ],
+  "AVISO_DESACTUALIZADO": [
+   409
+  ],
+  "CAMPOS_EXIGIDOS_FALTANTES": [
+   422
+  ],
+  "CATALOGO_CONTENIDO_INVALIDO": [
+   422
+  ],
+  "CATALOGO_FUENTE_REQUERIDA": [
+   422
+  ],
+  "CATALOGO_INMUTABLE": [
+   409
+  ],
+  "CATALOGO_NO_PUBLICADA": [
+   409
+  ],
+  "CATALOGO_VACIO": [
+   422
+  ],
+  "CIERRE_SIN_RESOLUCION": [
+   409
+  ],
+  "CITA_ANTERIOR": [
+   422
+  ],
+  "CLAVE_ACTUAL_INCORRECTA": [
+   422
+  ],
+  "CLAVE_DEBIL": [
+   422
+  ],
+  "CLIENTE_ARCHIVADO": [
+   409
+  ],
+  "CLIENTE_CON_EXPEDIENTES_ABIERTOS": [
+   409
+  ],
+  "CLIENTE_INVALIDO": [
+   422
+  ],
+  "CODIGO_INCORRECTO": [
+   422
+  ],
+  "CONFIRMACION_REQUERIDA": [
+   422
+  ],
+  "CONFLICTO_REVISION": [
+   409
+  ],
+  "CONSULTA_DESACTUALIZADA": [
+   409
+  ],
+  "CONSULTA_EN_CURSO": [
+   409
+  ],
+  "CONSULTA_INCOHERENTE": [
+   422
+  ],
+  "CONSULTA_INMUTABLE": [
+   409
+  ],
+  "CONSULTA_NO_VIGENTE": [
+   409
+  ],
+  "CONSULTA_TRANSICION_INVALIDA": [
+   409
+  ],
+  "CREDENCIALES_INVALIDAS": [
+   401
+  ],
+  "CSRF_INVALIDO": [
+   403
+  ],
+  "CUERPO_INVALIDO": [
+   400
+  ],
+  "DATOS_INVALIDOS": [
+   422
+  ],
+  "DATOS_PERSONALES": [
+   422
+  ],
+  "DECISION_INCOHERENTE": [
+   422
+  ],
+  "DELEGACION_EXISTENTE": [
+   409
+  ],
+  "DELEGACION_INVALIDA": [
+   422
+  ],
+  "DELEGACION_YA_REVOCADA": [
+   409
+  ],
+  "DOCUMENTO_DE_OTRO_CLIENTE": [
+   422
+  ],
+  "DOCUMENTO_DUPLICADO": [
+   409
+  ],
+  "DOCUMENTO_EN_USO": [
+   409
+  ],
+  "DOCUMENTO_ESTADO_INVALIDO": [
+   409
+  ],
+  "DOCUMENTO_INCOHERENTE": [
+   422
+  ],
+  "DOCUMENTO_INMUTABLE": [
+   409
+  ],
+  "DOCUMENTO_NO_DISPONIBLE": [
+   409
+  ],
+  "DOCUMENTO_NO_EN_CUARENTENA": [
+   409
+  ],
+  "DOCUMENTO_OTRO_CLIENTE": [
+   422
+  ],
+  "DOCUMENTO_VENCIDO": [
+   422
+  ],
+  "DUPLICADO": [
+   409
+  ],
+  "EMAIL_NO_DISPONIBLE": [
+   409
+  ],
+  "ENLACE_INVALIDO": [
+   400
+  ],
+  "ENTIDAD_INVALIDA": [
+   422
+  ],
+  "ERROR_INTERNO": [
+   500
+  ],
+  "ESTADO_INVALIDO": [
+   422
+  ],
+  "EXPEDIENTE_CERRADO": [
+   409
+  ],
+  "EXPEDIENTE_NO_LISTO": [
+   409
+  ],
+  "EXTENSION_ENGANOSA": [
+   422
+  ],
+  "FECHA_ANTERIOR": [
+   422
+  ],
+  "FECHA_FUERA_DE_ORDEN": [
+   409
+  ],
+  "FECHA_FUTURA": [
+   422
+  ],
+  "FECHA_PASADA": [
+   422
+  ],
+  "IDEMPOTENCIA_CONFLICTO": [
+   422
+  ],
+  "IDEMPOTENCIA_INVALIDA": [
+   400
+  ],
+  "IDEMPOTENCIA_REQUERIDA": [
+   400
+  ],
+  "IDENTIDAD_DUPLICADA": [
+   409
+  ],
+  "IDONEIDAD_INCOMPLETA": [
+   422
+  ],
+  "IDONEIDAD_SOLO_ABOGADO": [
+   422
+  ],
+  "IDONEIDAD_VENCIDA": [
+   422
+  ],
+  "INCIDENTE_CERRADO": [
+   409
+  ],
+  "INTENTOS_EXCEDIDOS": [
+   429
+  ],
+  "INVITACION_INVALIDA": [
+   404
+  ],
+  "INVITACION_NO_PENDIENTE": [
+   409
+  ],
+  "INVITACION_PENDIENTE": [
+   409
+  ],
+  "LEGITIMACION_NO_VERIFICADA": [
+   422
+  ],
+  "LIMITE_EXCEDIDO": [
+   429
+  ],
+  "LIMITE_PROVEEDOR": [
+   429
+  ],
+  "MEDIDAS_REQUERIDAS": [
+   422
+  ],
+  "METODO_NO_PERMITIDO": [
+   405
+  ],
+  "MODALIDAD_INVALIDA": [
+   422
+  ],
+  "MODALIDAD_NO_CREABLE": [
+   409
+  ],
+  "MOTIVO_REQUERIDO": [
+   422
+  ],
+  "MUESTRA_REQUERIDA": [
+   422
+  ],
+  "MULTIPART_INVALIDO": [
+   400
+  ],
+  "NO_AUTENTICADO": [
+   401
+  ],
+  "NO_ENCONTRADO": [
+   404
+  ],
+  "PAQUETE_DEMASIADO_GRANDE": [
+   413
+  ],
+  "PARAMETRO_INVALIDO": [
+   400
+  ],
+  "PASAPORTE_INVALIDO": [
+   422
+  ],
+  "PDF_DEMASIADAS_PAGINAS": [
+   422
+  ],
+  "PDF_ILEGIBLE": [
+   422
+  ],
+  "PDF_PROTEGIDO": [
+   422
+  ],
+  "PDF_SIN_PAGINAS": [
+   422
+  ],
+  "PDF_VACIO": [
+   422
+  ],
+  "PERIODO_EXCESIVO": [
+   422
+  ],
+  "PERIODO_INVALIDO": [
+   422
+  ],
+  "PLAZO_REQUERIDO": [
+   422
+  ],
+  "PODER_INMUTABLE": [
+   409
+  ],
+  "PODER_NO_EDITABLE": [
+   409
+  ],
+  "PODER_NO_PENDIENTE": [
+   409
+  ],
+  "PODER_NO_REVOCABLE": [
+   409
+  ],
+  "PODER_NO_VIGENTE": [
+   403
+  ],
+  "PODER_REVISOR_NO_INDEPENDIENTE": [
+   422
+  ],
+  "PODER_SIN_DECISION": [
+   409
+  ],
+  "PODER_SIN_SOPORTE": [
+   422
+  ],
+  "PODER_TRANSICION_INVALIDA": [
+   409
+  ],
+  "PODER_VENCIDO": [
+   422
+  ],
+  "POLITICA_CAMBIADA": [
+   409
+  ],
+  "PRACTICA_INDIVIDUAL_UN_ABOGADO": [
+   422
+  ],
+  "PROHIBIDO": [
+   403
+  ],
+  "REINTENTOS_AGOTADOS": [
+   409
+  ],
+  "REMISION_INCOMPLETA": [
+   422
+  ],
+  "REQUISITO_NO_APLICA": [
+   409
+  ],
+  "REQUISITO_NO_DOCUMENTAL": [
+   422
+  ],
+  "REQUISITO_YA_TIENE_ADJUNTO": [
+   409
+  ],
+  "RESPONSABLE_ES_REVISOR": [
+   409
+  ],
+  "RESPONSABLE_INVALIDO": [
+   422
+  ],
+  "RESPONSABLE_NO_ABOGADO": [
+   422
+  ],
+  "RETIRO_VERSION_REMITIDA": [
+   409
+  ],
+  "REVISION_INVALIDA": [
+   422
+  ],
+  "REVISION_REQUERIDA": [
+   422
+  ],
+  "REVISOR_INVALIDO": [
+   422
+  ],
+  "REVISOR_NO_ASIGNADO": [
+   403,
+   409,
+   422
+  ],
+  "REVISOR_NO_INDEPENDIENTE": [
+   422
+  ],
+  "ROLES_INVALIDOS": [
+   422
+  ],
+  "RUEX_DUPLICADO": [
+   409
+  ],
+  "SEGUIMIENTO_TRANSICION_INVALIDA": [
+   409
+  ],
+  "SIN_AUTORIZACION_CONSULTA": [
+   409
+  ],
+  "SIN_CAMBIO": [
+   422
+  ],
+  "SIN_CAMBIOS": [
+   422
+  ],
+  "SIN_CONTENIDO": [
+   409
+  ],
+  "SIN_ENROLAMIENTO": [
+   409
+  ],
+  "SIN_PRESENTACION": [
+   409
+  ],
+  "SOLICITUD_CERRADA": [
+   409
+  ],
+  "SOLICITUD_EN_CURSO": [
+   409
+  ],
+  "SOLICITUD_NO_RECIBIDA": [
+   409
+  ],
+  "SUBSANACION_NO_APLICA": [
+   409
+  ],
+  "TIPO_DOCUMENTO_INVALIDO": [
+   422
+  ],
+  "TIPO_DOCUMENTO_NO_COINCIDE": [
+   422
+  ],
+  "TIPO_NO_ADMITIDO": [
+   415,
+   422
+  ],
+  "TITULAR_INVALIDO": [
+   422
+  ],
+  "TITULAR_SIN_IDONEIDAD": [
+   422
+  ],
+  "TRANSICION_INVALIDA": [
+   409,
+   422
+  ],
+  "ULTIMO_ADMINISTRADOR": [
+   409
+  ],
+  "VALIDACION": [
+   422
+  ],
+  "VERSION_INMUTABLE": [
+   409
+  ],
+  "VERSION_NO_EDITABLE": [
+   409
+  ],
+  "VERSION_NO_REMITIDA": [
+   409
+  ],
+  "VIGENCIA_INVALIDA": [
+   422
+  ],
+  "VIGENCIA_PASADA": [
+   422
+  ],
+  "VIGENCIA_REQUERIDA": [
+   422
+  ],
+  "VINCULO_ENTRE_BUFETES": [
+   422
+  ],
+  "YA_PRESENTADO": [
+   409
+  ]
+ },
+ "operaciones": {
+  "AjustesAlertasController#obtener": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "AjustesAlertasController#actualizar": [
+   "CONFLICTO_REVISION:409",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "REVISION_INVALIDA:422",
+   "REVISION_REQUERIDA:422"
+  ],
+  "AuditoriaController#listar": [],
+  "AuditoriaController#permisos": [],
+  "AuditoriaController#verificarCadena": [
+   "NO_AUTENTICADO:401"
+  ],
+  "AuthController#csrf": [],
+  "AuthController#login": [
+   "CREDENCIALES_INVALIDAS:401",
+   "INTENTOS_EXCEDIDOS:429"
+  ],
+  "AuthController#logout": [
+   "NO_AUTENTICADO:401"
+  ],
+  "AuthController#sesion": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "AuthController#listarSesiones": [
+   "NO_AUTENTICADO:401"
+  ],
+  "AuthController#cerrarSesion": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "AuthController#cambiarClave": [
+   "CLAVE_ACTUAL_INCORRECTA:422",
+   "CLAVE_DEBIL:422",
+   "NO_AUTENTICADO:401"
+  ],
+  "AuthController#solicitarRecuperacion": [],
+  "AuthController#restablecer": [
+   "CLAVE_DEBIL:422",
+   "ENLACE_INVALIDO:400"
+  ],
+  "AutorizacionConsultaController#registrar": [
+   "AVISO_DESACTUALIZADO:409",
+   "CLIENTE_ARCHIVADO:409",
+   "CONFIRMACION_REQUERIDA:422",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PROHIBIDO:403",
+   "VALIDACION:422",
+   "VIGENCIA_PASADA:422"
+  ],
+  "AutorizacionConsultaController#deCliente": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "AutorizacionConsultaController#revocar": [
+   "AUTORIZACION_YA_REVOCADA:409",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PROHIBIDO:403"
+  ],
+  "AutorizacionConsultaController#avisoVigente": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "BufeteController#obtener": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "BufeteController#actualizar": [
+   "CONFLICTO_REVISION:409",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "CarteraAdminController#listar": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "CatalogoController#modalidades": [
+   "NO_AUTENTICADO:401"
+  ],
+  "CatalogoController#detalle": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "CatalogoController#versiones": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "CatalogoController#formulario": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "CatalogoController#nacionalidades": [
+   "NO_AUTENTICADO:401"
+  ],
+  "CatalogoController#tiposDocumento": [
+   "NO_AUTENTICADO:401"
+  ],
+  "CatalogoProveedorController#crear": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PROHIBIDO:403"
+  ],
+  "CatalogoProveedorController#editar": [
+   "CATALOGO_CONTENIDO_INVALIDO:422",
+   "CATALOGO_INMUTABLE:409",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PROHIBIDO:403"
+  ],
+  "CatalogoProveedorController#publicar": [
+   "CATALOGO_FUENTE_REQUERIDA:422",
+   "CATALOGO_INMUTABLE:409",
+   "CATALOGO_VACIO:422",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PROHIBIDO:403"
+  ],
+  "CatalogoProveedorController#retirar": [
+   "CATALOGO_NO_PUBLICADA:409",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PROHIBIDO:403"
+  ],
+  "CatalogoProveedorController#cambios": [
+   "NO_ENCONTRADO:404"
+  ],
+  "ClienteController#crear": [
+   "IDENTIDAD_DUPLICADA:409",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PROHIBIDO:403",
+   "RUEX_DUPLICADO:409",
+   "TITULAR_INVALIDO:422",
+   "TITULAR_SIN_IDONEIDAD:422",
+   "VALIDACION:422"
+  ],
+  "ClienteController#listar": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PROHIBIDO:403"
+  ],
+  "ClienteController#duplicado": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PROHIBIDO:403",
+   "VALIDACION:422"
+  ],
+  "ClienteController#ficha": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "ClienteController#actualizar": [
+   "CLIENTE_ARCHIVADO:409",
+   "CONFLICTO_REVISION:409",
+   "IDENTIDAD_DUPLICADA:409",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PROHIBIDO:403",
+   "REVISION_INVALIDA:422",
+   "REVISION_REQUERIDA:422",
+   "RUEX_DUPLICADO:409",
+   "VALIDACION:422"
+  ],
+  "ClienteController#ruex": [
+   "CLIENTE_ARCHIVADO:409",
+   "CONFLICTO_REVISION:409",
+   "IDENTIDAD_DUPLICADA:409",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PROHIBIDO:403",
+   "REVISION_INVALIDA:422",
+   "REVISION_REQUERIDA:422",
+   "RUEX_DUPLICADO:409",
+   "VALIDACION:422"
+  ],
+  "ClienteController#titular": [
+   "CONFLICTO_REVISION:409",
+   "MOTIVO_REQUERIDO:422",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "REVISION_INVALIDA:422",
+   "REVISION_REQUERIDA:422",
+   "SIN_CAMBIO:422",
+   "TITULAR_INVALIDO:422",
+   "TITULAR_SIN_IDONEIDAD:422"
+  ],
+  "ClienteController#titularidad": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "ClienteController#archivar": [
+   "CLIENTE_CON_EXPEDIENTES_ABIERTOS:409",
+   "CONFLICTO_REVISION:409",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PROHIBIDO:403",
+   "REVISION_INVALIDA:422",
+   "REVISION_REQUERIDA:422"
+  ],
+  "ClienteController#reactivar": [
+   "CONFLICTO_REVISION:409",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PROHIBIDO:403",
+   "REVISION_INVALIDA:422",
+   "REVISION_REQUERIDA:422"
+  ],
+  "ClienteController#delegar": [
+   "ASISTENTE_INVALIDO:422",
+   "CLIENTE_ARCHIVADO:409",
+   "DELEGACION_EXISTENTE:409",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PROHIBIDO:403",
+   "VALIDACION:422"
+  ],
+  "ClienteController#delegaciones": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PROHIBIDO:403"
+  ],
+  "ClienteController#revocar": [
+   "DELEGACION_YA_REVOCADA:409",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PROHIBIDO:403"
+  ],
+  "DocumentoController#subir": [
+   "ARCHIVO_DEMASIADO_GRANDE:413",
+   "ARCHIVO_VACIO:422",
+   "DOCUMENTO_DUPLICADO:409",
+   "EXPEDIENTE_CERRADO:409",
+   "EXTENSION_ENGANOSA:422",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PDF_DEMASIADAS_PAGINAS:422",
+   "PDF_ILEGIBLE:422",
+   "PDF_PROTEGIDO:422",
+   "PDF_SIN_PAGINAS:422",
+   "PDF_VACIO:422",
+   "PROHIBIDO:403",
+   "REQUISITO_NO_APLICA:409",
+   "REQUISITO_NO_DOCUMENTAL:422",
+   "REQUISITO_YA_TIENE_ADJUNTO:409",
+   "TIPO_NO_ADMITIDO:422",
+   "VALIDACION:422",
+   "VERSION_NO_EDITABLE:409"
+  ],
+  "DocumentoController#descargar": [
+   "ARCHIVO_NO_DISPONIBLE:409",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "DocumentoController#descargarDocumento": [
+   "ARCHIVO_NO_DISPONIBLE:409",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "DocumentoController#reemplazar": [
+   "ADJUNTO_RETIRADO:409",
+   "ARCHIVO_DEMASIADO_GRANDE:413",
+   "ARCHIVO_VACIO:422",
+   "DOCUMENTO_DUPLICADO:409",
+   "EXPEDIENTE_CERRADO:409",
+   "EXTENSION_ENGANOSA:422",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PDF_DEMASIADAS_PAGINAS:422",
+   "PDF_ILEGIBLE:422",
+   "PDF_PROTEGIDO:422",
+   "PDF_SIN_PAGINAS:422",
+   "PDF_VACIO:422",
+   "PROHIBIDO:403",
+   "REQUISITO_NO_APLICA:409",
+   "REQUISITO_NO_DOCUMENTAL:422",
+   "TIPO_NO_ADMITIDO:422",
+   "VALIDACION:422",
+   "VERSION_NO_EDITABLE:409"
+  ],
+  "DocumentoController#retirar": [
+   "ADJUNTO_RETIRADO:409",
+   "EXPEDIENTE_CERRADO:409",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PROHIBIDO:403",
+   "RETIRO_VERSION_REMITIDA:409",
+   "VERSION_NO_EDITABLE:409"
+  ],
+  "DocumentoController#adjuntos": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "DocumentoController#reutilizar": [
+   "DOCUMENTO_DE_OTRO_CLIENTE:422",
+   "DOCUMENTO_DUPLICADO:409",
+   "DOCUMENTO_NO_DISPONIBLE:409",
+   "DOCUMENTO_VENCIDO:422",
+   "EXPEDIENTE_CERRADO:409",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PROHIBIDO:403",
+   "REQUISITO_NO_APLICA:409",
+   "REQUISITO_NO_DOCUMENTAL:422",
+   "REQUISITO_YA_TIENE_ADJUNTO:409",
+   "TIPO_DOCUMENTO_NO_COINCIDE:422",
+   "VERSION_NO_EDITABLE:409",
+   "VIGENCIA_REQUERIDA:422"
+  ],
+  "DocumentoController#paquete": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PAQUETE_DEMASIADO_GRANDE:413"
+  ],
+  "DocumentoController#deCliente": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "DocumentoController#subirACliente": [
+   "ARCHIVO_DEMASIADO_GRANDE:413",
+   "ARCHIVO_VACIO:422",
+   "EXTENSION_ENGANOSA:422",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PDF_DEMASIADAS_PAGINAS:422",
+   "PDF_ILEGIBLE:422",
+   "PDF_PROTEGIDO:422",
+   "PDF_SIN_PAGINAS:422",
+   "PDF_VACIO:422",
+   "PROHIBIDO:403",
+   "TIPO_DOCUMENTO_INVALIDO:422",
+   "TIPO_NO_ADMITIDO:422",
+   "VALIDACION:422"
+  ],
+  "DocumentoController#catalogar": [
+   "DOCUMENTO_EN_USO:409",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PROHIBIDO:403",
+   "TIPO_DOCUMENTO_INVALIDO:422",
+   "VALIDACION:422"
+  ],
+  "DocumentoController#versiones": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "DocumentoController#historial": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PROHIBIDO:403"
+  ],
+  "DocumentoController#limites": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "DocumentoController#cuarentena": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "DocumentoController#reanalizar": [
+   "DOCUMENTO_NO_EN_CUARENTENA:409",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "SIN_CONTENIDO:409"
+  ],
+  "DosFactoresController#enrolar": [
+   "NO_AUTENTICADO:401"
+  ],
+  "DosFactoresController#activar": [
+   "CODIGO_INCORRECTO:422",
+   "INTENTOS_EXCEDIDOS:429",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "SIN_ENROLAMIENTO:409"
+  ],
+  "DosFactoresController#verificar": [
+   "CODIGO_INCORRECTO:422",
+   "INTENTOS_EXCEDIDOS:429",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "DosFactoresController#recuperar": [
+   "CODIGO_INCORRECTO:422",
+   "INTENTOS_EXCEDIDOS:429",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "DosFactoresController#cancelar": [],
+  "DosFactoresController#codigos": [
+   "CODIGO_INCORRECTO:422",
+   "INTENTOS_EXCEDIDOS:429",
+   "NO_AUTENTICADO:401"
+  ],
+  "DosFactoresController#prepararCambio": [
+   "CODIGO_INCORRECTO:422",
+   "INTENTOS_EXCEDIDOS:429",
+   "NO_AUTENTICADO:401"
+  ],
+  "DosFactoresController#confirmarCambio": [
+   "CODIGO_INCORRECTO:422",
+   "INTENTOS_EXCEDIDOS:429",
+   "NO_AUTENTICADO:401",
+   "SIN_ENROLAMIENTO:409"
+  ],
+  "EquipoController#listar": [
+   "NO_AUTENTICADO:401"
+  ],
+  "EquipoController#invitar": [
+   "EMAIL_NO_DISPONIBLE:409",
+   "INVITACION_PENDIENTE:409",
+   "NO_AUTENTICADO:401",
+   "PRACTICA_INDIVIDUAL_UN_ABOGADO:422",
+   "ROLES_INVALIDOS:422"
+  ],
+  "EquipoController#listarInvitaciones": [
+   "NO_AUTENTICADO:401"
+  ],
+  "EquipoController#revocar": [
+   "INVITACION_NO_PENDIENTE:409",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "EquipoController#desactivar": [
+   "AUTODESACTIVACION_PROHIBIDA:409",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "ULTIMO_ADMINISTRADOR:409"
+  ],
+  "EquipoController#reactivar": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "EquipoController#cambiarRoles": [
+   "CONFLICTO_REVISION:409",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "ROLES_INVALIDOS:422",
+   "ULTIMO_ADMINISTRADOR:409"
+  ],
+  "EquipoController#idoneidad": [
+   "IDONEIDAD_INCOMPLETA:422",
+   "IDONEIDAD_SOLO_ABOGADO:422",
+   "IDONEIDAD_VENCIDA:422",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "EquipoController#matrizPermisos": [
+   "NO_AUTENTICADO:401"
+  ],
+  "EquipoController#casosPendientes": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "EquipoController#selector": [
+   "NO_AUTENTICADO:401"
+  ],
+  "EquipoController#restablecerDosFactores": [
+   "AUTORRESTABLECIMIENTO_PROHIBIDO:409",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "EquipoController#enlaceRecuperacion": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "ExpedienteController#abrir": [
+   "CLIENTE_ARCHIVADO:409",
+   "MODALIDAD_INVALIDA:422",
+   "MODALIDAD_NO_CREABLE:409",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PROHIBIDO:403"
+  ],
+  "ExpedienteController#listar": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PROHIBIDO:403"
+  ],
+  "ExpedienteController#vencidos": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PROHIBIDO:403"
+  ],
+  "ExpedienteController#detalle": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "ExpedienteController#responsable": [
+   "CONFLICTO_REVISION:409",
+   "EXPEDIENTE_CERRADO:409",
+   "MOTIVO_REQUERIDO:422",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "RESPONSABLE_ES_REVISOR:409",
+   "RESPONSABLE_NO_ABOGADO:422",
+   "REVISION_INVALIDA:422",
+   "REVISION_REQUERIDA:422",
+   "SIN_CAMBIO:422"
+  ],
+  "ExpedienteController#revisor": [
+   "CONFLICTO_REVISION:409",
+   "EXPEDIENTE_CERRADO:409",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PROHIBIDO:403",
+   "REVISION_INVALIDA:422",
+   "REVISION_REQUERIDA:422",
+   "REVISOR_INVALIDO:422",
+   "REVISOR_NO_INDEPENDIENTE:422",
+   "SIN_CAMBIO:422"
+  ],
+  "ExpedienteController#vencimiento": [
+   "CONFLICTO_REVISION:409",
+   "EXPEDIENTE_CERRADO:409",
+   "FECHA_PASADA:422",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PROHIBIDO:403",
+   "REVISION_INVALIDA:422",
+   "REVISION_REQUERIDA:422",
+   "VALIDACION:422"
+  ],
+  "ExpedienteController#asignaciones": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "ExpedienteController#delCliente": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "ExpedienteController#agenda": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PROHIBIDO:403",
+   "VALIDACION:422"
+  ],
+  "ExpedienteController#citas": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PROHIBIDO:403"
+  ],
+  "ExpedienteController#admin": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "FormularioController#ver": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "FormularioController#guardar": [
+   "CONFLICTO_REVISION:409",
+   "EXPEDIENTE_CERRADO:409",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PROHIBIDO:403",
+   "REVISION_INVALIDA:422",
+   "REVISION_REQUERIDA:422",
+   "VALIDACION:422",
+   "VERSION_NO_EDITABLE:409"
+  ],
+  "FormularioController#validar": [
+   "EXPEDIENTE_CERRADO:409",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PROHIBIDO:403"
+  ],
+  "FormularioController#faltantes": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "FormularioController#versiones": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "IncidenteController#registrar": [
+   "DATOS_PERSONALES:422",
+   "FECHA_FUTURA:422",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "RESPONSABLE_INVALIDO:422"
+  ],
+  "IncidenteController#listar": [
+   "NO_AUTENTICADO:401"
+  ],
+  "IncidenteController#obtener": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "IncidenteController#actualizar": [
+   "CONFLICTO_REVISION:409",
+   "DATOS_PERSONALES:422",
+   "FECHA_ANTERIOR:422",
+   "INCIDENTE_CERRADO:409",
+   "MEDIDAS_REQUERIDAS:422",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "RESPONSABLE_INVALIDO:422",
+   "REVISION_INVALIDA:422",
+   "REVISION_REQUERIDA:422",
+   "TRANSICION_INVALIDA:422"
+  ],
+  "IntegracionController#estado": [
+   "NO_AUTENTICADO:401"
+  ],
+  "IntegracionController#configuracion": [],
+  "IntegracionController#actualizar": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "VALIDACION:422"
+  ],
+  "IntegracionController#probar": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "InvitacionPublicaController#consultar": [
+   "INVITACION_INVALIDA:404"
+  ],
+  "InvitacionPublicaController#aceptar": [
+   "CLAVE_DEBIL:422",
+   "EMAIL_NO_DISPONIBLE:409",
+   "INVITACION_INVALIDA:404"
+  ],
+  "NotificacionController#listar": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "NotificacionController#leer": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "NotificacionController#leerTodas": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "NotificacionController#contadores": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "NotificacionController#stream": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "PoderController#registrar": [
+   "ABOGADO_PODER_INVALIDO:422",
+   "CLIENTE_ARCHIVADO:409",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PROHIBIDO:403",
+   "VALIDACION:422",
+   "VIGENCIA_INVALIDA:422",
+   "VIGENCIA_PASADA:422"
+  ],
+  "PoderController#adjuntar": [
+   "ARCHIVO_DEMASIADO_GRANDE:413",
+   "ARCHIVO_VACIO:422",
+   "CONFLICTO_REVISION:409",
+   "EXTENSION_ENGANOSA:422",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PDF_DEMASIADAS_PAGINAS:422",
+   "PDF_ILEGIBLE:422",
+   "PDF_PROTEGIDO:422",
+   "PDF_SIN_PAGINAS:422",
+   "PDF_VACIO:422",
+   "PODER_NO_EDITABLE:409",
+   "PROHIBIDO:403",
+   "TIPO_NO_ADMITIDO:422",
+   "VALIDACION:422"
+  ],
+  "PoderController#deCliente": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "PoderController#pendientes": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PROHIBIDO:403"
+  ],
+  "PoderController#detalle": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "PoderController#decidir": [
+   "AUTOAPROBACION_PROHIBIDA:403",
+   "CONFLICTO_REVISION:409",
+   "DOCUMENTO_NO_DISPONIBLE:409",
+   "MOTIVO_REQUERIDO:422",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PODER_NO_PENDIENTE:409",
+   "PODER_SIN_SOPORTE:422",
+   "PODER_VENCIDO:422",
+   "PROHIBIDO:403",
+   "REVISION_INVALIDA:422",
+   "REVISION_REQUERIDA:422",
+   "VALIDACION:422"
+  ],
+  "PoderController#revocar": [
+   "CONFLICTO_REVISION:409",
+   "MOTIVO_REQUERIDO:422",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PODER_NO_REVOCABLE:409",
+   "PROHIBIDO:403",
+   "REVISION_INVALIDA:422",
+   "REVISION_REQUERIDA:422",
+   "VALIDACION:422"
+  ],
+  "PoderController#puedeActuar": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "VALIDACION:422"
+  ],
+  "PrivacidadController#politica": [
+   "NO_AUTENTICADO:401"
+  ],
+  "PrivacidadController#guardar": [
+   "NO_AUTENTICADO:401",
+   "PLAZO_REQUERIDO:422",
+   "POLITICA_CAMBIADA:409",
+   "SIN_CAMBIOS:422"
+  ],
+  "PrivacidadController#ejecutar": [
+   "NO_AUTENTICADO:401"
+  ],
+  "PrivacidadController#registrar": [
+   "CLIENTE_INVALIDO:422",
+   "FECHA_FUTURA:422",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "PrivacidadController#solicitudes": [
+   "NO_AUTENTICADO:401"
+  ],
+  "PrivacidadController#solicitud": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "PrivacidadController#enTramite": [
+   "CONFLICTO_REVISION:409",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "REVISION_INVALIDA:422",
+   "REVISION_REQUERIDA:422",
+   "SOLICITUD_NO_RECIBIDA:409"
+  ],
+  "PrivacidadController#responder": [
+   "CONFLICTO_REVISION:409",
+   "ESTADO_INVALIDO:422",
+   "LEGITIMACION_NO_VERIFICADA:422",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "REVISION_INVALIDA:422",
+   "REVISION_REQUERIDA:422",
+   "SOLICITUD_CERRADA:409"
+  ],
+  "ProveedorBufetesController#listar": [],
+  "ProveedorBufetesController#crear": [
+   "EMAIL_NO_DISPONIBLE:409",
+   "INVITACION_PENDIENTE:409",
+   "NO_AUTENTICADO:401",
+   "PRACTICA_INDIVIDUAL_UN_ABOGADO:422",
+   "ROLES_INVALIDOS:422"
+  ],
+  "ProveedorDosFactoresController#restablecer": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "ReportesController#tablero": [
+   "NO_AUTENTICADO:401"
+  ],
+  "ReportesController#lineasBase": [
+   "NO_AUTENTICADO:401"
+  ],
+  "ReportesController#registrarLineaBase": [
+   "FECHA_FUTURA:422",
+   "MUESTRA_REQUERIDA:422",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PERIODO_INVALIDO:422"
+  ],
+  "ReportesController#preparacion": [
+   "NO_AUTENTICADO:401",
+   "PERIODO_EXCESIVO:422",
+   "PERIODO_INVALIDO:422"
+  ],
+  "ReportesController#subsanaciones": [
+   "NO_AUTENTICADO:401",
+   "PERIODO_EXCESIVO:422",
+   "PERIODO_INVALIDO:422"
+  ],
+  "ReportesController#reutilizacion": [
+   "NO_AUTENTICADO:401",
+   "PERIODO_EXCESIVO:422",
+   "PERIODO_INVALIDO:422"
+  ],
+  "ReportesController#disponibilidad": [
+   "NO_AUTENTICADO:401",
+   "PERIODO_EXCESIVO:422",
+   "PERIODO_INVALIDO:422"
+  ],
+  "ReportesController#comparacion": [
+   "NO_AUTENTICADO:401",
+   "PERIODO_EXCESIVO:422",
+   "PERIODO_INVALIDO:422"
+  ],
+  "ReportesController#exportar": [
+   "NO_AUTENTICADO:401",
+   "PERIODO_EXCESIVO:422",
+   "PERIODO_INVALIDO:422"
+  ],
+  "RevisionController#remitir": [
+   "CONFLICTO_REVISION:409",
+   "EXPEDIENTE_CERRADO:409",
+   "IDEMPOTENCIA_CONFLICTO:422",
+   "IDEMPOTENCIA_INVALIDA:400",
+   "IDEMPOTENCIA_REQUERIDA:400",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PROHIBIDO:403",
+   "REMISION_INCOMPLETA:422",
+   "REVISION_INVALIDA:422",
+   "REVISION_REQUERIDA:422",
+   "REVISOR_NO_ASIGNADO:422",
+   "VERSION_NO_EDITABLE:409"
+  ],
+  "RevisionController#bandeja": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PROHIBIDO:403"
+  ],
+  "RevisionController#aceptar": [
+   "ADJUNTO_VENCIDO:409",
+   "AUTOAPROBACION_PROHIBIDA:403",
+   "DOCUMENTO_NO_DISPONIBLE:409",
+   "EXPEDIENTE_CERRADO:409",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PROHIBIDO:403",
+   "REVISOR_NO_ASIGNADO:403",
+   "VERSION_NO_REMITIDA:409"
+  ],
+  "RevisionController#observar": [
+   "ADJUNTO_NO_PENDIENTE:409",
+   "AUTOAPROBACION_PROHIBIDA:403",
+   "EXPEDIENTE_CERRADO:409",
+   "MOTIVO_REQUERIDO:422",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PROHIBIDO:403",
+   "REVISOR_NO_ASIGNADO:403",
+   "VALIDACION:422",
+   "VERSION_NO_REMITIDA:409"
+  ],
+  "RevisionController#preflight": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "RevisionController#aprobar": [
+   "APROBACION_BLOQUEADA:409",
+   "AUTOAPROBACION_PROHIBIDA:403",
+   "CONFLICTO_REVISION:409",
+   "EXPEDIENTE_CERRADO:409",
+   "IDEMPOTENCIA_CONFLICTO:422",
+   "IDEMPOTENCIA_INVALIDA:400",
+   "IDEMPOTENCIA_REQUERIDA:400",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PROHIBIDO:403",
+   "REVISION_INVALIDA:422",
+   "REVISION_REQUERIDA:422",
+   "REVISOR_NO_ASIGNADO:403",
+   "VERSION_NO_REMITIDA:409"
+  ],
+  "RevisionController#observarExpediente": [
+   "AUTOAPROBACION_PROHIBIDA:403",
+   "CONFLICTO_REVISION:409",
+   "EXPEDIENTE_CERRADO:409",
+   "IDEMPOTENCIA_CONFLICTO:422",
+   "IDEMPOTENCIA_INVALIDA:400",
+   "IDEMPOTENCIA_REQUERIDA:400",
+   "MOTIVO_REQUERIDO:422",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PROHIBIDO:403",
+   "REVISION_INVALIDA:422",
+   "REVISION_REQUERIDA:422",
+   "REVISOR_NO_ASIGNADO:403",
+   "VALIDACION:422",
+   "VERSION_NO_REMITIDA:409"
+  ],
+  "RevisionController#subsanar": [
+   "CONFLICTO_REVISION:409",
+   "EXPEDIENTE_CERRADO:409",
+   "IDEMPOTENCIA_CONFLICTO:422",
+   "IDEMPOTENCIA_INVALIDA:400",
+   "IDEMPOTENCIA_REQUERIDA:400",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PROHIBIDO:403",
+   "REVISION_INVALIDA:422",
+   "REVISION_REQUERIDA:422",
+   "SUBSANACION_NO_APLICA:409"
+  ],
+  "RevisionController#decisiones": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "SeguimientoController#registrar": [
+   "CITA_ANTERIOR:422",
+   "CONFLICTO_REVISION:409",
+   "EXPEDIENTE_CERRADO:409",
+   "EXPEDIENTE_NO_LISTO:409",
+   "FECHA_FUERA_DE_ORDEN:409",
+   "FECHA_FUTURA:422",
+   "IDEMPOTENCIA_CONFLICTO:422",
+   "IDEMPOTENCIA_INVALIDA:400",
+   "IDEMPOTENCIA_REQUERIDA:400",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PODER_NO_VIGENTE:403",
+   "PROHIBIDO:403",
+   "REVISION_INVALIDA:422",
+   "REVISION_REQUERIDA:422",
+   "VALIDACION:422"
+  ],
+  "SeguimientoController#linea": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "VALIDACION:422"
+  ],
+  "VerificacionController#comprobar": [
+   "CAMPOS_EXIGIDOS_FALTANTES:422",
+   "CONSULTA_EN_CURSO:409",
+   "ENTIDAD_INVALIDA:422",
+   "EXPEDIENTE_CERRADO:409",
+   "IDEMPOTENCIA_CONFLICTO:422",
+   "IDEMPOTENCIA_INVALIDA:400",
+   "IDEMPOTENCIA_REQUERIDA:400",
+   "LIMITE_PROVEEDOR:429",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PROHIBIDO:403",
+   "REQUISITO_NO_APLICA:409",
+   "SIN_AUTORIZACION_CONSULTA:409",
+   "SOLICITUD_EN_CURSO:409",
+   "VERSION_NO_EDITABLE:409"
+  ],
+  "VerificacionController#ver": [
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "VerificacionController#intentos": [
+   "ENTIDAD_INVALIDA:422",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ],
+  "VerificacionController#reintentar": [
+   "CAMPOS_EXIGIDOS_FALTANTES:422",
+   "CONSULTA_DESACTUALIZADA:409",
+   "CONSULTA_NO_VIGENTE:409",
+   "ENTIDAD_INVALIDA:422",
+   "EXPEDIENTE_CERRADO:409",
+   "IDEMPOTENCIA_CONFLICTO:422",
+   "IDEMPOTENCIA_INVALIDA:400",
+   "IDEMPOTENCIA_REQUERIDA:400",
+   "LIMITE_PROVEEDOR:429",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PROHIBIDO:403",
+   "REINTENTOS_AGOTADOS:409",
+   "REQUISITO_NO_APLICA:409",
+   "SIN_AUTORIZACION_CONSULTA:409",
+   "SOLICITUD_EN_CURSO:409",
+   "VERSION_NO_EDITABLE:409"
+  ],
+  "VerificacionController#manual": [
+   "ENTIDAD_INVALIDA:422",
+   "EXPEDIENTE_CERRADO:409",
+   "IDEMPOTENCIA_CONFLICTO:422",
+   "IDEMPOTENCIA_INVALIDA:400",
+   "IDEMPOTENCIA_REQUERIDA:400",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404",
+   "PROHIBIDO:403",
+   "REQUISITO_NO_APLICA:409",
+   "VALIDACION:422",
+   "VERSION_NO_EDITABLE:409"
+  ],
+  "VerificacionController#contrato": [
+   "ENTIDAD_INVALIDA:422",
+   "NO_AUTENTICADO:401",
+   "NO_ENCONTRADO:404"
+  ]
+ }
+}

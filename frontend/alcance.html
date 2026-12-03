@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="es-PA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Estado del alcance · Trámites Migratorios</title>
+    <meta
+      name="description"
+      content="Qué está implementado, qué es simulado, qué depende de integraciones y qué es trabajo futuro."
+    />
+    <meta name="theme-color" content="#f7f4ec" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link
+      rel="preload"
+      href="/fonts/OpenSauceOne-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/OpenSauceOne-Bold.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script src="/boot.js"></script>
+    <link rel="stylesheet" href="/src/styles/auth.css" />
+    <script type="module" src="/src/js/auth/main.js"></script>
+  </head>
+  <body class="auth">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <div class="halo-field" aria-hidden="true">
+      <div class="halo halo--tr" style="--s: 70vmax; --o: 0.7; --d: 28s"></div>
+    </div>
+    <div class="scope-page">
+      <div class="container">
+        <header class="scope-page__top">
+          <a class="brand" href="/" aria-label="Trámites Migratorios, inicio">
+            <img src="/brand/logo-icono-512.webp" width="36" height="36" alt="" />
+            <span class="brand__txt">Trámites Migratorios</span>
+          </a>
+          <a class="btn btn--ghost" href="/">Volver al inicio</a>
+        </header>
+        <main id="contenido">
+          <span class="eyebrow">Transparencia</span>
+          <h1 style="margin-top: 1rem; font-size: var(--fs-h1)">Estado del alcance</h1>
+          <p class="section__lead" style="margin-top: 1rem">
+            Qué se puede usar hoy, qué se simula, qué depende de terceros y qué queda para después.
+            Estado al cierre del Sprint 10.
+          </p>
+          <div class="scope-groups">
+            <section class="scope-group" aria-labelledby="g-impl">
+              <header>
+                <span class="chip" data-tone="success"
+                  ><svg class="i"><use href="/icons.svg#check-circle" /></svg
+                  ><span>Implementado</span></span
+                >
+                <h2 id="g-impl">En esta versión</h2>
+              </header>
+              <ul>
+                <li>
+                  <svg class="i i--sm"><use href="/icons.svg#check" /></svg>Ingreso con segundo
+                  factor obligatorio: activación, códigos de recuperación, cambio de teléfono y
+                  restablecimiento auditado
+                </li>
+                <li>
+                  <svg class="i i--sm"><use href="/icons.svg#check" /></svg>Cada bufete aislado, con
+                  equipo, roles, invitaciones, idoneidad y matriz de permisos
+                </li>
+                <li>
+                  <svg class="i i--sm"><use href="/icons.svg#check" /></svg>Cartera de clientes,
+                  delegaciones y expedientes con responsable, revisor y plazos
+                </li>
+                <li>
+                  <svg class="i i--sm"><use href="/icons.svg#check" /></svg>Formularios del catálogo
+                  y documentos con control del archivo: un PDF en blanco o dañado se rechaza y cada
+                  requisito admite un solo archivo activo
+                </li>
+                <li>
+                  <svg class="i i--sm"><use href="/icons.svg#check" /></svg>Poderes y autorizaciones
+                  de consulta con su vigencia
+                </li>
+                <li>
+                  <svg class="i i--sm"><use href="/icons.svg#check" /></svg>Revisión por una persona
+                  distinta, subsanación y registro manual del seguimiento ante el SNM
+                </li>
+                <li>
+                  <svg class="i i--sm"><use href="/icons.svg#check" /></svg>Agenda, avisos dentro
+                  del portal y reportes calculados con los datos registrados, exportables en CSV o
+                  JSON
+                </li>
+                <li>
+                  <svg class="i i--sm"><use href="/icons.svg#check" /></svg>Privacidad: retención,
+                  solicitudes de derechos e incidentes
+                </li>
+                <li>
+                  <svg class="i i--sm"><use href="/icons.svg#check" /></svg>Auditoría encadenada que
+                  permite verificar que no se alteró
+                </li>
+                <li>
+                  <svg class="i i--sm"><use href="/icons.svg#check" /></svg>Uso desde teléfono y
+                  tableta
+                </li>
+                <li>
+                  <svg class="i i--sm"><use href="/icons.svg#check" /></svg>Publicado con HTTPS, con
+                  pruebas automáticas antes de publicar, respaldo con restauración ensayada y
+                  contrato de la API
+                </li>
+              </ul>
+            </section>
+            <section class="scope-group" aria-labelledby="g-sim">
+              <header>
+                <span class="chip" data-tone="info"
+                  ><svg class="i"><use href="/icons.svg#stamp" /></svg><span>Simulado</span></span
+                >
+                <h2 id="g-sim">Datos de demostración</h2>
+              </header>
+              <ul>
+                <li>
+                  <svg class="i i--sm"><use href="/icons.svg#stamp" /></svg>Comprobaciones con TE,
+                  CSS y RP: responden adaptadores simulados sobre un registro ficticio y se rotulan
+                  SIMULADO
+                </li>
+                <li>
+                  <svg class="i i--sm"><use href="/icons.svg#stamp" /></svg>Bufete, personas,
+                  expedientes y documentos de la demostración: son ficticios
+                </li>
+                <li>
+                  <svg class="i i--sm"><use href="/icons.svg#stamp" /></svg>La modalidad «Ficha
+                  académica (demostración)» no es un trámite migratorio
+                </li>
+                <li>
+                  <svg class="i i--sm"><use href="/icons.svg#stamp" /></svg>Una aprobación apoyada
+                  en resultados simulados solo se admite en un bufete de demostración y queda
+                  marcada
+                </li>
+              </ul>
+            </section>
+            <section class="scope-group" aria-labelledby="g-pend">
+              <header>
+                <span class="chip" data-tone="warning"
+                  ><svg class="i"><use href="/icons.svg#plug" /></svg
+                  ><span>Integración pendiente</span></span
+                >
+                <h2 id="g-pend">Depende de acceso autorizado</h2>
+              </header>
+              <ul>
+                <li>
+                  <svg class="i i--sm"><use href="/icons.svg#plug" /></svg>Conexión real con TE, CSS
+                  y RP: requiere acceso institucional autorizado y su contrato técnico
+                </li>
+                <li>
+                  <svg class="i i--sm"><use href="/icons.svg#plug" /></svg>SNM: no hay conexión. La
+                  presentación se hace fuera del portal y aquí solo se registra a mano
+                </li>
+                <li>
+                  <svg class="i i--sm"><use href="/icons.svg#plug" /></svg>Correo electrónico: el
+                  portal no envía mensajes; los enlaces de invitación y recuperación se entregan a
+                  mano
+                </li>
+                <li>
+                  <svg class="i i--sm"><use href="/icons.svg#plug" /></svg>Antivirus ClamAV: el
+                  conector existe, pero en la versión publicada no está activo; los archivos pasan
+                  por un análisis propio básico
+                </li>
+              </ul>
+            </section>
+            <section class="scope-group" aria-labelledby="g-fut">
+              <header>
+                <span class="chip" data-tone="neutral"
+                  ><svg class="i"><use href="/icons.svg#clock" /></svg
+                  ><span>Trabajo futuro</span></span
+                >
+                <h2 id="g-fut">Planificado</h2>
+              </header>
+              <ul>
+                <li>
+                  <svg class="i i--sm"><use href="/icons.svg#clock" /></svg>Licencia, pagos y acceso
+                  excepcional de soporte: las pantallas están reservadas y todavía no funcionan
+                </li>
+                <li>
+                  <svg class="i i--sm"><use href="/icons.svg#clock" /></svg>Exportación de informes
+                  en PDF
+                </li>
+                <li>
+                  <svg class="i i--sm"><use href="/icons.svg#clock" /></svg>Requisitos y plazos de
+                  cada trámite: siguen marcados «A validar» hasta contrastarlos con la ficha oficial
+                  vigente
+                </li>
+                <li>
+                  <svg class="i i--sm"><use href="/icons.svg#clock" /></svg>Publicar las modalidades
+                  de ampliación con su fuente oficial
+                </li>
+              </ul>
+            </section>
+          </div>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

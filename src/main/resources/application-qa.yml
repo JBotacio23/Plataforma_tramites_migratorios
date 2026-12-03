@@ -1,0 +1,7 @@
+# Perfil QA: dos bufetes sinteticos (acceso cruzado) y simulador de pasarela. Solo entorno local.
+app:
+  semilla:
+    habilitada: true
+    bufetes: 2
+  pagos:
+    simulador: true

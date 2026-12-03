@@ -1,0 +1,294 @@
+/*
+ * Portal V2 · tarjetas y bloques de datos. Superficies: surface-2 (tarjeta, borde con degradado) y surface-3 (elevada).
+ * Solo se desenfoca (backdrop-filter) lo fijo o pegajoso; las tarjetas de contenido usan relleno opaco.
+ */
+@layer components {
+  .panel,
+  .card,
+  .kpi,
+  .table-wrap,
+  .exp-card,
+  .cat-card,
+  .bandeja-card,
+  .mod-card,
+  .accordion details {
+    border: 1px solid transparent;
+    border-radius: var(--r-card);
+    background:
+      linear-gradient(var(--v2-surface-2), var(--v2-surface-2)) padding-box,
+      var(--v2-edge) border-box;
+    box-shadow: var(--v2-shadow-1);
+  }
+
+  .panel {
+    gap: 1rem;
+    padding: 1.25rem;
+  }
+
+  .panel__head {
+    min-height: 28px;
+  }
+
+  .panel--flat {
+    border-color: var(--v2-line);
+    background: var(--v2-inset);
+    box-shadow: none;
+  }
+
+  /* superficie elevada: tarjeta "Proximo paso", popovers, dialogos */
+  .surface-3 {
+    border: 1px solid transparent;
+    border-radius: var(--r-card);
+    background:
+      linear-gradient(var(--v2-surface-3), var(--v2-surface-3)) padding-box,
+      var(--v2-edge-hi) border-box;
+    box-shadow: var(--v2-shadow-2);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .exp-card:hover,
+    .cat-card:hover,
+    .bandeja-card:hover,
+    .mod-card:hover {
+      transform: translateY(-2px);
+      background:
+        linear-gradient(var(--v2-surface-2), var(--v2-surface-2)) padding-box,
+        var(--v2-edge-hi) border-box;
+      box-shadow: var(--v2-shadow-2);
+    }
+  }
+
+  .empty__art .orb {
+    border-radius: 50%;
+  }
+
+  /* notas y avisos */
+  .note {
+    font-size: var(--t-13);
+    line-height: 1.5;
+  }
+
+  .banner {
+    padding: 0.6rem 0.85rem;
+    border-radius: var(--r-md);
+    font-size: var(--t-13);
+    line-height: 1.45;
+  }
+
+  .banner > .i {
+    flex: none;
+  }
+
+  /* datos en rejilla: etiqueta pequena en mayusculas + valor tabular */
+  .datos {
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    gap: 0.85rem 1.25rem;
+  }
+
+  .dato dt {
+    font-size: var(--fs-min);
+    letter-spacing: 0.1em;
+  }
+
+  .dato dd {
+    font-size: var(--t-14);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .mono,
+  .hero__code,
+  .exp-card__code {
+    font-family: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0;
+  }
+
+  .progress {
+    height: 5px;
+    background: rgb(19 40 74 / 0.12);
+  }
+
+  .progreso-linea__txt {
+    font-size: var(--t-13);
+  }
+
+  /* lista de filas separadas por linea fina (requisitos, plazos, actividad) */
+  .reqs li {
+    gap: 0.5rem 0.75rem;
+    padding: 0.65rem 0;
+    border-block-end-color: var(--v2-line);
+  }
+
+  .reqs__txt strong {
+    font-size: var(--t-14);
+  }
+
+  .reqs__txt small {
+    font-size: var(--t-12);
+  }
+
+  .persona-linea strong {
+    font-size: var(--t-14);
+  }
+
+  /* ---------- KPI ---------- */
+  .kpi {
+    position: relative;
+    gap: 0.25rem;
+    padding: 1rem 1.15rem 1.05rem;
+    overflow: hidden;
+  }
+
+  .kpi::after {
+    content: '';
+    position: absolute;
+    inset: auto -20% -60% 30%;
+    height: 80%;
+    background: none;
+    pointer-events: none;
+  }
+
+  .kpi[data-tono='danger']::after {
+    background: none;
+  }
+
+  .kpi[data-tono='warning']::after {
+    background: none;
+  }
+
+  .kpi__link {
+    display: block;
+    min-width: 0;
+  }
+
+  .kpi__link::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+  }
+
+  .kpi__label {
+    gap: 0.45rem;
+    color: var(--c-text-2);
+    font-size: var(--t-13);
+    font-weight: 600;
+  }
+
+  .kpi__label .i {
+    color: var(--c-primary);
+  }
+
+  .kpi__value {
+    margin-block-start: 0.35rem;
+    color: var(--c-text);
+    font-size: var(--t-32);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  .kpi[data-tono='danger'] .kpi__value {
+    color: var(--c-danger);
+  }
+
+  .kpi[data-tono='warning'] .kpi__value {
+    color: var(--c-warning);
+  }
+
+  .kpi__note {
+    font-size: var(--t-12);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .kpi {
+      transition:
+        transform var(--dur-2) var(--v2-ease),
+        box-shadow var(--dur-2) ease;
+    }
+
+    .kpi:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--v2-shadow-2);
+    }
+  }
+
+  /* ---------- tablas densas ---------- */
+  .table-wrap {
+    overflow: hidden;
+  }
+
+  .table {
+    font-size: var(--t-14);
+  }
+
+  .table th {
+    padding: 0.7rem 1.1rem;
+    background: var(--v2-inset);
+    font-size: var(--fs-min);
+    letter-spacing: 0.1em;
+  }
+
+  .table td {
+    padding: 0.75rem 1.1rem;
+    border-block-end-color: var(--v2-line);
+  }
+
+  .table td .cell-main {
+    font-size: var(--t-14);
+  }
+
+  .table td .cell-sub {
+    font-size: var(--t-12);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .table tbody tr:hover {
+      background: var(--v2-hover);
+    }
+  }
+
+  /* barra de herramientas unica de listas */
+  .toolbar {
+    gap: 0.6rem;
+  }
+
+  .input,
+  .select,
+  .textarea {
+    border-radius: var(--r-ctl);
+    font-size: var(--t-14);
+  }
+
+  .input,
+  .select {
+    min-height: 38px;
+  }
+
+  /* vacios: halo de marca + una accion */
+  .empty {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .empty::before {
+    content: '';
+    position: absolute;
+    inset: 10% 20% auto;
+    z-index: -1;
+    height: 60%;
+    background: none;
+    pointer-events: none;
+  }
+
+  .empty h2 {
+    color: var(--c-text);
+    font-size: var(--t-20);
+  }
+
+  .empty p {
+    color: var(--c-text-2);
+    font-size: var(--t-14);
+  }
+}

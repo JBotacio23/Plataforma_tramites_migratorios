@@ -1,0 +1,133 @@
+/*
+ * Portal V2 · página de Notificaciones (B2): una sola tarjeta con grupos por día y filas densas.
+ * Sustituye a .notifs / .notif de portal-f34.css.
+ */
+@layer components {
+  .nt-barra {
+    margin-block-end: 1.25rem;
+  }
+
+  .nt-wrap {
+    gap: 0;
+    padding: 0.5rem 0;
+    overflow: clip;
+  }
+
+  .nt-grupo + .nt-grupo {
+    margin-block-start: 0.25rem;
+    border-block-start: 1px solid var(--v2-line);
+  }
+
+  .nt-grupo__cab {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    padding: 0.9rem 1.25rem 0.35rem;
+  }
+
+  .nt-grupo__cab h2 {
+    color: var(--c-text-3);
+    font-size: var(--fs-min);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .nt-lista {
+    display: grid;
+  }
+
+  .nt {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    gap: 0.9rem;
+    align-items: center;
+    padding: 0.75rem 1.25rem;
+    transition: background-color 160ms ease;
+  }
+
+  .nt[data-leida='false']::before {
+    content: '';
+    position: absolute;
+    inset-block: 0.8rem;
+    inset-inline-start: 0;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: var(--v2-accent);
+  }
+
+  .nt[data-leida='true'] .nt__txt strong {
+    color: var(--c-text-2);
+    font-weight: 600;
+  }
+
+  .nt[data-leida='true'] .ico-chip {
+    opacity: 0.6;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .nt:hover {
+      background: var(--v2-hover);
+    }
+  }
+
+  .nt__txt {
+    display: grid;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+
+  .nt__txt strong {
+    font-size: var(--t-14);
+    font-weight: 700;
+  }
+
+  .nt__txt p {
+    overflow: hidden;
+    color: var(--c-text-2);
+    font-size: var(--t-13);
+    line-height: 1.45;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .nt__tipo {
+    color: var(--c-text-3);
+    font-size: var(--t-12);
+  }
+
+  .nt__t {
+    color: var(--c-text-3);
+    font-size: var(--t-12);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .nt__acc {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 6.5rem;
+  }
+
+  @media (width < 1024px) {
+    .nt {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .nt__t {
+      display: none;
+    }
+
+    .nt__acc {
+      grid-column: 2;
+      justify-content: flex-start;
+    }
+
+    .nt__txt p {
+      white-space: normal;
+    }
+  }
+}

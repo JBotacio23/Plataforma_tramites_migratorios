@@ -1,0 +1,1892 @@
+<!doctype html>
+<html lang="es-PA">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <title>Trámites Migratorios · Portal para bufetes de migración en Panamá</title>
+    <meta
+      name="description"
+      content="Cartera de clientes, expedientes por modalidad, documentos con huella y comprobaciones TE, CSS y RP con estado explícito. Portal para bufetes de migración en Panamá."
+    />
+    <meta name="theme-color" content="#f7f4ec" />
+    <meta name="color-scheme" content="dark light" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PA" />
+    <meta property="og:title" content="Trámites Migratorios" />
+    <meta
+      property="og:description"
+      content="Prepara trámites migratorios con trazabilidad, criterio y calma."
+    />
+    <meta property="og:image" content="/brand/og-image-1200x630.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="/brand/twitter-card-1200x600.png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link
+      rel="preload"
+      href="/fonts/OpenSauceOne-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/Newsreader-Variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script src="/boot.js"></script>
+    <link rel="stylesheet" href="/src/styles/landing.css" />
+    <script type="module" src="/src/js/landing/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+    <!-- L00 · Cabecera -->
+    <header class="site-header" data-header>
+      <div class="site-header__bar">
+        <a class="brand" href="/" aria-label="Trámites Migratorios, inicio">
+          <img src="/brand/logo-icono-512.webp" width="36" height="36" alt="" />
+          <span class="brand__txt">Trámites Migratorios</span>
+        </a>
+        <nav class="site-nav" aria-label="Principal">
+          <a href="#producto">Producto</a>
+          <a href="#como-funciona">Cómo funciona</a>
+          <a href="#seguridad">Seguridad</a>
+          <a href="#modalidades">Modalidades</a>
+          <a href="#licencias">Licencias</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <div class="site-header__actions">
+          <a class="btn btn--primary" href="/login" data-testid="ingresar">Ingresar</a>
+          <button
+            class="menu-btn"
+            type="button"
+            aria-label="Abrir menú"
+            aria-expanded="false"
+            aria-controls="menu-movil"
+            data-menu-btn
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+        <i class="site-header__progress" data-progress aria-hidden="true"></i>
+      </div>
+    </header>
+
+    <dialog class="menu-sheet" id="menu-movil" aria-label="Menú">
+      <div class="menu-sheet__inner">
+        <a href="#producto" style="--i: 0">Producto</a>
+        <a href="#como-funciona" style="--i: 1">Cómo funciona</a>
+        <a href="#seguridad" style="--i: 2">Seguridad</a>
+        <a href="#modalidades" style="--i: 3">Modalidades</a>
+        <a href="#licencias" style="--i: 4">Licencias</a>
+        <a href="#faq" style="--i: 5">Preguntas</a>
+        <div class="menu-sheet__cta">
+          <a class="btn btn--primary btn--lg btn--no-ico btn--block" href="/login"
+            >Ingresar al portal</a
+          >
+          <a class="btn btn--secondary btn--lg btn--no-ico btn--block" href="#cta" data-cerrar-menu
+            >Solicitar licencia</a
+          >
+        </div>
+      </div>
+    </dialog>
+
+    <div class="page">
+      <main id="contenido">
+        <!-- L01 · Hero -->
+        <section class="hero" aria-labelledby="hero-titulo" data-hero>
+          <div class="halo-field" aria-hidden="true">
+            <div class="halo halo--tr" style="--s: 78vmax; --o: 0.85; --par: 40px; --d: 28s"></div>
+            <div class="halo halo--bl" style="--s: 64vmax; --o: 0.7; --par: -30px; --d: 22s"></div>
+            <div
+              class="halo"
+              style="
+                --s: 38vmax;
+                --o: 0.28;
+                --par: 22px;
+                --d: 32s;
+                inset-block-start: 30%;
+                inset-inline-start: 38%;
+                --h-core: #6b39b6;
+                --h-mid: #4a2a94;
+              "
+            ></div>
+          </div>
+
+          <div class="container hero__grid">
+            <div class="hero__copy">
+              <div class="logo-orb hero__logo hero-in" style="--d: 0">
+                <img
+                  src="/brand/logo-icono-512.webp"
+                  width="104"
+                  height="104"
+                  alt="Logotipo de Trámites Migratorios"
+                  fetchpriority="high"
+                />
+              </div>
+              <span class="eyebrow hero-in" style="--d: 80"
+                >Para bufetes de migración en Panamá</span
+              >
+              <span class="chip chip--sello hero__sello hero-in" style="--d: 120"
+                ><span>Prepara · Revisa · Deja constancia</span></span
+              >
+              <h1 id="hero-titulo" data-split-hero>
+                <span class="hero-word" style="--w: 0">Prepara</span>
+                <span class="hero-word" style="--w: 1">trámites</span>
+                <span class="hero-word" style="--w: 2">migratorios</span>
+                <span class="hero-word" style="--w: 3">con</span>
+                <span class="hero-word accent" style="--w: 4">trazabilidad,</span>
+                <span class="hero-word accent" style="--w: 5">criterio</span>
+                <span class="hero-word accent" style="--w: 6">y</span>
+                <span class="hero-word accent" style="--w: 7">calma</span>
+              </h1>
+              <p class="hero__lead hero-in" style="--d: 520">
+                <strong>El bufete contrata. Su personal prepara. El SNM decide.</strong>
+                Cada expediente, documento y plazo en orden, sin prometer lo que no controla.
+              </p>
+              <div class="hero__cta hero-in" style="--d: 640">
+                <a class="btn btn--primary btn--lg" href="#cta" data-magnetic>
+                  Solicitar licencia
+                  <span class="btn__ico"
+                    ><svg class="i"><use href="/icons.svg#arrow-up-right" /></svg
+                  ></span>
+                </a>
+                <a
+                  class="btn btn--secondary btn--lg btn--no-ico"
+                  href="#como-funciona"
+                  data-magnetic
+                  >Ver cómo funciona</a
+                >
+              </div>
+              <p class="hero__note hero-in" style="--d: 760">
+                <svg class="i i--sm" style="color: var(--c-info)">
+                  <use href="/icons.svg#stamp" />
+                </svg>
+                Conectores simulados hasta contar con acceso autorizado
+              </p>
+            </div>
+
+            <div class="hero__stage hero-in" style="--d: 420" data-stage aria-hidden="true">
+              <div class="logo-orb">
+                <img
+                  src="/brand/logo-icono-512.webp"
+                  width="128"
+                  height="128"
+                  alt=""
+                  loading="lazy"
+                />
+              </div>
+              <div class="bezel mock" data-mock>
+                <div class="bezel__core">
+                  <div class="mock__bar">
+                    <i></i><i></i><i></i><span>portal / expedientes</span
+                    ><em class="mock__tag">Datos ficticios</em>
+                  </div>
+                  <div class="mock__body">
+                    <div class="mock__side">
+                      <span class="on"
+                        ><svg class="i"><use href="/icons.svg#home" /></svg
+                      ></span>
+                      <span
+                        ><svg class="i"><use href="/icons.svg#users" /></svg
+                      ></span>
+                      <span
+                        ><svg class="i"><use href="/icons.svg#folder" /></svg
+                      ></span>
+                      <span
+                        ><svg class="i"><use href="/icons.svg#calendar" /></svg
+                      ></span>
+                    </div>
+                    <div class="mock__main">
+                      <div class="mock__title">
+                        <strong>Expedientes</strong>
+                        <span class="chip" data-tone="info"
+                          ><svg class="i"><use href="/icons.svg#stamp" /></svg
+                          ><span>Demostración</span></span
+                        >
+                      </div>
+                      <div class="mock__kpis">
+                        <div class="mock__kpi"><b>12</b><small>Borradores</small></div>
+                        <div class="mock__kpi"><b>4</b><small>En revisión</small></div>
+                        <div class="mock__kpi"><b>2</b><small>Plazos próximos</small></div>
+                      </div>
+                      <ul class="rowlist">
+                        <li>
+                          <span class="avatar">D1</span>
+                          <span class="grow"
+                            ><span class="main">DEMO-0001 · Matrimonio</span
+                            ><span class="sub">Responsable: abogado demo</span></span
+                          >
+                          <span class="chip" data-tone="violet"
+                            ><svg class="i"><use href="/icons.svg#pen" /></svg
+                            ><span>Borrador</span></span
+                          >
+                        </li>
+                        <li>
+                          <span class="avatar">D2</span>
+                          <span class="grow"
+                            ><span class="main">DEMO-0002 · Pensionado</span
+                            ><span class="sub">Revisor independiente asignado</span></span
+                          >
+                          <span class="chip" data-tone="warning"
+                            ><svg class="i"><use href="/icons.svg#inbox" /></svg
+                            ><span>En revisión</span></span
+                          >
+                        </li>
+                        <li>
+                          <span class="avatar">D3</span>
+                          <span class="grow"
+                            ><span class="main">DEMO-0003 · Educación</span
+                            ><span class="sub">Registro manual de seguimiento</span></span
+                          >
+                          <span class="chip" data-tone="success"
+                            ><svg class="i"><use href="/icons.svg#check-circle" /></svg
+                            ><span>Listo</span></span
+                          >
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="lp-layer lp-layer--a" data-depth="46">
+                <div class="float-card float-card--a float-a">
+                  <span class="orb orb--sm"
+                    ><svg class="i"><use href="/icons.svg#shield" /></svg
+                  ></span>
+                  <div>
+                    <strong>TE · vínculo civil</strong
+                    ><span class="chip" data-tone="info" style="margin-top: 0.25rem"
+                      ><svg class="i"><use href="/icons.svg#stamp" /></svg
+                      ><span>SIMULADO</span></span
+                    >
+                  </div>
+                </div>
+              </div>
+              <div class="lp-layer lp-layer--b" data-depth="62">
+                <div class="float-card float-card--b float-b">
+                  <span class="orb orb--sm"
+                    ><svg class="i"><use href="/icons.svg#clock" /></svg
+                  ></span>
+                  <div><strong>Plazo próximo</strong><span>Alerta configurable</span></div>
+                </div>
+              </div>
+              <div class="lp-layer lp-layer--n" data-depth="-26">
+                <div class="lp-next float-b">
+                  <span class="lp-next__eyebrow">Próximo paso</span>
+                  <strong>Subir certificado de matrimonio</strong>
+                  <span class="lp-next__bar"><i></i></span>
+                  <span class="lp-next__meta">3 de 5 requisitos listos</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="hero__cue" aria-hidden="true"><span class="scroll-cue"></span></div>
+        </section>
+
+        <!-- L02 · Entidades y alcance -->
+        <section class="scope" aria-label="Entidades y alcance">
+          <div class="marquee" data-marquee>
+            <div class="marquee__track">
+              <div class="marquee__group">
+                <span class="scope__item"><b>TE</b> Tribunal Electoral</span>
+                <span class="scope__item"><b>CSS</b> Caja de Seguro Social</span>
+                <span class="scope__item"><b>RP</b> Registro Público</span>
+                <span class="scope__item"><b>SNM</b> Servicio Nacional de Migración</span>
+              </div>
+              <div class="marquee__group" aria-hidden="true">
+                <span class="scope__item"><b>TE</b> Tribunal Electoral</span>
+                <span class="scope__item"><b>CSS</b> Caja de Seguro Social</span>
+                <span class="scope__item"><b>RP</b> Registro Público</span>
+                <span class="scope__item"><b>SNM</b> Servicio Nacional de Migración</span>
+              </div>
+            </div>
+          </div>
+          <p class="scope__legend container">
+            TE, CSS y RP: comprobaciones configurables. SNM: fuera del portal; registrar no es
+            enviar. No se afirma convenio ni conexión con ninguna entidad.
+          </p>
+        </section>
+
+        <!-- L03 · Problema y promesa -->
+        <section class="section" aria-labelledby="promesa-titulo">
+          <div class="container">
+            <div class="section__head" data-reveal>
+              <span class="eyebrow">Del problema a la promesa</span>
+              <h2 id="promesa-titulo">Menos repetición. Más criterio profesional.</h2>
+            </div>
+            <div class="promise__list">
+              <article class="promise__row" data-reveal>
+                <span class="orb orb--lg">01</span>
+                <div>
+                  <p class="promise__before">Documentos pedidos una y otra vez al mismo cliente</p>
+                  <p class="promise__text" data-split>
+                    Un repositorio por cliente, con reutilización autorizada.
+                  </p>
+                </div>
+              </article>
+              <article class="promise__row" data-reveal>
+                <span class="orb orb--lg">02</span>
+                <div>
+                  <p class="promise__before">Validaciones hechas a mano y sin rastro</p>
+                  <p class="promise__text" data-split>
+                    Comprobaciones con origen y estado explícitos.
+                  </p>
+                </div>
+              </article>
+              <article class="promise__row" data-reveal>
+                <span class="orb orb--lg">03</span>
+                <div>
+                  <p class="promise__before">Casos dispersos en correos y hojas de cálculo</p>
+                  <p class="promise__text" data-split>
+                    Cartera, responsables y plazos en un solo lugar.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- L04 · Escena fijada -->
+        <section class="section flow" id="como-funciona" aria-labelledby="flujo-titulo" data-flow>
+          <div class="flow__pin">
+            <div class="container flow__grid">
+              <header class="section__head flow__head" data-reveal>
+                <span class="eyebrow">Cómo funciona</span>
+                <h2 id="flujo-titulo">Del cliente a la resolución, paso a paso</h2>
+                <p class="section__lead">
+                  Siete pasos, un solo expediente. La fase avanza solo al cumplir sus condiciones.
+                </p>
+              </header>
+
+              <div class="flow__left">
+                <div class="flow-progress" aria-hidden="true">
+                  <div class="ring" data-ring>
+                    <svg viewBox="0 0 36 36">
+                      <circle class="ring__bg" cx="18" cy="18" r="15.9155" />
+                      <circle class="ring__fg" cx="18" cy="18" r="15.9155" pathLength="100" />
+                    </svg>
+                    <span class="ring__txt" data-ring-txt>1/7</span>
+                  </div>
+                  <div>
+                    <strong data-flow-label>Cartera</strong>Paso <span data-flow-n>1</span> de 7
+                  </div>
+                </div>
+                <ol class="flow__steps" data-steps>
+                  <li class="flow-step" data-step="0" data-active="true">
+                    <span class="orb">01</span>
+                    <h3>Cartera</h3>
+                    <p class="flow-step__desc">
+                      El abogado titular ve su cartera y la de los casos que tiene asignados. Existe
+                      antes del primer expediente.
+                    </p>
+                    <div class="flow-step__peek">
+                      <span class="chip" data-tone="violet"
+                        ><svg class="i"><use href="/icons.svg#users" /></svg
+                        ><span>Titular obligatorio</span></span
+                      >
+                    </div>
+                  </li>
+                  <li class="flow-step" data-step="1">
+                    <span class="orb">02</span>
+                    <h3>Ficha sin cuenta</h3>
+                    <p class="flow-step__desc">
+                      El cliente migrante no necesita cuenta: el bufete mantiene su ficha, con aviso
+                      de duplicados.
+                    </p>
+                    <div class="flow-step__peek">
+                      <span class="chip" data-tone="neutral"
+                        ><svg class="i"><use href="/icons.svg#id-card" /></svg
+                        ><span>RUEX opcional</span></span
+                      >
+                    </div>
+                  </li>
+                  <li class="flow-step" data-step="2">
+                    <span class="orb">03</span>
+                    <h3>Expediente por modalidad</h3>
+                    <p class="flow-step__desc">
+                      Campos y requisitos del catálogo vigente; la versión del formulario queda
+                      fijada al abrir el caso.
+                    </p>
+                    <div class="flow-step__peek">
+                      <span class="chip" data-tone="warning"
+                        ><svg class="i"><use href="/icons.svg#alert" /></svg
+                        ><span>A validar</span></span
+                      >
+                    </div>
+                  </li>
+                  <li class="flow-step" data-step="3">
+                    <span class="orb">04</span>
+                    <h3>Documentos con huella</h3>
+                    <p class="flow-step__desc">
+                      Cada adjunto se analiza en cuarentena y conserva su huella SHA-256 y sus
+                      versiones.
+                    </p>
+                    <div class="flow-step__peek">
+                      <span class="chip" data-tone="warning"
+                        ><svg class="i"><use href="/icons.svg#inbox" /></svg
+                        ><span>En revisión</span></span
+                      >
+                    </div>
+                  </li>
+                  <li class="flow-step" data-step="4">
+                    <span class="orb">05</span>
+                    <h3>Comprobaciones</h3>
+                    <p class="flow-step__desc">
+                      TE, CSS y RP solo con autorización de consulta vigente. Un resultado nulo es
+                      Desconocido, nunca No coincide.
+                    </p>
+                    <div class="flow-step__peek">
+                      <span class="chip" data-tone="info"
+                        ><svg class="i"><use href="/icons.svg#stamp" /></svg
+                        ><span>SIMULADO</span></span
+                      >
+                    </div>
+                  </li>
+                  <li class="flow-step" data-step="5">
+                    <span class="orb">06</span>
+                    <h3>Revisión independiente</h3>
+                    <p class="flow-step__desc">
+                      Otra persona revisa el caso. El responsable no puede aprobar lo que él mismo
+                      preparó.
+                    </p>
+                    <div class="flow-step__peek">
+                      <span class="chip" data-tone="success"
+                        ><svg class="i"><use href="/icons.svg#check-circle" /></svg
+                        ><span>Listo para presentar</span></span
+                      >
+                    </div>
+                  </li>
+                  <li class="flow-step" data-step="6">
+                    <span class="orb">07</span>
+                    <h3>Seguimiento SNM</h3>
+                    <p class="flow-step__desc">
+                      El abogado registra a mano presentación, citas y resolución. Registrar no es
+                      enviar al SNM.
+                    </p>
+                    <div class="flow-step__peek">
+                      <span class="chip" data-tone="info"
+                        ><svg class="i"><use href="/icons.svg#pen" /></svg><span>Manual</span></span
+                      >
+                    </div>
+                  </li>
+                </ol>
+              </div>
+
+              <div class="flow__right">
+                <span class="flow__ghost" data-flow-ghost aria-hidden="true">01</span>
+                <div class="flow__panels bezel" aria-hidden="true" data-panels>
+                  <div class="bezel__core" style="display: grid">
+                    <div class="flow-panel" data-panel="0" data-active="true">
+                      <div class="flow-panel__head">
+                        <strong>Mi cartera</strong
+                        ><span class="chip" data-tone="info"
+                          ><svg class="i"><use href="/icons.svg#stamp" /></svg
+                          ><span>Demostración</span></span
+                        >
+                      </div>
+                      <ul class="rowlist">
+                        <li>
+                          <span class="avatar">D1</span
+                          ><span class="grow"
+                            ><span class="main">DEMO-0001</span
+                            ><span class="sub">Titular: abogado demo</span></span
+                          ><span class="chip" data-tone="neutral"><span>Sin RUEX</span></span>
+                        </li>
+                        <li>
+                          <span class="avatar">D2</span
+                          ><span class="grow"
+                            ><span class="main">DEMO-0002</span
+                            ><span class="sub">Titular: abogado demo</span></span
+                          ><span class="chip" data-tone="violet"><span>2 casos</span></span>
+                        </li>
+                        <li>
+                          <span class="avatar">D3</span
+                          ><span class="grow"
+                            ><span class="main">DEMO-0003</span
+                            ><span class="sub">Delegado a asistente</span></span
+                          ><span class="chip" data-tone="violet"><span>1 caso</span></span>
+                        </li>
+                      </ul>
+                    </div>
+                    <div class="flow-panel" data-panel="1">
+                      <div class="flow-panel__head">
+                        <strong>Ficha del cliente</strong
+                        ><span class="chip" data-tone="neutral"
+                          ><svg class="i"><use href="/icons.svg#lock" /></svg
+                          ><span>Sin cuenta</span></span
+                        >
+                      </div>
+                      <div class="mini-fields">
+                        <div class="mini-field">
+                          <small>Nombre</small><span>Cliente de demostración</span>
+                        </div>
+                        <div class="mini-field">
+                          <small>Pasaporte · nacionalidad</small
+                          ><span>DEMO-PA-0001 · Duplicado: no detectado</span>
+                        </div>
+                        <div class="mini-field">
+                          <small>Abogado titular</small><span>Obligatorio desde el alta</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="flow-panel" data-panel="2">
+                      <div class="flow-panel__head">
+                        <strong>Modalidad</strong
+                        ><span class="chip" data-tone="warning"
+                          ><svg class="i"><use href="/icons.svg#alert" /></svg
+                          ><span>A validar</span></span
+                        >
+                      </div>
+                      <div class="mod-grid">
+                        <span data-on="true"
+                          ><svg class="i i--sm"><use href="/icons.svg#check" /></svg
+                          >Matrimonio</span
+                        >
+                        <span>Pensionado</span>
+                        <span>Educación</span>
+                        <span>Solvencia</span>
+                        <span>Visa de turista</span>
+                        <span>Ampliaciones</span>
+                      </div>
+                      <p class="text-3" style="font-size: 0.8125rem">
+                        Fuente: pendiente de ficha oficial vigente del SNM.
+                      </p>
+                    </div>
+                    <div class="flow-panel" data-panel="3">
+                      <div class="flow-panel__head">
+                        <strong>Documentos</strong
+                        ><span class="chip" data-tone="neutral"
+                          ><svg class="i"><use href="/icons.svg#hash" /></svg
+                          ><span>SHA-256</span></span
+                        >
+                      </div>
+                      <ul class="rowlist">
+                        <li>
+                          <span class="orb orb--sm"
+                            ><svg class="i"><use href="/icons.svg#doc" /></svg></span
+                          ><span class="grow"
+                            ><span class="main">Pasaporte</span
+                            ><span class="sub">Versión 2 · huella registrada</span></span
+                          ><span class="chip" data-tone="success"
+                            ><svg class="i"><use href="/icons.svg#check-circle" /></svg
+                            ><span>Aceptado</span></span
+                          >
+                        </li>
+                        <li>
+                          <span class="orb orb--sm"
+                            ><svg class="i"><use href="/icons.svg#doc" /></svg></span
+                          ><span class="grow"
+                            ><span class="main">Certificado de matrimonio</span
+                            ><span class="sub">Análisis en cuarentena</span></span
+                          ><span class="chip" data-tone="warning"
+                            ><svg class="i"><use href="/icons.svg#inbox" /></svg
+                            ><span>En revisión</span></span
+                          >
+                        </li>
+                        <li>
+                          <span class="orb orb--sm"
+                            ><svg class="i"><use href="/icons.svg#doc" /></svg></span
+                          ><span class="grow"
+                            ><span class="main">Antecedentes penales</span
+                            ><span class="sub">Reutilizable si está vigente</span></span
+                          ><span class="chip" data-tone="neutral"
+                            ><svg class="i"><use href="/icons.svg#upload" /></svg
+                            ><span>Pendiente</span></span
+                          >
+                        </li>
+                      </ul>
+                    </div>
+                    <div class="flow-panel" data-panel="4">
+                      <div class="flow-panel__head">
+                        <strong>Comprobaciones</strong
+                        ><span class="chip" data-tone="info"
+                          ><svg class="i"><use href="/icons.svg#stamp" /></svg
+                          ><span>SIMULADO</span></span
+                        >
+                      </div>
+                      <ul class="rowlist">
+                        <li>
+                          <span class="grow"
+                            ><span class="main">TE · identidad del cónyuge</span
+                            ><span class="sub">Autorización de consulta vigente</span></span
+                          ><span class="chip" data-tone="success"
+                            ><svg class="i"><use href="/icons.svg#check-circle" /></svg
+                            ><span>Coincide</span></span
+                          >
+                        </li>
+                        <li>
+                          <span class="grow"
+                            ><span class="main">TE · vínculo civil</span
+                            ><span class="sub">Respuesta sin dato</span></span
+                          ><span class="chip" data-tone="neutral"
+                            ><svg class="i"><use href="/icons.svg#help" /></svg
+                            ><span>Desconocido</span></span
+                          >
+                        </li>
+                        <li>
+                          <span class="grow"
+                            ><span class="main">CSS · relación laboral</span
+                            ><span class="sub">No aplica a esta modalidad</span></span
+                          ><span class="chip" data-tone="neutral"
+                            ><svg class="i"><use href="/icons.svg#wifi-off" /></svg
+                            ><span>Sin conexión</span></span
+                          >
+                        </li>
+                      </ul>
+                    </div>
+                    <div class="flow-panel" data-panel="5">
+                      <div class="flow-panel__head">
+                        <strong>Revisión</strong
+                        ><span class="chip" data-tone="warning"
+                          ><svg class="i"><use href="/icons.svg#inbox" /></svg
+                          ><span>En revisión</span></span
+                        >
+                      </div>
+                      <ul class="check-list">
+                        <li>
+                          <svg class="i i--sm"><use href="/icons.svg#check-circle" /></svg>Revisor
+                          distinto del responsable
+                        </li>
+                        <li>
+                          <svg class="i i--sm"><use href="/icons.svg#check-circle" /></svg
+                          >Documentos requeridos aceptados
+                        </li>
+                        <li>
+                          <svg class="i i--sm"><use href="/icons.svg#check-circle" /></svg
+                          >Comprobaciones con estado explícito
+                        </li>
+                        <li data-no="true">
+                          <svg class="i i--sm"><use href="/icons.svg#alert" /></svg>Poder vigente
+                          por revisar
+                        </li>
+                      </ul>
+                    </div>
+                    <div class="flow-panel" data-panel="6">
+                      <div class="flow-panel__head">
+                        <strong>Seguimiento SNM</strong
+                        ><span class="chip" data-tone="info"
+                          ><svg class="i"><use href="/icons.svg#pen" /></svg
+                          ><span>Manual</span></span
+                        >
+                      </div>
+                      <ol class="timeline">
+                        <li data-current="true">
+                          <strong>Presentación registrada</strong
+                          ><time>Referencia real del abogado</time>
+                        </li>
+                        <li>
+                          <strong>Cita registrada</strong><time>Fecha futura obligatoria</time>
+                        </li>
+                        <li>
+                          <strong>Resolución registrada</strong
+                          ><time>Favorable o desfavorable</time>
+                        </li>
+                      </ol>
+                      <div class="banner">
+                        <svg class="i"><use href="/icons.svg#info" /></svg>Registro manual: no se
+                        envía nada al SNM.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="phase-track" data-track aria-label="Fase del expediente">
+                  <div class="phase-track__item" data-phase="0" data-state="now">Borrador</div>
+                  <div class="phase-track__item" data-phase="1">En revisión</div>
+                  <div class="phase-track__item" data-phase="2">Listo para presentar</div>
+                  <div class="phase-track__item" data-phase="3">Seguimiento SNM</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- L05 · Módulos (bento) -->
+        <section class="section" id="producto" aria-labelledby="modulos-titulo">
+          <div class="container">
+            <div class="section__head" data-reveal>
+              <span class="eyebrow">Producto</span>
+              <h2 id="modulos-titulo">Nueve módulos para trabajar un caso de principio a fin</h2>
+              <p class="section__lead">
+                Un solo expediente, las mismas reglas de acceso. Nada se duplica.
+              </p>
+            </div>
+
+            <div class="bento">
+              <article class="tile tile--feature spot b-cartera" data-reveal>
+                <div class="tile__top">
+                  <span class="orb"
+                    ><svg class="i"><use href="/icons.svg#users" /></svg></span
+                  ><span class="tile__num">01</span>
+                </div>
+                <h3>Cartera de clientes</h3>
+                <p>Fichas sin cuenta, abogado titular obligatorio y aviso de duplicados.</p>
+                <div class="mv mv--list" aria-hidden="true">
+                  <div><span class="avatar">MR</span><b>María R. · Panamá</b><em>Titular</em></div>
+                  <div><span class="avatar">JL</span><b>Jun L. · China</b><em>Delegado</em></div>
+                  <div class="mv__warn">
+                    <span class="avatar">AK</span><b>A. Kovac · Serbia</b><em>Posible duplicado</em>
+                  </div>
+                </div>
+                <div class="tile__vis">
+                  <span class="chip" data-tone="violet"
+                    ><svg class="i"><use href="/icons.svg#user" /></svg><span>Titular</span></span
+                  ><span class="chip" data-tone="neutral"
+                    ><svg class="i"><use href="/icons.svg#users" /></svg
+                    ><span>Delegación</span></span
+                  ><span class="chip" data-tone="neutral"
+                    ><svg class="i"><use href="/icons.svg#id-card" /></svg
+                    ><span>RUEX opcional</span></span
+                  >
+                </div>
+              </article>
+              <article class="tile spot b-expedientes" data-reveal style="--i: 1">
+                <div class="tile__top">
+                  <span class="orb"
+                    ><svg class="i"><use href="/icons.svg#folder" /></svg></span
+                  ><span class="tile__num">02</span>
+                </div>
+                <h3>Expedientes por modalidad</h3>
+                <p>
+                  Formulario dinámico, borrador guardado y versión del catálogo fijada. Fase y
+                  seguimiento son estados distintos.
+                </p>
+
+                <div class="mv mv--case" aria-hidden="true">
+                  <div class="mv--case__head">
+                    <b>DEMO-0002 · Pensionado</b>
+                    <span class="chip" data-tone="warning"><span>En revisión</span></span>
+                  </div>
+                  <span class="mv--case__bar"><i></i></span>
+                  <ul>
+                    <li data-ok="1">Formulario completo<em>v3 del catálogo</em></li>
+                    <li data-ok="1">Documentos con huella<em>4 de 4</em></li>
+                    <li data-ok="1">Poder especial<em>Vigente</em></li>
+                    <li data-ok="1">Revisor independiente<em>Asignado</em></li>
+                    <li data-ok="0">Comprobación CSS<em>Pendiente</em></li>
+                    <li data-ok="0">Entrega al SNM<em>Registro manual</em></li>
+                  </ul>
+                </div>
+                <div class="tile__vis">
+                  <span class="chip" data-tone="violet"
+                    ><svg class="i"><use href="/icons.svg#pen" /></svg><span>Borrador</span></span
+                  >
+                  <span class="chip" data-tone="warning"
+                    ><svg class="i"><use href="/icons.svg#inbox" /></svg
+                    ><span>En revisión</span></span
+                  >
+                  <span class="chip" data-tone="danger"
+                    ><svg class="i"><use href="/icons.svg#alert" /></svg
+                    ><span>Subsanación</span></span
+                  >
+                  <span class="chip" data-tone="success"
+                    ><svg class="i"><use href="/icons.svg#check-circle" /></svg
+                    ><span>Listo</span></span
+                  >
+                </div>
+                <p class="tile__lbl">Seguimiento SNM · registro manual</p>
+                <div class="tile__vis">
+                  <span class="chip" data-tone="neutral"
+                    ><svg class="i"><use href="/icons.svg#clock" /></svg
+                    ><span>No presentado</span></span
+                  >
+                  <span class="chip" data-tone="info"
+                    ><svg class="i"><use href="/icons.svg#flag" /></svg
+                    ><span>Presentado</span></span
+                  >
+                  <span class="chip" data-tone="info"
+                    ><svg class="i"><use href="/icons.svg#route" /></svg
+                    ><span>En trámite</span></span
+                  >
+                  <span class="chip" data-tone="success"
+                    ><svg class="i"><use href="/icons.svg#check-circle" /></svg
+                    ><span>Resuelto</span></span
+                  >
+                </div>
+              </article>
+              <article class="tile spot b-documentos" data-reveal style="--i: 2">
+                <div class="tile__top">
+                  <span class="orb"
+                    ><svg class="i"><use href="/icons.svg#file-check" /></svg></span
+                  ><span class="tile__num">03</span>
+                </div>
+                <h3>Documentos</h3>
+                <p>Cuarentena, huella SHA-256 y versiones. Paquete con marca de agua.</p>
+                <div class="mv mv--doc" aria-hidden="true">
+                  <svg class="i"><use href="/icons.svg#file-check" /></svg>
+                  <div><b>poder-especial.pdf</b><code>sha256 · 9f2c71…a41e</code></div>
+                  <em>Limpio</em>
+                </div>
+              </article>
+              <article class="tile spot b-comprob" data-reveal style="--i: 3">
+                <div class="tile__top">
+                  <span class="orb"
+                    ><svg class="i"><use href="/icons.svg#shield" /></svg></span
+                  ><span class="tile__num">04</span>
+                </div>
+                <h3>Comprobaciones</h3>
+                <p>TE, CSS y RP con origen y estado visibles.</p>
+                <div class="mv mv--checks" aria-hidden="true">
+                  <span data-t="ok"><b>TE</b>Coincide</span>
+                  <span data-t="unk"><b>CSS</b>Desconocido</span>
+                  <span data-t="sim"><b>RP</b>Simulado</span>
+                </div>
+              </article>
+              <article class="tile spot b-revision" data-reveal style="--i: 1">
+                <div class="tile__top">
+                  <span class="orb"
+                    ><svg class="i"><use href="/icons.svg#inbox" /></svg></span
+                  ><span class="tile__num">05</span>
+                </div>
+                <h3>Revisión independiente</h3>
+                <p>
+                  Bandeja del revisor, preflight y decisiones con motivo. El revisor nunca es el
+                  responsable.
+                </p>
+                <div class="mv mv--pre" aria-hidden="true">
+                  <span data-ok="1">Requisitos</span><span data-ok="1">Documentos</span
+                  ><span data-ok="1">Poder</span><span data-ok="0">Comprobación TE</span>
+                </div>
+              </article>
+              <article class="tile spot b-segui" data-reveal style="--i: 2">
+                <div class="tile__top">
+                  <span class="orb"
+                    ><svg class="i"><use href="/icons.svg#route" /></svg></span
+                  ><span class="tile__num">06</span>
+                </div>
+                <h3>Seguimiento SNM</h3>
+                <p>Actuaciones registradas por el abogado, con bloqueos explicados.</p>
+                <div class="mv mv--timeline" aria-hidden="true">
+                  <span data-d="1"><i></i>Presentado</span>
+                  <span data-d="1"><i></i>En trámite</span>
+                  <span data-d="0"><i></i>Resuelto</span>
+                </div>
+              </article>
+              <article class="tile spot b-agenda" data-reveal style="--i: 3">
+                <div class="tile__top">
+                  <span class="orb"
+                    ><svg class="i"><use href="/icons.svg#calendar" /></svg></span
+                  ><span class="tile__num">07</span>
+                </div>
+                <h3>Agenda y plazos</h3>
+                <p>Citas, vencimientos y alertas con umbral configurable.</p>
+                <div class="mv mv--cal" aria-hidden="true">
+                  <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span> <b>12</b
+                  ><b>13</b><b class="hot">14</b><b>15</b><b class="soon">16</b>
+                </div>
+              </article>
+              <article class="tile tile--feature spot b-reportes" data-reveal style="--i: 1">
+                <div class="tile__top">
+                  <span class="orb"
+                    ><svg class="i"><use href="/icons.svg#bar-chart" /></svg></span
+                  ><span class="tile__num">08</span>
+                </div>
+                <h3>Reportes honestos</h3>
+                <p>
+                  Línea base, preparación y subsanaciones. Si no hay muestra suficiente, lo dice.
+                </p>
+                <div class="mv mv--bars" aria-hidden="true">
+                  <i style="--h: 38%"></i><i style="--h: 62%"></i><i style="--h: 48%"></i
+                  ><i style="--h: 80%"></i><i style="--h: 56%"></i><i style="--h: 70%"></i
+                  ><i style="--h: 90%"></i>
+                </div>
+                <div class="tile__vis">
+                  <span class="chip" data-tone="neutral"
+                    ><svg class="i"><use href="/icons.svg#info" /></svg
+                    ><span>Sin datos suficientes</span></span
+                  >
+                </div>
+              </article>
+              <article class="tile spot b-admin" data-reveal style="--i: 2">
+                <div class="tile__top">
+                  <span class="orb"
+                    ><svg class="i"><use href="/icons.svg#building" /></svg></span
+                  ><span class="tile__num">09</span>
+                </div>
+                <h3>Administración del bufete</h3>
+                <p>Equipo, roles, invitaciones, 2FA, auditoría y licencia.</p>
+                <div class="mv mv--roles" aria-hidden="true">
+                  <span>Administrador</span><span>Abogado</span><span>Revisor</span
+                  ><span>Auditor</span><span>Proveedor</span>
+                </div>
+                <div class="mv mv--audit" aria-hidden="true">
+                  <div><code>#a41e</code><b>Invitación enviada</b><em>hace 2 min</em></div>
+                  <div><code>#9f2c</code><b>Rol actualizado</b><em>hace 1 h</em></div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- L06 · Comprobaciones honestas -->
+        <section class="section section--deep" aria-labelledby="verif-titulo">
+          <div class="container verify">
+            <div class="verify__copy" data-reveal>
+              <span class="eyebrow">Comprobaciones honestas</span>
+              <h2 id="verif-titulo">Cuando no se sabe, se dice que no se sabe</h2>
+              <p class="section__lead">
+                La interfaz nunca convierte un fallo técnico en un falso negativo. Cada resultado
+                lleva su estado, su origen y su fecha.
+              </p>
+              <p class="verify__eq">
+                <span>Desconocido</span><svg class="i"><use href="/icons.svg#arrow-right" /></svg
+                ><s>No coincide</s>
+              </p>
+              <p class="text-3" style="font-size: 0.875rem">
+                «Desconocido no es No coincide»: una respuesta nula, una consulta sin conexión o una
+                simulación se muestran por separado.
+              </p>
+            </div>
+            <div class="bezel" data-reveal style="--i: 1" data-verdict>
+              <div class="bezel__core verdict">
+                <div class="verdict__head">
+                  <span><b>Comprobación de ejemplo</b>TE · vínculo civil del cónyuge</span>
+                  <span class="chip chip--dashed" data-tone="info"
+                    ><svg class="i"><use href="/icons.svg#stamp" /></svg
+                    ><span>Demostración</span></span
+                  >
+                </div>
+                <div class="verdict__main">
+                  <span class="chip" data-tone="success" data-verdict-chip
+                    ><svg class="i"><use href="/icons.svg#check-circle" /></svg
+                    ><span>Coincide</span></span
+                  >
+                  <p class="verdict__txt" data-verdict-txt>
+                    La entidad confirmó los datos enviados. Se guarda la respuesta, la fecha y la
+                    autorización de consulta usada.
+                  </p>
+                </div>
+                <div class="verdict__opts" role="group" aria-label="Elegir un resultado de ejemplo">
+                  <button class="chip-filter" type="button" data-v="COINCIDE" aria-pressed="true">
+                    Coincide
+                  </button>
+                  <button
+                    class="chip-filter"
+                    type="button"
+                    data-v="NO_COINCIDE"
+                    aria-pressed="false"
+                  >
+                    No coincide
+                  </button>
+                  <button
+                    class="chip-filter"
+                    type="button"
+                    data-v="DESCONOCIDO"
+                    aria-pressed="false"
+                  >
+                    Desconocido
+                  </button>
+                  <button
+                    class="chip-filter"
+                    type="button"
+                    data-v="SIN_CONEXION"
+                    aria-pressed="false"
+                  >
+                    Sin conexión
+                  </button>
+                  <button class="chip-filter" type="button" data-v="SIMULADO" aria-pressed="false">
+                    Simulado
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- L07 · Seguridad -->
+        <section class="section" id="seguridad" aria-labelledby="seg-titulo">
+          <div class="container">
+            <div class="section__head" data-reveal>
+              <span class="eyebrow">Seguridad y aislamiento</span>
+              <h2 id="seg-titulo">Cada bufete en su propio espacio, con rastro verificable</h2>
+              <p class="section__lead">
+                Acceso por rol, bufete y relación con el caso, aplicado en servidor y en base de
+                datos.
+              </p>
+            </div>
+            <div class="seals" data-reveal>
+              <article class="seal">
+                <span class="seal__badge" aria-hidden="true">
+                  <svg viewBox="0 0 120 120">
+                    <circle class="ring" cx="60" cy="60" r="54" />
+                    <circle class="ring ring--in" cx="60" cy="60" r="44" />
+                  </svg>
+                  <b>81</b>
+                </span>
+                <h3>Ley 81</h3>
+                <p>Datos mínimos y autorización previa por diseño.</p>
+              </article>
+              <article class="seal">
+                <span class="seal__badge" aria-hidden="true">
+                  <svg viewBox="0 0 120 120">
+                    <circle class="ring" cx="60" cy="60" r="54" />
+                    <circle class="ring ring--in" cx="60" cy="60" r="44" />
+                  </svg>
+                  <svg class="i"><use href="/icons.svg#building" /></svg>
+                </span>
+                <h3>Aislamiento por bufete</h3>
+                <p>RLS: el aislamiento vive también en la base de datos.</p>
+              </article>
+              <article class="seal">
+                <span class="seal__badge" aria-hidden="true">
+                  <svg viewBox="0 0 120 120">
+                    <circle class="ring" cx="60" cy="60" r="54" />
+                    <circle class="ring ring--in" cx="60" cy="60" r="44" />
+                  </svg>
+                  <svg class="i"><use href="/icons.svg#hash" /></svg>
+                </span>
+                <h3>Auditoría encadenada</h3>
+                <p>Cada evento enlaza el hash del anterior.</p>
+              </article>
+              <article class="seal">
+                <span class="seal__badge" aria-hidden="true">
+                  <svg viewBox="0 0 120 120">
+                    <circle class="ring" cx="60" cy="60" r="54" />
+                    <circle class="ring ring--in" cx="60" cy="60" r="44" />
+                  </svg>
+                  <svg class="i"><use href="/icons.svg#lock" /></svg>
+                </span>
+                <h3>Sesión y 2FA</h3>
+                <p>Cookie HttpOnly y segundo factor opcional.</p>
+              </article>
+            </div>
+            <div class="sec-grid">
+              <article class="sec-card sec-card--iso" data-reveal>
+                <svg
+                  class="sec-diagram"
+                  viewBox="0 0 360 170"
+                  role="img"
+                  aria-label="Dos bufetes separados por un muro: la consulta del bufete B a datos del bufete A es rechazada."
+                >
+                  <rect class="box" x="8" y="14" width="140" height="130" rx="16" />
+                  <rect class="box" x="212" y="14" width="140" height="130" rx="16" />
+                  <text class="t-strong" x="78" y="40" text-anchor="middle">Bufete A</text>
+                  <text class="t-strong" x="282" y="40" text-anchor="middle">Bufete B</text>
+                  <g fill="none" stroke="var(--c-primary)" stroke-width="1.4">
+                    <rect x="34" y="60" width="88" height="14" rx="7" />
+                    <rect x="34" y="84" width="88" height="14" rx="7" />
+                    <rect x="34" y="108" width="88" height="14" rx="7" />
+                    <rect x="238" y="60" width="88" height="14" rx="7" />
+                    <rect x="238" y="84" width="88" height="14" rx="7" />
+                    <rect x="238" y="108" width="88" height="14" rx="7" />
+                  </g>
+                  <path class="wall" d="M180 8v136" />
+                  <g transform="translate(168 70)">
+                    <rect
+                      x="0"
+                      y="12"
+                      width="24"
+                      height="20"
+                      rx="5"
+                      fill="var(--c-bg)"
+                      stroke="var(--c-danger)"
+                      stroke-width="1.6"
+                    />
+                    <path
+                      d="M5 12V8a7 7 0 0 1 14 0v4"
+                      fill="none"
+                      stroke="var(--c-danger)"
+                      stroke-width="1.6"
+                    />
+                  </g>
+                  <g class="bounce">
+                    <path
+                      class="arrow"
+                      d="M232 128h-30M214 118l-12 10 12 10"
+                      transform="translate(-14 0)"
+                    />
+                  </g>
+                  <text x="180" y="162" text-anchor="middle" style="fill: var(--c-danger)">
+                    acceso denegado
+                  </text>
+                </svg>
+                <h3>Así se ve el aislamiento</h3>
+                <p>Un usuario de otro bufete no ve registros ajenos, ni por una URL adivinada.</p>
+              </article>
+              <article class="sec-card sec-card--hash" data-reveal style="--i: 1">
+                <svg
+                  class="sec-diagram"
+                  viewBox="0 0 360 170"
+                  role="img"
+                  aria-label="Cuatro eventos de auditoría enlazados por hash."
+                >
+                  <g data-draw>
+                    <rect class="block" x="8" y="52" width="74" height="62" rx="12" />
+                    <rect class="block" x="100" y="52" width="74" height="62" rx="12" />
+                    <rect class="block" x="192" y="52" width="74" height="62" rx="12" />
+                    <rect class="block" x="284" y="52" width="68" height="62" rx="12" />
+                    <path class="link" d="M82 83h18M174 83h18M266 83h18" />
+                  </g>
+                  <g class="t-strong" text-anchor="middle">
+                    <text x="45" y="76">evento 1</text>
+                    <text x="137" y="76">evento 2</text>
+                    <text x="229" y="76">evento 3</text>
+                    <text x="318" y="76">evento 4</text>
+                  </g>
+                  <g text-anchor="middle">
+                    <text x="45" y="96">hash 0</text>
+                    <text x="137" y="96">hash 1</text>
+                    <text x="229" y="96">hash 2</text>
+                    <text x="318" y="96">hash 3</text>
+                  </g>
+                  <text x="180" y="150" text-anchor="middle">
+                    Cada evento incluye el hash del anterior
+                  </text>
+                </svg>
+                <h3>Así se verifica la cadena</h3>
+                <p>Alterar un evento rompe el enlace y la verificación lo muestra.</p>
+              </article>
+
+              <p class="sec-note" data-reveal>
+                <svg class="i"><use href="/icons.svg#info" /></svg>
+                <span>
+                  Diseñado con datos mínimos y autorización previa, pensando en la Ley 81 de
+                  protección de datos personales.
+                  <strong>No sustituye asesoría legal ni certifica cumplimiento.</strong>
+                </span>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- L08 · Modalidades -->
+        <section class="section section--deep" id="modalidades" aria-labelledby="mod-titulo">
+          <div class="container">
+            <div class="section__head" data-reveal>
+              <span class="eyebrow">Modalidades</span>
+              <h2 id="mod-titulo">Cinco de núcleo y dos de ampliación</h2>
+              <p class="section__lead">
+                Los requisitos son configuración, no interpretación legal: todos se publican con
+                fuente, fecha y aprobador, y hasta entonces se marcan <strong>A validar</strong>.
+              </p>
+            </div>
+            <div
+              class="carousel"
+              data-carousel
+              tabindex="0"
+              role="region"
+              aria-label="Modalidades de trámite, desliza para ver más"
+            >
+              <article class="mod-card spot">
+                <span class="orb"
+                  ><svg class="i"><use href="/icons.svg#users" /></svg
+                ></span>
+                <h3>Matrimonio</h3>
+                <p>
+                  Piloto del primer recorrido completo. Datos del cónyuge y del matrimonio, con
+                  comprobaciones del TE sobre identidad y vínculo civil.
+                </p>
+                <div class="mod-card__tags">
+                  <span class="chip" data-tone="violet"><span>Núcleo</span></span
+                  ><span class="chip" data-tone="warning"
+                    ><svg class="i"><use href="/icons.svg#alert" /></svg
+                    ><span>A validar</span></span
+                  >
+                </div>
+              </article>
+              <article class="mod-card spot">
+                <span class="orb"
+                  ><svg class="i"><use href="/icons.svg#card" /></svg
+                ></span>
+                <h3>Pensionado</h3>
+                <p>
+                  Entidad y país de la pensión, tipo, moneda e importe mensual. No se precarga
+                  ningún monto mínimo legal.
+                </p>
+                <div class="mod-card__tags">
+                  <span class="chip" data-tone="violet"><span>Núcleo</span></span
+                  ><span class="chip" data-tone="warning"
+                    ><svg class="i"><use href="/icons.svg#alert" /></svg
+                    ><span>A validar</span></span
+                  >
+                </div>
+              </article>
+              <article class="mod-card spot">
+                <span class="orb"
+                  ><svg class="i"><use href="/icons.svg#doc" /></svg
+                ></span>
+                <h3>Educación</h3>
+                <p>
+                  Institución, programa, nivel y fechas de estudio. El formulario no incluye campos
+                  laborales.
+                </p>
+                <div class="mod-card__tags">
+                  <span class="chip" data-tone="violet"><span>Núcleo</span></span
+                  ><span class="chip" data-tone="warning"
+                    ><svg class="i"><use href="/icons.svg#alert" /></svg
+                    ><span>A validar</span></span
+                  >
+                </div>
+              </article>
+              <article class="mod-card spot">
+                <span class="orb"
+                  ><svg class="i"><use href="/icons.svg#building" /></svg
+                ></span>
+                <h3>Solvencia económica</h3>
+                <p>
+                  Opción económica configurada, con campos condicionales del depósito y adjuntos que
+                  se recalculan al cambiar la opción.
+                </p>
+                <div class="mod-card__tags">
+                  <span class="chip" data-tone="violet"><span>Núcleo</span></span
+                  ><span class="chip" data-tone="warning"
+                    ><svg class="i"><use href="/icons.svg#alert" /></svg
+                    ><span>A validar</span></span
+                  >
+                </div>
+              </article>
+              <article class="mod-card spot">
+                <span class="orb"
+                  ><svg class="i"><use href="/icons.svg#globe" /></svg
+                ></span>
+                <h3>Visa de turista</h3>
+                <p>
+                  Motivo, fecha prevista de entrada, duración y alojamiento. Se rotula siempre como
+                  <strong>no es residencia</strong>.
+                </p>
+                <div class="mod-card__tags">
+                  <span class="chip" data-tone="violet"><span>Núcleo</span></span
+                  ><span class="chip" data-tone="danger"
+                    ><svg class="i"><use href="/icons.svg#x-circle" /></svg
+                    ><span>No es residencia</span></span
+                  >
+                </div>
+              </article>
+              <article class="mod-card mod-card--ext spot">
+                <span class="orb"
+                  ><svg class="i"><use href="/icons.svg#users" /></svg
+                ></span>
+                <h3>Dependiente de residente permanente</h3>
+                <p>
+                  Parentesco y datos del residente. No se puede crear un expediente hasta que el
+                  proveedor publique la versión con fuente oficial.
+                </p>
+                <div class="mod-card__tags">
+                  <span class="chip chip--dashed" data-tone="violet"
+                    ><svg class="i"><use href="/icons.svg#sparkle" /></svg
+                    ><span>Ampliación</span></span
+                  ><span class="chip" data-tone="warning"
+                    ><svg class="i"><use href="/icons.svg#alert" /></svg
+                    ><span>A validar</span></span
+                  >
+                </div>
+              </article>
+              <article class="mod-card mod-card--ext spot">
+                <span class="orb"
+                  ><svg class="i"><use href="/icons.svg#briefcase" /></svg
+                ></span>
+                <h3>Personal de Panamá Pacífico</h3>
+                <p>
+                  Empleador, cargo y contrato, con comprobaciones CSS y RP. Su aceptación se prueba
+                  por separado, sin formulario genérico.
+                </p>
+                <div class="mod-card__tags">
+                  <span class="chip chip--dashed" data-tone="violet"
+                    ><svg class="i"><use href="/icons.svg#sparkle" /></svg
+                    ><span>Ampliación</span></span
+                  ><span class="chip" data-tone="warning"
+                    ><svg class="i"><use href="/icons.svg#alert" /></svg
+                    ><span>A validar</span></span
+                  >
+                </div>
+              </article>
+            </div>
+            <div class="carousel__ctl">
+              <div class="dots" data-dots role="group" aria-label="Ir a la modalidad"></div>
+              <div class="carousel__btns">
+                <button
+                  class="btn-icon btn-icon--outline"
+                  type="button"
+                  data-prev
+                  aria-label="Anterior"
+                >
+                  <svg class="i"><use href="/icons.svg#chevron-left" /></svg>
+                </button>
+                <button
+                  class="btn-icon btn-icon--outline"
+                  type="button"
+                  data-next
+                  aria-label="Siguiente"
+                >
+                  <svg class="i"><use href="/icons.svg#chevron-right" /></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- L09 · Roles -->
+        <section class="section" aria-labelledby="roles-titulo">
+          <div class="container roles">
+            <div class="section__head" data-reveal>
+              <span class="eyebrow">Roles</span>
+              <h2 id="roles-titulo">Quién puede hacer qué, sin ambigüedad</h2>
+              <p class="section__lead">
+                La matriz de permisos es la única fuente de verdad. No existe el rol «socio», y la
+                licencia o la administración nunca crean facultad profesional.
+              </p>
+            </div>
+            <div data-reveal>
+              <div class="tabs" role="tablist" aria-label="Roles del bufete" data-tabs>
+                <button
+                  type="button"
+                  role="tab"
+                  id="t-adm"
+                  aria-controls="p-adm"
+                  aria-selected="true"
+                >
+                  Administrador
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  id="t-abg"
+                  aria-controls="p-abg"
+                  aria-selected="false"
+                >
+                  Abogado
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  id="t-asi"
+                  aria-controls="p-asi"
+                  aria-selected="false"
+                >
+                  Asistente
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  id="t-rev"
+                  aria-controls="p-rev"
+                  aria-selected="false"
+                >
+                  Revisor
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  id="t-aud"
+                  aria-controls="p-aud"
+                  aria-selected="false"
+                >
+                  Auditor
+                </button>
+              </div>
+            </div>
+            <div class="bezel" data-reveal style="--i: 1">
+              <div class="bezel__core">
+                <div
+                  class="roles__panel tabpanel"
+                  role="tabpanel"
+                  id="p-adm"
+                  aria-labelledby="t-adm"
+                >
+                  <div class="roles__cols">
+                    <div class="roles__col roles__col--yes">
+                      <h3>
+                        <svg class="i i--sm"><use href="/icons.svg#check-circle" /></svg>Puede
+                      </h3>
+                      <ul>
+                        <li>
+                          <svg class="i i--sm"><use href="/icons.svg#check" /></svg>Gestionar
+                          personal, roles, invitaciones y 2FA de miembros
+                        </li>
+                        <li>
+                          <svg class="i i--sm"><use href="/icons.svg#check" /></svg>Consultar
+                          auditoría, reportes y la cartera del bufete con datos minimizados
+                        </li>
+                        <li>
+                          <svg class="i i--sm"><use href="/icons.svg#check" /></svg>Administrar
+                          licencia, pagos, privacidad y accesos excepcionales de soporte
+                        </li>
+                      </ul>
+                    </div>
+                    <div class="roles__col roles__col--no">
+                      <h3>
+                        <svg class="i i--sm"><use href="/icons.svg#x-circle" /></svg>No puede
+                      </h3>
+                      <ul>
+                        <li>
+                          <svg class="i i--sm"><use href="/icons.svg#x" /></svg>Ejecutar
+                          comprobaciones con entidades
+                        </li>
+                        <li>
+                          <svg class="i i--sm"><use href="/icons.svg#x" /></svg>Crear expedientes ni
+                          crear o corregir clientes (salvo que sea titular)
+                        </li>
+                        <li>
+                          <svg class="i i--sm"><use href="/icons.svg#x" /></svg>Registrar
+                          actuaciones ante el SNM sin ser abogado responsable facultado
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="roles__panel tabpanel"
+                  role="tabpanel"
+                  id="p-abg"
+                  aria-labelledby="t-abg"
+                  hidden
+                >
+                  <div class="roles__cols">
+                    <div class="roles__col roles__col--yes">
+                      <h3>
+                        <svg class="i i--sm"><use href="/icons.svg#check-circle" /></svg>Puede
+                      </h3>
+                      <ul>
+                        <li>
+                          <svg class="i i--sm"><use href="/icons.svg#check" /></svg>Trabajar su
+                          cartera y los casos a su cargo; crear expedientes desde la ficha
+                        </li>
+                        <li>
+                          <svg class="i i--sm"><use href="/icons.svg#check" /></svg>Preparar
+                          borradores, registrar poderes y ejecutar comprobaciones con autorización
+                          vigente
+                        </li>
+                        <li>
+                          <svg class="i i--sm"><use href="/icons.svg#check" /></svg>Remitir a
+                          revisión y registrar el seguimiento con poder vigente
+                        </li>
+                      </ul>
+                    </div>
+                    <div class="roles__col roles__col--no">
+                      <h3>
+                        <svg class="i i--sm"><use href="/icons.svg#x-circle" /></svg>No puede
+                      </h3>
+                      <ul>
+                        <li>
+                          <svg class="i i--sm"><use href="/icons.svg#x" /></svg>Aprobar el caso que
+                          él mismo preparó
+                        </li>
+                        <li>
+                          <svg class="i i--sm"><use href="/icons.svg#x" /></svg>Asignar titular o
+                          responsable sin facultad delegada
+                        </li>
+                        <li>
+                          <svg class="i i--sm"><use href="/icons.svg#x" /></svg>Gestionar personal,
+                          licencia o privacidad del bufete
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="roles__panel tabpanel"
+                  role="tabpanel"
+                  id="p-asi"
+                  aria-labelledby="t-asi"
+                  hidden
+                >
+                  <div class="roles__cols">
+                    <div class="roles__col roles__col--yes">
+                      <h3>
+                        <svg class="i i--sm"><use href="/icons.svg#check-circle" /></svg>Puede
+                      </h3>
+                      <ul>
+                        <li>
+                          <svg class="i i--sm"><use href="/icons.svg#check" /></svg>Preparar
+                          borradores de los clientes que se le delegaron mientras la delegación esté
+                          vigente
+                        </li>
+                        <li>
+                          <svg class="i i--sm"><use href="/icons.svg#check" /></svg>Adjuntar y
+                          reemplazar documentos en versiones en borrador
+                        </li>
+                      </ul>
+                    </div>
+                    <div class="roles__col roles__col--no">
+                      <h3>
+                        <svg class="i i--sm"><use href="/icons.svg#x-circle" /></svg>No puede
+                      </h3>
+                      <ul>
+                        <li>
+                          <svg class="i i--sm"><use href="/icons.svg#x" /></svg>Ejecutar
+                          comprobaciones, remitir, aprobar ni registrar actuaciones
+                        </li>
+                        <li>
+                          <svg class="i i--sm"><use href="/icons.svg#x" /></svg>Ver clientes sin
+                          delegación vigente
+                        </li>
+                        <li>
+                          <svg class="i i--sm"><use href="/icons.svg#x" /></svg>Combinar su rol con
+                          revisor o auditor
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="roles__panel tabpanel"
+                  role="tabpanel"
+                  id="p-rev"
+                  aria-labelledby="t-rev"
+                  hidden
+                >
+                  <div class="roles__cols">
+                    <div class="roles__col roles__col--yes">
+                      <h3>
+                        <svg class="i i--sm"><use href="/icons.svg#check-circle" /></svg>Puede
+                      </h3>
+                      <ul>
+                        <li>
+                          <svg class="i i--sm"><use href="/icons.svg#check" /></svg>Revisar y
+                          aprobar casos asignados e independientes
+                        </li>
+                        <li>
+                          <svg class="i i--sm"><use href="/icons.svg#check" /></svg>Aceptar u
+                          observar documentos con motivo y descargar adjuntos del caso asignado
+                        </li>
+                      </ul>
+                    </div>
+                    <div class="roles__col roles__col--no">
+                      <h3>
+                        <svg class="i i--sm"><use href="/icons.svg#x-circle" /></svg>No puede
+                      </h3>
+                      <ul>
+                        <li>
+                          <svg class="i i--sm"><use href="/icons.svg#x" /></svg>Aprobar el caso que
+                          él mismo preparó
+                        </li>
+                        <li>
+                          <svg class="i i--sm"><use href="/icons.svg#x" /></svg>Editar el expediente
+                          de forma ordinaria
+                        </li>
+                        <li>
+                          <svg class="i i--sm"><use href="/icons.svg#x" /></svg>Registrar
+                          actuaciones solo por ser revisor
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="roles__panel tabpanel"
+                  role="tabpanel"
+                  id="p-aud"
+                  aria-labelledby="t-aud"
+                  hidden
+                >
+                  <div class="roles__cols">
+                    <div class="roles__col roles__col--yes">
+                      <h3>
+                        <svg class="i i--sm"><use href="/icons.svg#check-circle" /></svg>Puede
+                      </h3>
+                      <ul>
+                        <li>
+                          <svg class="i i--sm"><use href="/icons.svg#check" /></svg>Consultar la
+                          auditoría y verificar la cadena de hash
+                        </li>
+                        <li>
+                          <svg class="i i--sm"><use href="/icons.svg#check" /></svg>Ver indicadores
+                          agregados y minimizados
+                        </li>
+                      </ul>
+                    </div>
+                    <div class="roles__col roles__col--no">
+                      <h3>
+                        <svg class="i i--sm"><use href="/icons.svg#x-circle" /></svg>No puede
+                      </h3>
+                      <ul>
+                        <li>
+                          <svg class="i i--sm"><use href="/icons.svg#x" /></svg>Ver el contenido de
+                          expedientes ni documentos
+                        </li>
+                        <li>
+                          <svg class="i i--sm"><use href="/icons.svg#x" /></svg>Modificar ningún
+                          dato del bufete
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- L10 · Licencias -->
+        <section class="section section--deep" id="licencias" aria-labelledby="lic-titulo">
+          <div class="container">
+            <div class="section__head section__head--center" data-reveal>
+              <span class="eyebrow">Licencias</span>
+              <h2 id="lic-titulo">Tres planes, definidos por condiciones</h2>
+              <p class="section__lead">
+                No publicamos precios: las condiciones se acuerdan con cada bufete.
+              </p>
+            </div>
+            <div class="plans">
+              <article class="plan" data-reveal>
+                <div>
+                  <h3>Esencial</h3>
+                  <p class="plan__for">Bufetes que empiezan a ordenar su cartera.</p>
+                </div>
+                <ul>
+                  <li>
+                    <svg class="i i--sm"><use href="/icons.svg#check" /></svg>Cartera y fichas de
+                    clientes sin cuenta
+                  </li>
+                  <li>
+                    <svg class="i i--sm"><use href="/icons.svg#check" /></svg>Expedientes por
+                    modalidad con formulario dinámico
+                  </li>
+                  <li>
+                    <svg class="i i--sm"><use href="/icons.svg#check" /></svg>Documentos con
+                    cuarentena y huella
+                  </li>
+                  <li>
+                    <svg class="i i--sm"><use href="/icons.svg#check" /></svg>Revisión independiente
+                    y seguimiento manual
+                  </li>
+                </ul>
+                <p class="plan__cond">Condiciones a convenir con el bufete.</p>
+                <a class="btn btn--secondary btn--lg btn--no-ico btn--block" href="#cta"
+                  >Solicitar licencia</a
+                >
+              </article>
+              <article class="plan plan--rec" data-reveal style="--i: 1">
+                <div>
+                  <h3>Profesional</h3>
+                  <p class="plan__for">Bufetes que trabajan con entidades y equipos.</p>
+                </div>
+                <ul>
+                  <li>
+                    <svg class="i i--sm"><use href="/icons.svg#check" /></svg>Todo lo del plan
+                    Esencial
+                  </li>
+                  <li>
+                    <svg class="i i--sm"><use href="/icons.svg#check" /></svg>Comprobaciones TE, CSS
+                    y RP con estado explícito
+                  </li>
+                  <li>
+                    <svg class="i i--sm"><use href="/icons.svg#check" /></svg>Agenda, plazos,
+                    reportes y notificaciones
+                  </li>
+                  <li>
+                    <svg class="i i--sm"><use href="/icons.svg#check" /></svg>2FA y auditoría con
+                    cadena de hash
+                  </li>
+                </ul>
+                <p class="plan__cond">Condiciones a convenir con el bufete.</p>
+                <a class="btn btn--primary btn--lg" href="#cta" data-magnetic
+                  >Solicitar licencia<span class="btn__ico"
+                    ><svg class="i"><use href="/icons.svg#arrow-up-right" /></svg></span
+                ></a>
+              </article>
+              <article class="plan" data-reveal style="--i: 2">
+                <div>
+                  <h3>Institucional</h3>
+                  <p class="plan__for">Organizaciones con requisitos propios.</p>
+                </div>
+                <ul>
+                  <li>
+                    <svg class="i i--sm"><use href="/icons.svg#check" /></svg>Todo lo del plan
+                    Profesional
+                  </li>
+                  <li>
+                    <svg class="i i--sm"><use href="/icons.svg#check" /></svg>Política de retención
+                    y derechos configurable
+                  </li>
+                  <li>
+                    <svg class="i i--sm"><use href="/icons.svg#check" /></svg>Integraciones con
+                    credenciales propias del bufete
+                  </li>
+                  <li>
+                    <svg class="i i--sm"><use href="/icons.svg#check" /></svg>Soporte con acceso
+                    excepcional auditado
+                  </li>
+                </ul>
+                <p class="plan__cond">Condiciones a convenir con el bufete.</p>
+                <a class="btn btn--secondary btn--lg btn--no-ico btn--block" href="#cta"
+                  >Solicitar licencia</a
+                >
+              </article>
+            </div>
+            <p class="plans__note" data-reveal>
+              <svg class="i"><use href="/icons.svg#info" /></svg>
+              <span>
+                Si la licencia vence, el portal pasa a <strong>solo lectura</strong>: las consultas
+                y los documentos se conservan, pero no se pueden crear ni modificar expedientes.
+              </span>
+            </p>
+          </div>
+        </section>
+
+        <!-- L11 · FAQ -->
+        <section class="section" id="faq" aria-labelledby="faq-titulo">
+          <div class="container faq">
+            <div class="section__head" data-reveal>
+              <span class="eyebrow">Preguntas frecuentes</span>
+              <h2 id="faq-titulo">Lo que suelen preguntar los bufetes</h2>
+            </div>
+            <div class="accordion" data-reveal style="--i: 1">
+              <details name="faq">
+                <summary>¿El cliente migrante necesita una cuenta?</summary>
+                <div class="accordion__body">
+                  <p>
+                    No. La ficha del cliente la mantiene el bufete; el migrante no ingresa a la
+                    plataforma. Cada cliente tiene un abogado titular desde el alta, aunque todavía
+                    no tenga expediente ni RUEX.
+                  </p>
+                </div>
+              </details>
+              <details name="faq">
+                <summary>¿La plataforma envía algo al SNM?</summary>
+                <div class="accordion__body">
+                  <p>
+                    No. El SNM decide fuera del portal. El abogado registra manualmente la
+                    presentación, las citas y la resolución; registrar no es enviar, y la interfaz
+                    lo recuerda donde corresponde.
+                  </p>
+                </div>
+              </details>
+              <details name="faq">
+                <summary>¿Cómo se simulan las entidades TE, CSS y RP?</summary>
+                <div class="accordion__body">
+                  <p>
+                    Mientras no exista acceso institucional autorizado, los conectores quedan «Sin
+                    conexión» o devuelven resultados rotulados SIMULADO. Un resultado simulado nunca
+                    se presenta como real ni se mezcla con los reales en los reportes.
+                  </p>
+                </div>
+              </details>
+              <details name="faq">
+                <summary>¿Qué datos se transmiten a una entidad?</summary>
+                <div class="accordion__body">
+                  <p>
+                    Solo los campos mínimos que exige cada comprobación y únicamente con una
+                    autorización de consulta vigente. Antes de comprobar, el portal muestra una
+                    vista previa de esos campos.
+                  </p>
+                </div>
+              </details>
+              <details name="faq">
+                <summary>¿Qué pasa si vence la licencia?</summary>
+                <div class="accordion__body">
+                  <p>
+                    El portal pasa a solo lectura. Se conservan las consultas y los documentos; no
+                    se pueden crear ni modificar expedientes hasta renovar.
+                  </p>
+                </div>
+              </details>
+              <details name="faq">
+                <summary>¿Los requisitos de cada modalidad son definitivos?</summary>
+                <div class="accordion__body">
+                  <p>
+                    No. Son configuración y están marcados «A validar» hasta que el proveedor
+                    publique cada versión con su fuente oficial, fecha de revisión y aprobador. La
+                    plataforma no sustituye la asesoría legal.
+                  </p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </section>
+
+        <!-- L12 · CTA final -->
+        <section class="cta-final" id="cta" aria-labelledby="cta-titulo">
+          <div class="halo-field" aria-hidden="true">
+            <div
+              class="halo halo--c"
+              style="--s: 80vmax; --o: 0.7; --d: 30s; inset-block-start: 62%"
+            ></div>
+          </div>
+          <div class="container cta-final__inner">
+            <div class="logo-orb" data-reveal="scale">
+              <img
+                src="/brand/logo-icono-oscuro-512.webp"
+                width="144"
+                height="144"
+                alt=""
+                loading="lazy"
+              />
+            </div>
+            <h2 id="cta-titulo" data-reveal>Ordena tu próximo expediente con criterio y calma</h2>
+            <p class="section__lead" data-reveal style="--i: 1">
+              Entra si ya tienes licencia, o explora la demostración con datos ficticios.
+            </p>
+            <div class="cta-final__btns" data-reveal style="--i: 2">
+              <a class="btn btn--primary btn--lg" href="/login" data-magnetic
+                >Ingresar al portal<span class="btn__ico"
+                  ><svg class="i"><use href="/icons.svg#arrow-up-right" /></svg></span
+              ></a>
+              <a class="btn btn--secondary btn--lg btn--no-ico" href="/app" data-magnetic
+                >Ver demostración</a
+              >
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- L13 · Footer -->
+      <footer class="site-footer">
+        <div class="container">
+          <div class="site-footer__grid">
+            <div>
+              <a class="brand" href="/" aria-label="Trámites Migratorios, inicio">
+                <img
+                  src="/brand/logo-icono-512.webp"
+                  width="36"
+                  height="36"
+                  alt=""
+                  loading="lazy"
+                />
+                <span>Trámites Migratorios</span>
+              </a>
+              <p class="text-3" style="margin-top: 1rem; max-width: 22rem; font-size: 0.875rem">
+                Portal para bufetes de migración en Panamá. Prepara, verifica y da seguimiento; el
+                SNM decide.
+              </p>
+            </div>
+            <nav aria-label="Producto">
+              <h3>Producto</h3>
+              <ul>
+                <li><a href="#producto">Módulos</a></li>
+                <li><a href="#como-funciona">Cómo funciona</a></li>
+                <li><a href="#modalidades">Modalidades</a></li>
+                <li><a href="#licencias">Licencias</a></li>
+              </ul>
+            </nav>
+            <nav aria-label="Confianza">
+              <h3>Confianza</h3>
+              <ul>
+                <li><a href="#seguridad">Seguridad</a></li>
+                <li><a href="/alcance">Estado del alcance</a></li>
+                <li><a href="#faq">Preguntas frecuentes</a></li>
+              </ul>
+            </nav>
+            <nav aria-label="Cuenta">
+              <h3>Cuenta</h3>
+              <ul>
+                <li><a href="/login">Ingresar</a></li>
+                <li><a href="/recuperar">Recuperar acceso</a></li>
+                <li><a href="/app">Demostración</a></li>
+              </ul>
+            </nav>
+          </div>
+          <div class="site-footer__bottom">
+            <span>© 2026 Trámites Migratorios · Demostración académica</span>
+            <span class="cluster" style="--gap: 1rem">
+              <span>Accesibilidad: teclado completo y movimiento reducible</span>
+              <label class="switch"
+                ><input type="checkbox" data-reduce-toggle /><span>Reducir animaciones</span></label
+              >
+            </span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

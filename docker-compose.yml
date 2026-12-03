@@ -1,0 +1,139 @@
+# Plataforma de Tramites Migratorios - entorno local.
+# Todo parametrizado por .env (generar con scripts/generar-env.*). Sin secretos en este archivo.
+name: tramites
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?defina POSTGRES_DB en .env}
+      POSTGRES_USER: ${POSTGRES_SUPERUSER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_SUPERUSER_PASSWORD:?defina POSTGRES_SUPERUSER_PASSWORD en .env}
+      POSTGRES_OWNER_USER: ${POSTGRES_OWNER_USER:-tm_owner}
+      POSTGRES_OWNER_PASSWORD: ${POSTGRES_OWNER_PASSWORD:?defina POSTGRES_OWNER_PASSWORD en .env}
+      POSTGRES_APP_USER: ${POSTGRES_APP_USER:-tm_app}
+      POSTGRES_APP_PASSWORD: ${POSTGRES_APP_PASSWORD:?defina POSTGRES_APP_PASSWORD en .env}
+    ports:
+      # Solo loopback. 5433 en el host porque 5432 suele estar ocupado por un PostgreSQL local.
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-5433}:5432"
+    volumes:
+      - tramites_pgdata:/var/lib/postgresql/data
+      - ./docker/postgres:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_SUPERUSER:-postgres} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  sonardb:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: sonarqube
+      POSTGRES_USER: sonar
+      POSTGRES_PASSWORD: ${SONAR_DB_PASSWORD:?defina SONAR_DB_PASSWORD en .env}
+    volumes:
+      - tramites_sonardb:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sonar -d sonarqube"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  sonarqube:
+    # lts-community: la imagen :community de este equipo quedo corrupta (descarga interrumpida por disco lleno). Sobrescribible con SONAR_IMAGE.
+    image: ${SONAR_IMAGE:-sonarqube:lts-community}
+    restart: unless-stopped
+    depends_on:
+      sonardb:
+        condition: service_healthy
+    environment:
+      SONAR_JDBC_URL: jdbc:postgresql://sonardb:5432/sonarqube
+      SONAR_JDBC_USERNAME: sonar
+      SONAR_JDBC_PASSWORD: ${SONAR_DB_PASSWORD:?defina SONAR_DB_PASSWORD en .env}
+      # Docker Desktop/WSL2: el archivo CDS de la imagen no coincide con el JDK montado ("ClassFormatError ... Incompatible
+      # magic value") y SonarQube entra en bucle de reinicios. Desactivar CDS lo resuelve (solo desarrollo local).
+      JAVA_TOOL_OPTIONS: ${SONAR_JAVA_TOOL_OPTIONS:--Xshare:off}
+    ports:
+      - "127.0.0.1:${SONAR_PORT:-9000}:9000"
+    volumes:
+      - tramites_sonar_data:/opt/sonarqube/data
+      - tramites_sonar_extensions:/opt/sonarqube/extensions
+      - tramites_sonar_logs:/opt/sonarqube/logs
+    # Requiere vm.max_map_count>=262144 en el host de Docker (ver README, "Problemas frecuentes").
+
+  app:
+    profiles: ["app"]
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: ${APP_PROFILES:-dev,demo}
+      DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB}
+      POSTGRES_OWNER_USER: ${POSTGRES_OWNER_USER:-tm_owner}
+      POSTGRES_OWNER_PASSWORD: ${POSTGRES_OWNER_PASSWORD}
+      POSTGRES_APP_USER: ${POSTGRES_APP_USER:-tm_app}
+      POSTGRES_APP_PASSWORD: ${POSTGRES_APP_PASSWORD}
+      APP_CRYPTO_KEY: ${APP_CRYPTO_KEY}
+      APP_COOKIE_SECURE: ${APP_COOKIE_SECURE:-false}
+      # Dentro del contenedor la app escucha siempre en 8080; APP_PORT solo cambia el puerto publicado en el host.
+      APP_PORT: "8080"
+      # El usuario sin privilegios no puede crear /app/secrets: la semilla escribe su copia en /tmp.
+      APP_SEMILLA_RUTACREDENCIALES: /tmp/credenciales-semilla.local.txt
+      # Claves de la demo: el lanzador (Iniciar.bat / Iniciar.command) las fija en .env y las muestra al terminar.
+      SEED_PASSWORD_ADMIN: ${SEED_PASSWORD_ADMIN:-}
+      SEED_PASSWORD_ABOGADO1: ${SEED_PASSWORD_ABOGADO1:-}
+      SEED_PASSWORD_ABOGADO2: ${SEED_PASSWORD_ABOGADO2:-}
+      SEED_PASSWORD_REVISOR: ${SEED_PASSWORD_REVISOR:-}
+      SEED_PASSWORD_ASISTENTE: ${SEED_PASSWORD_ASISTENTE:-}
+      SEED_PASSWORD_AUDITOR: ${SEED_PASSWORD_AUDITOR:-}
+      SEED_PASSWORD_PROVEEDOR: ${SEED_PASSWORD_PROVEEDOR:-}
+      SEED_PASSWORD_INDEPENDIENTE: ${SEED_PASSWORD_INDEPENDIENTE:-}
+      SEED_PASSWORD_REVISOR_INVITADO: ${SEED_PASSWORD_REVISOR_INVITADO:-}
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/login || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 60s
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:8080"
+
+  mailpit:
+    profiles: ["dev"]
+    image: axllent/mailpit
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8025:8025"
+      - "127.0.0.1:${SMTP_PORT:-1025}:1025"
+
+  clamav:
+    profiles: ["av"]
+    image: clamav/clamav:stable
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${CLAMAV_PORT:-3310}:3310"
+
+  caddy:
+    profiles: ["tls"]
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "443:443"
+    volumes:
+      - ./docker/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - tramites_caddy_data:/data
+
+volumes:
+  tramites_pgdata:
+  tramites_sonardb:
+  tramites_sonar_data:
+  tramites_sonar_extensions:
+  tramites_sonar_logs:
+  tramites_caddy_data:

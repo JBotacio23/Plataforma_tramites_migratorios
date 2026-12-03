@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="es-PA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Sistema de diseño · Trámites Migratorios (solo desarrollo)</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#f7f4ec" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script src="/boot.js"></script>
+    <link rel="stylesheet" href="/src/styles/design-system.css" />
+    <script type="module" src="/src/js/design-system/main.js"></script>
+  </head>
+  <body class="ds">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <div class="ds__shell">
+      <aside class="ds__toc" aria-label="Índice">
+        <a class="brand" href="/"
+          ><img src="/brand/logo-icono-oscuro-512.webp" width="36" height="36" alt="" /><span
+            class="brand__txt"
+            style="display: inline"
+            >Diseño</span
+          ></a
+        >
+        <nav>
+          <a href="#color">Color</a>
+          <a href="#tipografia">Tipografía</a>
+          <a href="#acciones">Botones</a>
+          <a href="#entradas">Entradas</a>
+          <a href="#contenedores">Contenedores</a>
+          <a href="#estados">Chips de estado</a>
+          <a href="#datos">Tabla y tarjetas</a>
+          <a href="#navegacion">Tabs y pasos</a>
+          <a href="#timeline">Timeline y progreso</a>
+          <a href="#carga">Carga y vacíos</a>
+          <a href="#superposicion">Superposición</a>
+          <a href="#iconos">Iconos</a>
+          <a href="#movimiento">Movimiento</a>
+        </nav>
+      </aside>
+
+      <main id="contenido" class="ds__main">
+        <header class="ds__head">
+          <span class="eyebrow">Solo desarrollo · no se publica</span>
+          <h1>Sistema de diseño</h1>
+          <p class="section__lead">
+            Biblioteca de componentes vanilla (HTML + CSS + JS) de Trámites Migratorios. Cada
+            ejemplo usa los tokens de <code>01-tokens.css</code>.
+          </p>
+          <div class="cluster">
+            <label class="switch"
+              ><input type="checkbox" data-reduce-toggle /><span>Reducir animaciones</span></label
+            >
+          </div>
+        </header>
+
+        <section class="ds__sec" id="color" aria-labelledby="h-color">
+          <h2 id="h-color">Color</h2>
+          <p class="text-2">
+            Paleta del Sprint 4 y derivados validados por <code>scripts/contraste.mjs</code>.
+          </p>
+          <div class="swatches" data-swatches></div>
+        </section>
+
+        <section class="ds__sec" id="tipografia" aria-labelledby="h-tipo">
+          <h2 id="h-tipo">Tipografía</h2>
+          <p class="text-2">
+            Open Sauce One (OFL) auto-alojada: 400, 600 y 700. Fallback con métricas ajustadas.
+          </p>
+          <div class="card stack" style="--stack: 1.1rem">
+            <p
+              style="
+                font-size: var(--fs-display);
+                font-weight: 700;
+                line-height: 1;
+                color: var(--c-primary);
+                letter-spacing: -0.03em;
+              "
+            >
+              Display 84
+            </p>
+            <h1>Título H1</h1>
+            <h2>Título H2</h2>
+            <h3>Título H3</h3>
+            <p style="font-size: var(--fs-lead)" class="text-2">
+              Lead: texto de introducción más grande para secciones.
+            </p>
+            <p>
+              Cuerpo 16 px con interlineado 1,6. Los cuerpos largos usan
+              <strong>text-wrap: pretty</strong> y una medida máxima de 68 caracteres para mantener
+              la lectura cómoda.
+            </p>
+            <p class="text-3" style="font-size: var(--fs-small)">
+              Texto de apoyo pequeño y metadatos. <span class="tabular">0123456789</span> cifras
+              tabulares.
+            </p>
+            <p><span class="eyebrow">Eyebrow</span></p>
+          </div>
+        </section>
+
+        <section class="ds__sec" id="acciones" aria-labelledby="h-acc">
+          <h2 id="h-acc">Botones</h2>
+          <div class="card stack" style="--stack: 1.5rem">
+            <div class="cluster">
+              <button class="btn btn--primary" type="button">Primario</button>
+              <button class="btn btn--secondary" type="button">Secundario</button>
+              <button class="btn btn--ghost" type="button">Fantasma</button>
+              <button class="btn btn--danger" type="button">Peligro</button>
+              <button class="btn btn--primary" type="button" aria-busy="true">Cargando</button>
+              <button class="btn btn--primary" type="button" disabled>Deshabilitado</button>
+            </div>
+            <div class="cluster">
+              <a class="btn btn--primary btn--lg" href="#acciones" data-magnetic
+                >Con icono anidado<span class="btn__ico"
+                  ><svg class="i"><use href="/icons.svg#arrow-up-right" /></svg></span
+              ></a>
+              <a class="btn btn--secondary btn--lg btn--no-ico" href="#acciones"
+                >Grande secundario</a
+              >
+              <button class="btn-icon btn-icon--outline" type="button" aria-label="Notificaciones">
+                <svg class="i"><use href="/icons.svg#bell" /></svg>
+              </button>
+              <button class="btn-icon" type="button" aria-label="Más">
+                <svg class="i"><use href="/icons.svg#dots" /></svg>
+              </button>
+              <a class="link-arrow" href="#acciones"
+                >Enlace con flecha <svg class="i i--sm"><use href="/icons.svg#arrow-right" /></svg
+              ></a>
+            </div>
+          </div>
+        </section>
+
+        <section class="ds__sec" id="entradas" aria-labelledby="h-ent">
+          <h2 id="h-ent">Entradas</h2>
+          <div class="ds__grid">
+            <form class="card stack" style="--stack: 1.1rem" novalidate>
+              <div class="field">
+                <label class="field__label" for="ds-nombre">Nombre completo</label
+                ><input class="input" id="ds-nombre" placeholder="Escribe un nombre" />
+                <p class="field__hint">Como aparece en el pasaporte.</p>
+              </div>
+              <div class="field field--error">
+                <label class="field__label" for="ds-correo">Correo</label
+                ><input
+                  class="input"
+                  id="ds-correo"
+                  type="email"
+                  value="correo-invalido"
+                  aria-invalid="true"
+                  aria-describedby="ds-correo-err"
+                />
+                <p class="field__error" id="ds-correo-err">
+                  <svg class="i i--sm"><use href="/icons.svg#alert" /></svg
+                  ><span>Revisa el formato del correo.</span>
+                </p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="ds-bus">Buscador</label>
+                <div class="input-icon">
+                  <svg class="i"><use href="/icons.svg#search" /></svg
+                  ><input
+                    class="input"
+                    id="ds-bus"
+                    type="search"
+                    placeholder="Cliente por nombre o RUEX"
+                  />
+                </div>
+              </div>
+              <div class="field">
+                <label class="field__label" for="ds-sel">Modalidad</label
+                ><select class="select" id="ds-sel">
+                  <option>Matrimonio</option>
+                  <option>Pensionado</option>
+                  <option>Educación</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field__label" for="ds-fecha">Fecha</label
+                ><input class="input" id="ds-fecha" type="date" />
+              </div>
+              <div class="field">
+                <label class="field__label" for="ds-txt">Observaciones</label
+                ><textarea class="textarea" id="ds-txt" placeholder="Notas internas"></textarea>
+              </div>
+            </form>
+            <div class="card stack" style="--stack: 1.25rem">
+              <fieldset class="stack" style="border: 0; padding: 0; margin: 0; --stack: 0.25rem">
+                <legend class="field__label" style="margin-bottom: 0.4rem">
+                  Casillas y opciones
+                </legend>
+                <label class="check"
+                  ><input type="checkbox" checked /><span>Autorizo la consulta</span></label
+                >
+                <label class="check"
+                  ><input type="checkbox" /><span>Recordarme en este equipo</span></label
+                >
+                <label class="check"
+                  ><input type="radio" name="ds-r" checked /><span>Opción A</span></label
+                >
+                <label class="check"><input type="radio" name="ds-r" /><span>Opción B</span></label>
+              </fieldset>
+              <label class="switch"
+                ><input type="checkbox" checked /><span>Alertas de plazo</span></label
+              >
+              <div class="field">
+                <span class="field__label">Código de verificación</span>
+                <div class="otp" data-otp>
+                  <input
+                    type="text"
+                    inputmode="numeric"
+                    maxlength="1"
+                    aria-label="Dígito 1"
+                  /><input
+                    type="text"
+                    inputmode="numeric"
+                    maxlength="1"
+                    aria-label="Dígito 2"
+                  /><input
+                    type="text"
+                    inputmode="numeric"
+                    maxlength="1"
+                    aria-label="Dígito 3"
+                  /><input
+                    type="text"
+                    inputmode="numeric"
+                    maxlength="1"
+                    aria-label="Dígito 4"
+                  /><input
+                    type="text"
+                    inputmode="numeric"
+                    maxlength="1"
+                    aria-label="Dígito 5"
+                  /><input type="text" inputmode="numeric" maxlength="1" aria-label="Dígito 6" />
+                </div>
+              </div>
+              <label class="filedrop"
+                ><input type="file" /><span class="filedrop__ico"
+                  ><svg class="i"><use href="/icons.svg#upload" /></svg></span
+                ><strong>Arrastra un archivo o toca para elegir</strong
+                ><span class="text-3" style="font-size: 0.8125rem"
+                  >PDF, JPG o PNG · hasta 10 MB</span
+                ></label
+              >
+            </div>
+          </div>
+        </section>
+
+        <section class="ds__sec" id="contenedores" aria-labelledby="h-cont">
+          <h2 id="h-cont">Contenedores</h2>
+          <div class="ds__grid ds__grid--3">
+            <div class="card">
+              <h3 class="card__title">Card</h3>
+              <p class="text-2" style="font-size: var(--fs-small); margin-top: 0.5rem">
+                Borde fino lila, fondo casi transparente y radio amplio.
+              </p>
+            </div>
+            <div class="bezel">
+              <div class="bezel__core" style="padding: 1.25rem">
+                <h3 class="card__title">Doble bisel</h3>
+                <p class="text-2" style="font-size: var(--fs-small); margin-top: 0.5rem">
+                  Bandeja exterior y núcleo interior con radios concentricos.
+                </p>
+              </div>
+            </div>
+            <div class="card spot">
+              <h3 class="card__title">Foco de luz</h3>
+              <p class="text-2" style="font-size: var(--fs-small); margin-top: 0.5rem">
+                Pasa el puntero: el halo sigue al cursor.
+              </p>
+            </div>
+          </div>
+          <div class="ds__grid ds__grid--3" style="margin-top: 1rem">
+            <div class="kpi">
+              <span class="kpi__label"
+                ><svg class="i i--sm"><use href="/icons.svg#pen" /></svg>Borradores</span
+              ><span class="kpi__value">—</span><span class="kpi__note">Sin datos suficientes</span>
+            </div>
+            <div class="kpi">
+              <span class="kpi__label"
+                ><svg class="i i--sm"><use href="/icons.svg#clock" /></svg>Plazos</span
+              ><span class="kpi__value" data-count="12">12</span
+              ><span class="kpi__note">Contador animado</span>
+            </div>
+            <div class="banner">
+              <svg class="i"><use href="/icons.svg#info" /></svg
+              ><span>Banner informativo de demostración.</span>
+            </div>
+          </div>
+          <div class="ds__grid" style="margin-top: 1rem">
+            <div class="banner banner--warning">
+              <svg class="i"><use href="/icons.svg#alert" /></svg
+              ><span>Licencia vencida: el portal está en solo lectura.</span>
+            </div>
+            <div class="banner banner--danger">
+              <svg class="i"><use href="/icons.svg#x-circle" /></svg
+              ><span>No se pudo guardar. Inténtalo de nuevo.</span>
+            </div>
+          </div>
+          <div class="accordion" style="margin-top: 1rem">
+            <details>
+              <summary>Acordeón (details nativo)</summary>
+              <div class="accordion__body"><p>Contenido que se despliega con altura suave.</p></div>
+            </details>
+            <details open>
+              <summary>Abierto por defecto</summary>
+              <div class="accordion__body">
+                <p>El marcado es semántico y accesible por teclado.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section class="ds__sec" id="estados" aria-labelledby="h-est">
+          <h2 id="h-est">Chips de estado (ChipEstado)</h2>
+          <p class="text-2">Siempre icono, color y texto: nunca solo color.</p>
+          <div class="card cluster" data-chips></div>
+        </section>
+
+        <section class="ds__sec" id="datos" aria-labelledby="h-datos">
+          <h2 id="h-datos">Tabla que se vuelve tarjetas (&lt; 768 px)</h2>
+          <div class="table-wrap">
+            <table class="table">
+              <caption>
+                Expedientes de ejemplo
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Cliente</th>
+                  <th scope="col">Modalidad</th>
+                  <th scope="col">Fase</th>
+                  <th scope="col">Vence</th>
+                  <th scope="col"><span class="sr-only">Acciones</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Cliente">
+                    <span class="cell-main">DEMO-0001</span
+                    ><span class="cell-sub">Titular: abogado demo</span>
+                  </td>
+                  <td data-label="Modalidad">Matrimonio</td>
+                  <td data-label="Fase">
+                    <span class="chip" data-tone="violet"
+                      ><svg class="i"><use href="/icons.svg#pen" /></svg><span>Borrador</span></span
+                    >
+                  </td>
+                  <td data-label="Vence">12 nov 2026</td>
+                  <td data-label="">
+                    <a class="link-arrow" href="#datos"
+                      >Abrir <svg class="i i--sm"><use href="/icons.svg#arrow-right" /></svg
+                    ></a>
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Cliente">
+                    <span class="cell-main">DEMO-0002</span
+                    ><span class="cell-sub">Titular: abogado demo</span>
+                  </td>
+                  <td data-label="Modalidad">Pensionado</td>
+                  <td data-label="Fase">
+                    <span class="chip" data-tone="warning"
+                      ><svg class="i"><use href="/icons.svg#inbox" /></svg
+                      ><span>En revisión</span></span
+                    >
+                  </td>
+                  <td data-label="Vence">—</td>
+                  <td data-label="">
+                    <a class="link-arrow" href="#datos"
+                      >Abrir <svg class="i i--sm"><use href="/icons.svg#arrow-right" /></svg
+                    ></a>
+                  </td>
+                </tr>
+                <tr>
+                  <td data-label="Cliente">
+                    <span class="cell-main">DEMO-0003</span
+                    ><span class="cell-sub">Delegado a asistente</span>
+                  </td>
+                  <td data-label="Modalidad">Educación</td>
+                  <td data-label="Fase">
+                    <span class="chip" data-tone="success"
+                      ><svg class="i"><use href="/icons.svg#check-circle" /></svg
+                      ><span>Listo</span></span
+                    >
+                  </td>
+                  <td data-label="Vence">03 dic 2026</td>
+                  <td data-label="">
+                    <a class="link-arrow" href="#datos"
+                      >Abrir <svg class="i i--sm"><use href="/icons.svg#arrow-right" /></svg
+                    ></a>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="pager">
+              <span>1–3 de 3</span
+              ><span class="cluster"
+                ><button class="btn btn--ghost" type="button" disabled>Anterior</button
+                ><button class="btn btn--secondary" type="button" disabled>Siguiente</button></span
+              >
+            </div>
+          </div>
+        </section>
+
+        <section class="ds__sec" id="navegacion" aria-labelledby="h-nav">
+          <h2 id="h-nav">Tabs, filtros y pasos</h2>
+          <div class="stack" style="--stack: 1.25rem">
+            <div class="tabs" role="tablist" aria-label="Ejemplo de tabs" data-tabs>
+              <button type="button" role="tab" id="dt1" aria-controls="dp1" aria-selected="true">
+                Datos
+              </button>
+              <button type="button" role="tab" id="dt2" aria-controls="dp2" aria-selected="false">
+                Expedientes
+              </button>
+              <button type="button" role="tab" id="dt3" aria-controls="dp3" aria-selected="false">
+                Documentos
+              </button>
+            </div>
+            <div class="card" id="dp1" role="tabpanel" aria-labelledby="dt1">Panel «Datos»</div>
+            <div class="card tabpanel" id="dp2" role="tabpanel" aria-labelledby="dt2" hidden>
+              Panel «Expedientes»
+            </div>
+            <div class="card tabpanel" id="dp3" role="tabpanel" aria-labelledby="dt3" hidden>
+              Panel «Documentos»
+            </div>
+            <div
+              class="tabs tabs--line"
+              role="tablist"
+              aria-label="Tabs subrayadas"
+              data-tabs
+              data-panel-compartido
+            >
+              <button type="button" role="tab" id="lt1" aria-controls="lp" aria-selected="true">
+                Resumen
+              </button>
+              <button type="button" role="tab" id="lt2" aria-controls="lp" aria-selected="false">
+                Formulario
+              </button>
+              <button type="button" role="tab" id="lt3" aria-controls="lp" aria-selected="false">
+                Historial
+              </button>
+            </div>
+            <div id="lp" role="tabpanel" class="text-2" aria-labelledby="lt1">
+              Panel compartido: el contenido cambia con la pestaña.
+            </div>
+            <div class="cluster" role="group" aria-label="Filtros">
+              <button class="chip-filter" type="button" aria-pressed="true">Solo míos</button>
+              <button class="chip-filter" type="button" aria-pressed="false">Vencidos</button>
+              <button class="chip-filter" type="button" aria-pressed="false">En revisión</button>
+            </div>
+            <ol class="stepper" aria-label="Pasos del wizard">
+              <li data-done="true"><span>Datos</span></li>
+              <li data-done="true"><span>Modalidad</span></li>
+              <li aria-current="step"><span>Documentos</span></li>
+              <li><span>Comprobaciones</span></li>
+              <li><span>Resumen</span></li>
+            </ol>
+          </div>
+        </section>
+
+        <section class="ds__sec" id="timeline" aria-labelledby="h-tl">
+          <h2 id="h-tl">Timeline y progreso</h2>
+          <div class="ds__grid">
+            <div class="card">
+              <ol class="timeline">
+                <li data-current="true">
+                  <strong>Presentación registrada</strong><time>12 nov 2026</time>
+                </li>
+                <li><strong>Cita registrada</strong><time>20 nov 2026</time></li>
+                <li><strong>En trámite</strong><time>Sin fecha</time></li>
+              </ol>
+            </div>
+            <div class="card stack" style="--stack: 1.25rem">
+              <div
+                class="progress"
+                style="--v: 0.62"
+                aria-label="Progreso del borrador"
+                role="progressbar"
+                aria-valuenow="62"
+                aria-valuemin="0"
+                aria-valuemax="100"
+              >
+                <i></i>
+              </div>
+              <div class="cluster" style="gap: 1.5rem">
+                <div class="ring" style="--p: 0.62">
+                  <svg viewBox="0 0 36 36">
+                    <circle class="ring__bg" cx="18" cy="18" r="15.9155" />
+                    <circle class="ring__fg" cx="18" cy="18" r="15.9155" pathLength="100" /></svg
+                  ><span class="ring__txt">62%</span>
+                </div>
+                <p class="text-2" style="font-size: var(--fs-small); max-width: 16rem">
+                  Anillo de completitud del borrador.
+                </p>
+              </div>
+              <div class="phase-track" aria-label="Fase del expediente" style="position: static">
+                <div class="phase-track__item" data-state="done">Borrador</div>
+                <div class="phase-track__item" data-state="now">En revisión</div>
+                <div class="phase-track__item">Listo para presentar</div>
+                <div class="phase-track__item">Seguimiento SNM</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ds__sec" id="carga" aria-labelledby="h-carga">
+          <h2 id="h-carga">Carga y estados vacíos</h2>
+          <div class="ds__grid">
+            <div class="card stack" style="--stack: 0.9rem" aria-label="Skeleton" aria-busy="true">
+              <span class="skel skel--title"></span>
+              <div class="cluster" style="flex-wrap: nowrap">
+                <span class="skel skel--circle"></span>
+                <div style="flex: 1">
+                  <span class="skel" style="width: 70%"></span
+                  ><span class="skel" style="width: 40%; margin-top: 0.5rem"></span>
+                </div>
+              </div>
+              <span class="skel skel--block"></span>
+            </div>
+            <div class="card">
+              <div class="empty">
+                <div class="empty__art" aria-hidden="true">
+                  <span class="orb orb--lg" style="width: 5.25rem; height: 5.25rem"
+                    ><svg class="i i--xl"><use href="/icons.svg#users" /></svg
+                  ></span>
+                </div>
+                <h3>Tu cartera está vacía</h3>
+                <p>Crea tu primer cliente para empezar a preparar expedientes.</p>
+                <button class="btn btn--secondary" type="button">Nuevo cliente</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="ds__sec" id="superposicion" aria-labelledby="h-sup">
+          <h2 id="h-sup">Superposición</h2>
+          <div class="card cluster">
+            <button class="btn btn--secondary" type="button" data-ds-toast="info">
+              Toast info
+            </button>
+            <button class="btn btn--secondary" type="button" data-ds-toast="success">
+              Toast éxito
+            </button>
+            <button class="btn btn--secondary" type="button" data-ds-toast="danger">
+              Toast error
+            </button>
+            <button class="btn btn--danger" type="button" data-ds-confirm>ConfirmSensible</button>
+            <button class="btn btn--secondary" type="button" data-ds-sheet>Hoja inferior</button>
+            <button class="btn btn--ghost" type="button" data-tip="Tooltip CSS accesible por foco">
+              Tooltip
+            </button>
+          </div>
+          <dialog class="sheet" id="ds-hoja" aria-label="Filtros">
+            <span class="sheet__grab" aria-hidden="true"></span>
+            <div class="sheet__body">
+              <h2 class="sheet__title">Filtros</h2>
+              <div class="cluster">
+                <button class="chip-filter" type="button" aria-pressed="true">Solo míos</button
+                ><button class="chip-filter" type="button" aria-pressed="false">Vencidos</button
+                ><button class="chip-filter" type="button" aria-pressed="false">En revisión</button>
+              </div>
+              <button
+                class="btn btn--primary btn--block"
+                type="button"
+                data-cerrar-hoja
+                style="margin-top: 1rem"
+              >
+                Aplicar filtros
+              </button>
+            </div>
+          </dialog>
+        </section>
+
+        <section class="ds__sec" id="iconos" aria-labelledby="h-ico">
+          <h2 id="h-ico">Iconos de línea</h2>
+          <div class="icon-grid card" data-iconos></div>
+        </section>
+
+        <section class="ds__sec" id="movimiento" aria-labelledby="h-mov">
+          <h2 id="h-mov">Movimiento</h2>
+          <div class="ds__grid">
+            <div class="card ds__halo">
+              <div class="halo-field" aria-hidden="true">
+                <div
+                  class="halo"
+                  style="--s: 24rem; --o: 0.8; inset-block-start: -9rem; inset-inline-end: -6rem"
+                ></div>
+              </div>
+              <div class="stack" style="--stack: 0.5rem; position: relative">
+                <h3>Halo vivo</h3>
+                <p class="text-2" style="font-size: var(--fs-small)">
+                  Deriva y respira solo con transform y opacity.
+                </p>
+              </div>
+            </div>
+            <div class="card ds__halo">
+              <div class="logo-orb" style="--size: 6rem; margin-inline: auto">
+                <img src="/brand/logo-icono-oscuro-512.webp" width="96" height="96" alt="" />
+              </div>
+              <p
+                class="text-2"
+                style="font-size: var(--fs-small); text-align: center; margin-top: 1rem"
+              >
+                Logo orbital: luz alrededor, geometría intacta.
+              </p>
+            </div>
+          </div>
+          <div class="marquee" style="margin-top: 1rem">
+            <div class="marquee__track">
+              <div class="marquee__group">
+                <span class="chip">TE</span><span class="chip">CSS</span><span class="chip">RP</span
+                ><span class="chip">SNM</span>
+              </div>
+              <div class="marquee__group" aria-hidden="true">
+                <span class="chip">TE</span><span class="chip">CSS</span><span class="chip">RP</span
+                ><span class="chip">SNM</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,5 @@
+# Perfil demo: activa SemillaDemo (bufete, usuarios por rol y proveedor; idempotente).
+# Las credenciales de la semilla se generan y se guardan en secrets/ (git-ignored).
+app:
+  semilla:
+    habilitada: true

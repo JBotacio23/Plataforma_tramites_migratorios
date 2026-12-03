@@ -1,0 +1,301 @@
+/*
+ * Portal V2 · Cuenta, Perfil del bufete, Alcance y estado, vista sin acceso (B2).
+ * Sustituye a .settings/.setting (portal-shell), .account-card/.sessions (portal-f2), .profile-* y .accordion de Alcance.
+ */
+@layer components {
+  /* ---------- cuenta ---------- */
+  .cuenta {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+    margin-block-start: 1.25rem;
+  }
+
+  @media (width >= 1100px) {
+    .cuenta {
+      grid-template-columns: minmax(0, 1fr) 21rem;
+      gap: 1.5rem;
+    }
+
+    .cuenta__lado {
+      position: sticky;
+      inset-block-start: calc(var(--header-h) + 1.25rem);
+    }
+  }
+
+  .cuenta__main,
+  .cuenta__lado {
+    display: grid;
+    gap: 1.25rem;
+    min-width: 0;
+  }
+
+  .cuenta__nota {
+    font-size: var(--t-12);
+  }
+
+  .cuenta .panel__head h2 {
+    font-size: var(--t-16);
+    font-weight: 600;
+  }
+
+  .setting {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.9rem;
+    align-items: center;
+    padding-block: 0.9rem;
+    border-block-start: 1px solid var(--v2-line);
+  }
+
+  .setting > div:first-child:not(.ico-chip) {
+    min-width: 0;
+  }
+
+  .setting strong {
+    display: block;
+    font-size: var(--t-14);
+  }
+
+  .setting p {
+    margin-block-start: 0.15rem;
+    font-size: var(--t-13);
+    line-height: 1.45;
+  }
+
+  .setting--pila,
+  .setting--fila {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .setting--pila {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+
+  .account-card {
+    display: grid;
+    justify-items: center;
+    gap: 0.9rem;
+    padding: 1.5rem 1.25rem;
+    text-align: center;
+    background:
+      linear-gradient(var(--v2-surface-3), var(--v2-surface-3)) padding-box,
+      var(--v2-edge-hi) border-box;
+  }
+
+  .account-card .avatar--lg {
+    width: 4.25rem;
+    height: 4.25rem;
+    box-shadow: 0 0 0 4px rgb(19 40 74 / 0.18);
+    font-size: var(--t-20);
+  }
+
+  .account-card__txt {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .account-card__chips {
+    justify-content: center;
+  }
+
+  .session {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: center;
+    padding-block: 0.8rem;
+  }
+
+  .session .orb {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  /* ---------- perfil del bufete ---------- */
+  .bufete-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+    margin-block-start: 1.25rem;
+  }
+
+  @media (width >= 1100px) {
+    .bufete-grid {
+      grid-template-columns: minmax(0, 1fr) 20rem;
+      gap: 1.5rem;
+    }
+
+    .bufete-side {
+      position: sticky;
+      inset-block-start: calc(var(--header-h) + 1.25rem);
+    }
+  }
+
+  .bufete-form {
+    display: grid;
+    gap: 1.25rem;
+    min-width: 0;
+  }
+
+  .bufete-form .panel__head h2 {
+    font-size: var(--t-16);
+    font-weight: 600;
+  }
+
+  .bufete-form__acc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--v2-line);
+    border-radius: var(--r-md);
+    background: var(--v2-inset);
+    font-size: var(--t-13);
+  }
+
+  .bufete-side {
+    display: grid;
+    justify-items: center;
+    gap: 0.85rem;
+    padding: 1.75rem 1.25rem;
+    text-align: center;
+    background:
+      linear-gradient(var(--v2-surface-3), var(--v2-surface-3)) padding-box,
+      var(--v2-edge-hi) border-box;
+  }
+
+  .bufete-side__ico {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--r-md);
+  }
+
+  .bufete-side__ico .i {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+
+  .bufete-side__name {
+    font-size: var(--t-20);
+    letter-spacing: -0.015em;
+  }
+
+  .bufete-side__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    justify-content: center;
+  }
+
+  .bufete-side__txt {
+    color: var(--c-text-2);
+    font-size: var(--t-13);
+    line-height: 1.5;
+  }
+
+  /* ---------- alcance y estado ---------- */
+  .alcance {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    margin-block-start: 1.25rem;
+  }
+
+  @media (width >= 1024px) {
+    .alcance {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .alcance__grupo {
+    align-content: start;
+  }
+
+  .alcance__titulo {
+    display: flex;
+    gap: 0.7rem;
+    align-items: center;
+  }
+
+  .alcance__titulo h2 {
+    font-size: var(--t-16);
+    font-weight: 600;
+  }
+
+  .alcance__lista {
+    display: grid;
+  }
+
+  .alcance__lista li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.65rem;
+    align-items: start;
+    padding-block: 0.7rem;
+    border-block-start: 1px solid var(--v2-line);
+    color: var(--c-text-2);
+    font-size: var(--t-14);
+    line-height: 1.45;
+  }
+
+  .alcance__lista .i {
+    margin-block-start: 0.15rem;
+    color: var(--c-primary);
+  }
+
+  .alcance__grupo[data-tono='success'] .alcance__lista .i {
+    color: var(--c-success);
+  }
+
+  .alcance__grupo[data-tono='info'] .alcance__lista .i {
+    color: var(--c-info);
+  }
+
+  .alcance__grupo[data-tono='warning'] .alcance__lista .i {
+    color: var(--c-warning);
+  }
+
+  /* ---------- sin acceso ---------- */
+  .sin-acceso {
+    display: grid;
+    justify-items: center;
+    gap: 0.9rem;
+    max-width: 36rem;
+    margin: 4vh auto 0;
+    padding: 3rem 2rem;
+    text-align: center;
+    background:
+      linear-gradient(var(--v2-surface-3), var(--v2-surface-3)) padding-box,
+      var(--v2-edge-hi) border-box;
+  }
+
+  .sin-acceso__sello {
+    display: grid;
+    place-items: center;
+    width: 4.5rem;
+    height: 4.5rem;
+    border: 1px solid rgb(19 40 74 / 0.35);
+    border-radius: var(--r-lg);
+    background: rgb(19 40 74 / 0.16);
+    color: var(--c-primary);
+  }
+
+  .sin-acceso h1 {
+    font-size: var(--t-24);
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .sin-acceso p {
+    max-width: 44ch;
+    color: var(--c-text-2);
+    font-size: var(--t-14);
+    line-height: 1.55;
+  }
+}

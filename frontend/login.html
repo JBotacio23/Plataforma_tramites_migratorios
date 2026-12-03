@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="es-PA">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <title>Iniciar sesión · Trámites Migratorios</title>
+    <meta
+      name="description"
+      content="Ingresa al portal de Trámites Migratorios para bufetes de migración."
+    />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#f7f4ec" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link
+      rel="preload"
+      href="/fonts/OpenSauceOne-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/Newsreader-Variable.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script src="/boot.js"></script>
+    <link rel="stylesheet" href="/src/styles/auth.css" />
+    <script type="module" src="/src/js/auth/main.js"></script>
+  </head>
+  <body class="auth">
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <div class="halo-field" aria-hidden="true">
+      <div class="halo halo--tr" style="--s: 70vmax; --o: 0.8; --par: 36px; --d: 28s"></div>
+      <div class="halo halo--bl" style="--s: 60vmax; --o: 0.7; --par: -28px; --d: 24s"></div>
+    </div>
+
+    <div class="auth__shell">
+      <aside class="auth__brand">
+        <div class="auth__brand-top">
+          <a class="brand" href="/" aria-label="Trámites Migratorios, inicio">
+            <img src="/brand/logo-icono-512.webp" width="36" height="36" alt="" />
+            <span class="brand__txt">Trámites Migratorios</span>
+          </a>
+          <a class="btn btn--ghost" href="/">Volver al inicio</a>
+        </div>
+        <div class="auth__brand-body">
+          <p class="auth__claim">Tu cartera migratoria, ordenada.</p>
+          <div class="auth-preview" aria-hidden="true">
+            <div class="ap-card ap-card--main">
+              <div class="ap-head">
+                <span class="avatar">D1</span>
+                <div><b>DEMO-0001 · Matrimonio</b><small>Responsable: abogado demo</small></div>
+                <span class="chip" data-tone="info"
+                  ><svg class="i"><use href="/icons.svg#stamp" /></svg
+                  ><span>Demostración</span></span
+                >
+              </div>
+              <div class="ap-steps"><i></i><i></i><i></i><i></i></div>
+              <ul class="ap-list">
+                <li><span></span>Formulario completo</li>
+                <li><span></span>Documentos con huella</li>
+                <li><span></span>Comprobación TE</li>
+                <li><span></span>Revisión independiente</li>
+              </ul>
+            </div>
+            <div class="ap-card ap-card--verdict">
+              <span class="orb orb--sm"
+                ><svg class="i"><use href="/icons.svg#shield" /></svg
+              ></span>
+              <div><b>TE · vínculo civil</b><small>Origen: adaptador de demostración</small></div>
+              <span class="chip" data-tone="info"
+                ><svg class="i"><use href="/icons.svg#stamp" /></svg><span>SIMULADO</span></span
+              >
+            </div>
+            <div class="ap-card ap-card--chain">
+              <span class="ap-block"><b>Creado</b><small>09:12 · #a41e</small></span
+              ><i></i><span class="ap-block"><b>Remitido</b><small>10:40 · #9f2c</small></span
+              ><i></i><span class="ap-block"><b>Aprobado</b><small>11:05 · #3b70</small></span>
+            </div>
+          </div>
+          <ul class="auth__points">
+            <li>
+              <svg class="i"><use href="/icons.svg#lock" /></svg>Cada bufete en su espacio aislado
+            </li>
+            <li>
+              <svg class="i"><use href="/icons.svg#shield" /></svg>Sesión con caducidad por
+              inactividad
+            </li>
+            <li>
+              <svg class="i"><use href="/icons.svg#history" /></svg>Auditoría encadenada
+            </li>
+          </ul>
+        </div>
+        <p class="auth__brand-foot">Demostración académica · TE, CSS y RP simulados</p>
+      </aside>
+
+      <main id="contenido" class="auth__panel">
+        <div class="bezel auth__card" data-pasos data-tarjeta>
+          <div class="bezel__core">
+            <div data-paso="credenciales" style="display: grid; gap: 1.4rem">
+              <div class="auth__head">
+                <span class="eyebrow">Acceso al portal</span>
+                <h1>Iniciar sesión</h1>
+                <p>Entra con el correo de tu bufete.</p>
+              </div>
+              <div class="auth-alert" data-alerta role="alert" tabindex="-1" hidden></div>
+              <form class="auth__form" data-form="login" novalidate>
+                <div class="form-summary" data-resumen role="alert" tabindex="-1" hidden></div>
+                <div class="field">
+                  <label class="field__label" for="correo">Correo electrónico</label>
+                  <input
+                    class="input"
+                    id="correo"
+                    name="email"
+                    type="email"
+                    inputmode="email"
+                    enterkeyhint="next"
+                    autocomplete="username"
+                    autocapitalize="none"
+                    autocorrect="off"
+                    spellcheck="false"
+                    placeholder="nombre@bufete.com.pa"
+                    data-validate="requerido correo"
+                    required
+                    data-testid="login-correo"
+                  />
+                </div>
+                <div class="field">
+                  <label class="field__label" for="clave"
+                    ><span>Clave</span><a href="/recuperar">Olvidé mi clave</a></label
+                  >
+                  <div class="input-end">
+                    <input
+                      class="input"
+                      id="clave"
+                      name="clave"
+                      type="password"
+                      enterkeyhint="go"
+                      autocomplete="current-password"
+                      placeholder="Tu clave"
+                      data-validate="requerido"
+                      required
+                      style="padding-inline-end: 3.25rem"
+                      data-testid="login-clave"
+                    />
+                    <button
+                      class="btn-icon"
+                      type="button"
+                      data-toggle-pass="clave"
+                      aria-label="Mostrar clave"
+                      aria-pressed="false"
+                    >
+                      <svg class="i"><use href="/icons.svg#eye" /></svg>
+                    </button>
+                  </div>
+                </div>
+                <button
+                  class="btn btn--primary btn--lg btn--no-ico btn--block"
+                  type="submit"
+                  data-testid="login-enviar"
+                >
+                  Ingresar
+                </button>
+              </form>
+              <p class="auth__alt">
+                ¿Aún no tienes cuenta? Pide una invitación al administrador de tu bufete.
+              </p>
+            </div>
+            <div data-paso="enrolar" hidden style="display: grid; gap: 1.4rem">
+              <div class="auth__head">
+                <span class="eyebrow">Obligatorio · paso 1 de 2</span>
+                <h1 tabindex="-1">Activa la verificación en dos pasos</h1>
+                <p>
+                  Escanea el código con una aplicación de autenticación (Google Authenticator,
+                  Microsoft Authenticator u otra) y escribe el código que te muestre.
+                </p>
+              </div>
+              <div data-qr-zona></div>
+              <div class="auth-alert" data-alerta-2fa role="alert" tabindex="-1" hidden></div>
+              <form class="auth__form" novalidate>
+                <div class="field">
+                  <label class="field__label" for="codigo-activar">Código de 6 dígitos</label>
+                  <input
+                    class="input input--codigo"
+                    id="codigo-activar"
+                    name="codigo"
+                    type="text"
+                    inputmode="numeric"
+                    autocomplete="one-time-code"
+                    autocapitalize="characters"
+                    spellcheck="false"
+                    maxlength="6"
+                    required
+                    data-testid="2fa-codigo-activar"
+                  />
+                </div>
+                <button
+                  class="btn btn--primary btn--lg btn--no-ico btn--block"
+                  type="submit"
+                  data-testid="2fa-activar"
+                >
+                  Activar
+                </button>
+              </form>
+              <button class="btn btn--ghost btn--sm" type="button" data-cancelar-2fa>
+                Volver al inicio de sesión
+              </button>
+            </div>
+
+            <div data-paso="codigos" hidden style="display: grid; gap: 1.4rem">
+              <div class="auth__head">
+                <span class="eyebrow">Obligatorio · paso 2 de 2</span>
+                <h1 tabindex="-1">Guarda tus códigos de recuperación</h1>
+                <p>Te permiten entrar si pierdes el teléfono.</p>
+              </div>
+              <div data-codigos-zona></div>
+              <label class="check-2fa">
+                <input type="checkbox" data-guardados data-testid="2fa-guardados" />
+                <span>Ya los guardé en un lugar seguro</span>
+              </label>
+              <button
+                class="btn btn--primary btn--lg btn--no-ico btn--block"
+                type="button"
+                data-continuar
+                data-testid="2fa-continuar"
+                disabled
+              >
+                Entrar al portal
+              </button>
+            </div>
+
+            <div data-paso="codigo" hidden style="display: grid; gap: 1.4rem">
+              <div class="auth__head">
+                <span class="eyebrow">Verificación en dos pasos</span>
+                <h1 tabindex="-1">Escribe tu código</h1>
+                <p>Un paso más para confirmar que eres tú.</p>
+              </div>
+              <div class="auth-alert" data-alerta-2fa role="alert" tabindex="-1" hidden></div>
+              <form class="auth__form" novalidate>
+                <div class="field">
+                  <label class="field__label" for="codigo-2fa" data-codigo-etiqueta
+                    >Código de 6 dígitos</label
+                  >
+                  <input
+                    class="input input--codigo"
+                    id="codigo-2fa"
+                    name="codigo"
+                    type="text"
+                    inputmode="numeric"
+                    autocomplete="one-time-code"
+                    autocapitalize="characters"
+                    spellcheck="false"
+                    maxlength="6"
+                    required
+                    data-testid="2fa-codigo"
+                  />
+                  <p class="field__hint" data-codigo-ayuda>
+                    Ábrelo en tu aplicación de autenticación.
+                  </p>
+                </div>
+                <button
+                  class="btn btn--primary btn--lg btn--no-ico btn--block"
+                  type="submit"
+                  data-testid="2fa-verificar"
+                >
+                  Verificar
+                </button>
+              </form>
+              <button
+                class="btn btn--ghost btn--sm"
+                type="button"
+                data-cambiar-modo
+                data-testid="2fa-cambiar-modo"
+              >
+                Usar un código de recuperación
+              </button>
+              <p class="auth__alt">
+                ¿Sin teléfono ni códigos? Pide al administrador de tu bufete que restablezca tu
+                verificación.
+              </p>
+              <button class="btn btn--ghost btn--sm" type="button" data-cancelar-2fa>
+                Volver al inicio de sesión
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

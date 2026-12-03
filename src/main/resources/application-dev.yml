@@ -1,0 +1,6 @@
+# Perfil de desarrollo local (PostgreSQL del Compose en localhost:${POSTGRES_HOST_PORT}).
+logging:
+  level:
+    pa.tramites.portal: DEBUG
+app:
+  docs-publicas: true   # /v3/api-docs y Swagger UI sin sesion SOLO en desarrollo

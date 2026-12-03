@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Trámites Migratorios">
+  <title>Trámites Migratorios</title><defs>
+  <linearGradient id="g1" x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#A979D9"/><stop offset="1" stop-color="#6B39B6"/></linearGradient>
+  <linearGradient id="g2" x1="4" y1="50" x2="60" y2="30" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8A52CF"/><stop offset=".55" stop-color="#C79AEF"/><stop offset="1" stop-color="#E9C4F4"/></linearGradient>
+</defs>
+  <rect width="64" height="64" rx="15" fill="#0E1540"/><clipPath id="cp"><rect width="64" height="64" rx="15"/></clipPath><circle cx="46" cy="14" r="22" fill="#6B39B6" opacity=".35" clip-path="url(#cp)"/>
+  <g transform="rotate(-20 32 38)"><ellipse cx="32" cy="38" rx="25" ry="8.5" fill="none" stroke="url(#g2)" stroke-width="3" opacity=".45"/></g>
+  <path d="M23 11h15l10 10v27a4.5 4.5 0 0 1-4.5 4.5h-20.5A4.5 4.5 0 0 1 18.5 48V15.5A4.5 4.5 0 0 1 23 11z" fill="url(#g1)"/>
+  <path d="M38 11v7.5a2.5 2.5 0 0 0 2.5 2.5H48z" fill="#E9C4F4"/>
+  <g stroke="#E9C4F4" stroke-width="3" stroke-linecap="round"><path d="M24 29h15"/><path d="M24 35.5h20" opacity=".75"/><path d="M24 42h11" opacity=".55"/></g>
+  <g transform="rotate(-20 32 38)"><path d="M7 38A25 8.5 0 0 0 57 38" fill="none" stroke="url(#g2)" stroke-width="3.4" stroke-linecap="round"/></g>
+</svg>

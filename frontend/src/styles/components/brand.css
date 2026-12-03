@@ -1,0 +1,21 @@
+/* Marca: icono + texto vivo (B3), usado en cabeceras, sidebar y pies */
+@layer components {
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 44px;
+    color: var(--c-primary);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .brand img {
+    width: 2.25rem;
+    height: 2.25rem;
+    object-fit: contain;
+  }
+}

@@ -1,0 +1,376 @@
+/* Superposicion (7.4): dialog nativo, sheet, popover, tooltip, toast */
+@layer components {
+  dialog {
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+  }
+
+  dialog::backdrop {
+    background: var(--scrim);
+    opacity: 0;
+    transition:
+      opacity var(--dur-3) ease,
+      overlay var(--dur-3) allow-discrete,
+      display var(--dur-3) allow-discrete;
+  }
+
+  dialog[open]::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  /* modal centrado: zoom-in 0.96 -> 1 (A27) */
+  .dialog {
+    width: min(32rem, calc(100vw - 2rem));
+    margin: auto;
+    border: 1px solid var(--c-border-strong);
+    border-radius: var(--r-xl);
+    background: var(--c-surface-1);
+    box-shadow: var(--shadow-pop);
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+    transition:
+      opacity var(--dur-2) var(--ease-out),
+      transform var(--dur-3) var(--ease-out),
+      overlay var(--dur-3) allow-discrete,
+      display var(--dur-3) allow-discrete;
+  }
+
+  .dialog[open] {
+    opacity: 1;
+    transform: none;
+  }
+
+  @starting-style {
+    .dialog[open] {
+      opacity: 0;
+      transform: scale(0.96) translateY(6px);
+    }
+  }
+
+  .dialog__body {
+    display: grid;
+    gap: 0.9rem;
+    padding: clamp(1.25rem, 1rem + 1.5vw, 2rem);
+  }
+
+  .dialog__body h2 {
+    font-size: 1.375rem;
+  }
+
+  .dialog__foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.6rem;
+    margin-block-start: 0.5rem;
+  }
+
+  .dialog__facts {
+    display: grid;
+    gap: 0.35rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--c-border);
+    border-radius: var(--r-md);
+    background: rgb(19 40 74 / 0.05);
+    font-size: var(--fs-small);
+  }
+
+  .dialog__facts dt {
+    color: var(--c-text-3);
+    font-size: 0.75rem;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  .dialog__facts dd {
+    margin: 0;
+    color: var(--c-text);
+    font-weight: 600;
+  }
+
+  /* hoja inferior arrastrable (movil) / lateral (escritorio) */
+  .sheet {
+    position: fixed;
+    inset: auto 0 0;
+    width: 100%;
+    max-width: 40rem;
+    max-height: calc(100dvh - var(--safe-t) - 2rem);
+    margin: 0 auto;
+    padding-block-end: var(--safe-b);
+    border: 1px solid var(--c-border-strong);
+    border-block-end: 0;
+    border-radius: var(--r-xl) var(--r-xl) 0 0;
+    background: var(--c-surface-1);
+    box-shadow: var(--shadow-pop);
+    overflow: auto;
+    overscroll-behavior: contain;
+    transform: translateY(100%);
+    transition:
+      transform var(--dur-4) var(--ease-drawer),
+      overlay var(--dur-4) allow-discrete,
+      display var(--dur-4) allow-discrete;
+  }
+
+  .sheet[open] {
+    transform: none;
+  }
+
+  @starting-style {
+    .sheet[open] {
+      transform: translateY(100%);
+    }
+  }
+
+  .sheet__grab {
+    display: block;
+    width: 2.75rem;
+    height: 5px;
+    margin: 0.7rem auto 0.4rem;
+    border-radius: 5px;
+    background: var(--c-border-strong);
+    touch-action: none;
+  }
+
+  .sheet__body {
+    display: grid;
+    gap: 0.5rem;
+    padding: 0.5rem 1.25rem 1.5rem;
+  }
+
+  .sheet__links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  .sheet__links a {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 56px;
+    padding: 0.5rem 0.85rem;
+    border: 1px solid var(--c-border);
+    border-radius: var(--r-md);
+    background: rgb(19 40 74 / 0.04);
+    color: var(--c-text);
+    font-size: var(--fs-small);
+    font-weight: 600;
+    transition: transform 160ms var(--ease-out);
+  }
+
+  .sheet__links a:active {
+    transform: scale(0.97);
+  }
+
+  .sheet__links a .i {
+    color: var(--c-primary);
+  }
+
+  .sheet__links a[aria-current='page'] {
+    border-color: var(--c-primary);
+    background: rgb(19 40 74 / 0.1);
+  }
+
+  /* popover nativo (menu de usuario, etc.) */
+  .popover {
+    margin: 0;
+    min-width: 15rem;
+    padding: 0.5rem;
+    border: 1px solid var(--c-border-strong);
+    border-radius: var(--r-lg);
+    background: var(--c-surface-2);
+    box-shadow: var(--shadow-pop);
+    color: var(--c-text);
+    inset: auto;
+    opacity: 0;
+    transform: scale(0.96) translateY(-4px);
+    transform-origin: top right;
+    transition:
+      opacity var(--dur-2) var(--ease-out),
+      transform var(--dur-2) var(--ease-out),
+      overlay var(--dur-2) allow-discrete,
+      display var(--dur-2) allow-discrete;
+  }
+
+  .popover:popover-open {
+    opacity: 1;
+    transform: none;
+  }
+
+  @starting-style {
+    .popover:popover-open {
+      opacity: 0;
+      transform: scale(0.96) translateY(-4px);
+    }
+  }
+
+  .menu {
+    display: grid;
+    gap: 0.15rem;
+  }
+
+  .menu > * {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--r-md);
+    color: var(--c-text-2);
+    font-size: var(--fs-small);
+    font-weight: 500;
+    text-align: start;
+    transition: background-color var(--dur-1) ease;
+  }
+
+  .menu hr {
+    min-height: 0;
+    height: 1px;
+    margin: 0.35rem 0;
+    padding: 0;
+    border: 0;
+    background: var(--c-border);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .menu > a:hover,
+    .menu > button:hover {
+      background: rgb(19 40 74 / 0.09);
+      color: var(--c-primary);
+    }
+  }
+
+  /* tooltip CSS */
+  [data-tip] {
+    position: relative;
+  }
+
+  [data-tip]::after {
+    content: attr(data-tip);
+    position: absolute;
+    inset-block-end: calc(100% + 8px);
+    inset-inline-start: 50%;
+    z-index: var(--z-toast);
+    width: max-content;
+    max-width: 16rem;
+    padding: 0.4rem 0.7rem;
+    border: 1px solid var(--c-border-strong);
+    border-radius: var(--r-sm);
+    background: var(--c-surface-2);
+    color: var(--c-text);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.3;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 4px);
+    transition:
+      opacity 125ms var(--ease-out),
+      transform 125ms var(--ease-out);
+  }
+
+  [data-tip]:focus-visible::after {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    [data-tip]:hover::after {
+      opacity: 1;
+      transform: translate(-50%, 0);
+      transition-delay: 350ms;
+    }
+  }
+
+  /* toasts: aria-live; abajo en movil, esquina en escritorio (A23) */
+  .toasts {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: calc(var(--safe-b) + 0.75rem);
+    z-index: var(--z-toast);
+    display: grid;
+    justify-items: center;
+    gap: 0.6rem;
+    padding-inline: 1rem;
+    pointer-events: none;
+  }
+
+  .toast {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    width: min(26rem, 100%);
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--c-border-strong);
+    border-radius: var(--r-lg);
+    background: var(--c-surface-2);
+    box-shadow: var(--shadow-pop);
+    font-size: var(--fs-small);
+    pointer-events: auto;
+    transition:
+      opacity 240ms var(--ease-out),
+      transform 240ms var(--ease-out);
+
+    @starting-style {
+      opacity: 0;
+      transform: translateY(16px) scale(0.97);
+    }
+  }
+
+  .toast[data-leaving='true'] {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+
+  .toast .i {
+    margin-top: 0.1rem;
+    color: var(--c-info);
+  }
+
+  .toast[data-tone='success'] .i {
+    color: var(--c-success);
+  }
+
+  .toast[data-tone='danger'] .i {
+    color: var(--c-danger);
+  }
+
+  .toast[data-tone='warning'] .i {
+    color: var(--c-warning);
+  }
+
+  .toast strong {
+    display: block;
+    color: var(--c-text);
+  }
+
+  .toast span {
+    color: var(--c-text-2);
+  }
+
+  @media (width >= 768px) {
+    .toasts {
+      inset-inline: auto 1.25rem;
+      inset-block-end: 1.25rem;
+      justify-items: end;
+    }
+  }
+
+  /* accion del toast («Deshacer»): a la derecha, sin estirar el mensaje */
+  .toast__accion {
+    flex: none;
+    align-self: center;
+    margin-inline-start: auto;
+  }
+}

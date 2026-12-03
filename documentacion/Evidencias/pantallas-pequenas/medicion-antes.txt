@@ -1,0 +1,113 @@
+ancho 360 listo
+ancho 390 listo
+ancho 412 listo
+ancho 768 listo
+
+334 mediciones · 266 con hallazgos · 107 distintos
+[165] CHICO button.demo-pill  64x24  ⇒ 360:admin-app, 360:admin-app-clientes, 360:admin-app-expedientes
+[55] CHICO button.cmdk  84x40  ⇒ 360:admin-app, 360:admin-app-clientes, 360:admin-app-expedientes
+[55] CHICO button.cmdk  114x40  ⇒ 390:admin-app, 390:admin-app-clientes, 390:admin-app-expedientes
+[55] CHICO button.cmdk  136x40  ⇒ 412:admin-app, 412:admin-app-clientes, 412:admin-app-expedientes
+[24] LETRA<16 input#r-desde.input.input--chico «»  ⇒ 360:admin-app-reportes, 360:admin-app-reportes-tab-preparacion, 360:admin-app-reportes-tab-subsanaciones
+[24] LETRA<16 input#r-hasta.input.input--chico «»  ⇒ 360:admin-app-reportes, 360:admin-app-reportes-tab-preparacion, 360:admin-app-reportes-tab-subsanaciones
+[24] LETRA<16 select#r-formato.input.input--chico «CSV JSON»  ⇒ 360:admin-app-reportes, 360:admin-app-reportes-tab-preparacion, 360:admin-app-reportes-tab-subsanaciones
+[12] LETRA<16 input#q-exp.input «»  ⇒ 360:admin-app-expedientes, 360:abogado-app-expedientes, 360:abogado-expedientes-tarjetas
+[12] LETRA<16 input#cl-nombres.input «»  ⇒ 360:abogado-app-clientes-nuevo, 360:abogado-cliente-nuevo-errores, 360:cliente-editar
+[12] LETRA<16 input#cl-apellidos.input «»  ⇒ 360:abogado-app-clientes-nuevo, 360:abogado-cliente-nuevo-errores, 360:cliente-editar
+[12] LETRA<16 input#cl-nac.input «»  ⇒ 360:abogado-app-clientes-nuevo, 360:abogado-cliente-nuevo-errores, 360:cliente-editar
+[12] LETRA<16 select#cl-pais.select «Elige un país Alemana Argentin»  ⇒ 360:abogado-app-clientes-nuevo, 360:abogado-cliente-nuevo-errores, 360:cliente-editar
+[12] LETRA<16 input#cl-pasaporte.input «»  ⇒ 360:abogado-app-clientes-nuevo, 360:abogado-cliente-nuevo-errores, 360:cliente-editar
+[12] LETRA<16 input#cl-tel.input «»  ⇒ 360:abogado-app-clientes-nuevo, 360:abogado-cliente-nuevo-errores, 360:cliente-editar
+[12] LETRA<16 input#cl-mail.input «»  ⇒ 360:abogado-app-clientes-nuevo, 360:abogado-cliente-nuevo-errores, 360:cliente-editar
+[12] LETRA<16 input#cl-dir.input «»  ⇒ 360:abogado-app-clientes-nuevo, 360:abogado-cliente-nuevo-errores, 360:cliente-editar
+[11] FUERA button.bottom-nav__item «Más»  ⇒ 360:abogado-app-expedientes-nuevo, 360:cliente-tab-datos, 360:cliente-tab-expedientes
+[9] PÁGINA desborda 10px  ⇒ 360:cliente-tab-datos, 360:cliente-tab-expedientes, 360:cliente-tab-documentos
+[9] ERROR locator.click: Timeout 6000ms exceeded.  ⇒ 360:dialogo-delegar, 360:dialogo-ficha-actuacion, 360:dialogo-ficha-poder
+[8] LETRA<16 input#q-clientes.input «»  ⇒ 360:admin-app-clientes, 360:abogado-app-clientes, 390:admin-app-clientes
+[8] LETRA<16 input#ra-clave.input «»  ⇒ 360:dialogo-codigos-nuevos, 360:dialogo-cambiar-dispositivo, 390:dialogo-codigos-nuevos
+[8] LETRA<16 input#ra-codigo.input.input--codigo «»  ⇒ 360:dialogo-codigos-nuevos, 360:dialogo-cambiar-dispositivo, 390:dialogo-codigos-nuevos
+[8] LETRA<16 input#cl-ruex.input «»  ⇒ 360:abogado-app-clientes-nuevo, 360:abogado-cliente-nuevo-errores, 390:abogado-app-clientes-nuevo
+[8] LETRA<16 select#f-orden.select.select--chico «Más recientes Vence antes Por »  ⇒ 360:abogado-app-expedientes, 360:abogado-expedientes-tarjetas, 390:abogado-app-expedientes
+[7] FUERA button.btn-sq «Más acciones del cliente»  ⇒ 360:cliente-tab-datos, 360:cliente-tab-expedientes, 360:cliente-tab-documentos
+[7] LETRA<16 select#pd-abogado.select «El abogado titular del cliente»  ⇒ 360:dialogo-registrar-poder, 390:dialogo-registrar-poder, 390:dialogo-ficha-poder
+[7] LETRA<16 input#pd-alcance.input «»  ⇒ 360:dialogo-registrar-poder, 390:dialogo-registrar-poder, 390:dialogo-ficha-poder
+[7] LETRA<16 input#pd-desde.input «»  ⇒ 360:dialogo-registrar-poder, 390:dialogo-registrar-poder, 390:dialogo-ficha-poder
+[7] LETRA<16 input#pd-hasta.input «»  ⇒ 360:dialogo-registrar-poder, 390:dialogo-registrar-poder, 390:dialogo-ficha-poder
+[7] LETRA<16 input#pd-ref.input «»  ⇒ 360:dialogo-registrar-poder, 390:dialogo-registrar-poder, 390:dialogo-ficha-poder
+[4] LETRA<16 select#f-accion.select.select--chico «Toda acción Inicio de sesión I»  ⇒ 360:admin-app-auditoria, 390:admin-app-auditoria, 412:admin-app-auditoria
+[4] LETRA<16 select#f-objeto.select.select--chico «Todo objeto Integrante Invitac»  ⇒ 360:admin-app-auditoria, 390:admin-app-auditoria, 412:admin-app-auditoria
+[4] LETRA<16 input#f-actor.input.input--chico «»  ⇒ 360:admin-app-auditoria, 390:admin-app-auditoria, 412:admin-app-auditoria
+[4] LETRA<16 input#f-desde.input.input--chico «»  ⇒ 360:admin-app-auditoria, 390:admin-app-auditoria, 412:admin-app-auditoria
+[4] LETRA<16 input#f-hasta.input.input--chico «»  ⇒ 360:admin-app-auditoria, 390:admin-app-auditoria, 412:admin-app-auditoria
+[4] LETRA<16 input#bf-razon.input «»  ⇒ 360:admin-app-bufete, 390:admin-app-bufete, 412:admin-app-bufete
+[4] LETRA<16 input#bf-contacto.input «»  ⇒ 360:admin-app-bufete, 390:admin-app-bufete, 412:admin-app-bufete
+[4] LETRA<16 input#bf-correo.input «»  ⇒ 360:admin-app-bufete, 390:admin-app-bufete, 412:admin-app-bufete
+[4] LETRA<16 input#bf-tel.input «»  ⇒ 360:admin-app-bufete, 390:admin-app-bufete, 412:admin-app-bufete
+[4] LETRA<16 input#bf-umbral.input «»  ⇒ 360:admin-app-bufete, 390:admin-app-bufete, 412:admin-app-bufete
+[4] LETRA<16 input#bf-plazo.input «»  ⇒ 360:admin-app-bufete, 390:admin-app-bufete, 412:admin-app-bufete
+[4] LETRA<16 input#inv-email.input «»  ⇒ 360:dialogo-invitar, 390:dialogo-invitar, 412:dialogo-invitar
+[4] LETRA<16 input#r2-motivo.input «»  ⇒ 360:dialogo-restablecer-2fa, 390:dialogo-restablecer-2fa, 412:dialogo-restablecer-2fa
+[4] LETRA<16 textarea#r2-evidencia.textarea «»  ⇒ 360:dialogo-restablecer-2fa, 390:dialogo-restablecer-2fa, 412:dialogo-restablecer-2fa
+[4] LETRA<16 select#rt-titular.select «Elige un abogado Abogado Dos D»  ⇒ 360:dialogo-reasignar-titular, 390:dialogo-reasignar-titular, 412:dialogo-reasignar-titular
+[4] LETRA<16 textarea#rt-motivo.textarea «»  ⇒ 360:dialogo-reasignar-titular, 390:dialogo-reasignar-titular, 412:dialogo-reasignar-titular
+[4] LETRA<16 select#pol-accion.input «Borrar al vencer Conservar por»  ⇒ 360:dialogo-politica, 390:dialogo-politica, 412:dialogo-politica
+[4] LETRA<16 input#pol-plazo.input «»  ⇒ 360:dialogo-politica, 390:dialogo-politica, 412:dialogo-politica
+[4] LETRA<16 input#pol-base.input «»  ⇒ 360:dialogo-politica, 390:dialogo-politica, 412:dialogo-politica
+[4] LETRA<16 input#inc-titulo.input «»  ⇒ 360:dialogo-incidente, 390:dialogo-incidente, 412:dialogo-incidente
+[4] LETRA<16 textarea#inc-desc.input «»  ⇒ 360:dialogo-incidente, 390:dialogo-incidente, 412:dialogo-incidente
+[4] LETRA<16 select#inc-imp.input «Bajo Medio Alto Crítico»  ⇒ 360:dialogo-incidente, 390:dialogo-incidente, 412:dialogo-incidente
+[4] LETRA<16 input#inc-det.input «»  ⇒ 360:dialogo-incidente, 390:dialogo-incidente, 412:dialogo-incidente
+[4] LETRA<16 textarea#inc-med.input «»  ⇒ 360:dialogo-incidente, 390:dialogo-incidente, 412:dialogo-incidente
+[4] LETRA<16 select#sol-tipo.input «Acceso Rectificación Cancelaci»  ⇒ 360:dialogo-solicitud, 390:dialogo-solicitud, 412:dialogo-solicitud
+[4] LETRA<16 input#sol-quien.input «»  ⇒ 360:dialogo-solicitud, 390:dialogo-solicitud, 412:dialogo-solicitud
+[4] LETRA<16 textarea#sol-leg.input «»  ⇒ 360:dialogo-solicitud, 390:dialogo-solicitud, 412:dialogo-solicitud
+[4] LETRA<16 input#sol-fecha.input «»  ⇒ 360:dialogo-solicitud, 390:dialogo-solicitud, 412:dialogo-solicitud
+[4] LETRA<16 input#cc-actual.input «»  ⇒ 360:dialogo-cambiar-clave, 390:dialogo-cambiar-clave, 412:dialogo-cambiar-clave
+[4] LETRA<16 input#cc-nueva.input «»  ⇒ 360:dialogo-cambiar-clave, 390:dialogo-cambiar-clave, 412:dialogo-cambiar-clave
+[4] LETRA<16 input#cc-repite.input «»  ⇒ 360:dialogo-cambiar-clave, 390:dialogo-cambiar-clave, 412:dialogo-cambiar-clave
+[4] LETRA<16 input#hd-q.input «»  ⇒ 360:abogado-app-documentos, 390:abogado-app-documentos, 412:abogado-app-documentos
+[4] LETRA<16 select#hd-tipo.select.select--chico «Todos los tipos Pasaporte Ante»  ⇒ 360:abogado-app-documentos, 390:abogado-app-documentos, 412:abogado-app-documentos
+[4] LETRA<16 select#hd-estado.select.select--chico «Todos los estados Disponible E»  ⇒ 360:abogado-app-documentos, 390:abogado-app-documentos, 412:abogado-app-documentos
+[4] LETRA<16 input#q-cat.input «»  ⇒ 360:abogado-app-catalogo, 390:abogado-app-catalogo, 412:abogado-app-catalogo
+[4] LETRA<16 input#fd-q.input «»  ⇒ 360:cliente-tab-documentos, 390:cliente-tab-documentos, 412:cliente-tab-documentos
+[4] LETRA<16 select#fd-tipo.select.select--chico «Todos los tipos Pasaporte Ante»  ⇒ 360:cliente-tab-documentos, 390:cliente-tab-documentos, 412:cliente-tab-documentos
+[4] LETRA<16 select#fd-estado.select.select--chico «Todos los estados Disponible E»  ⇒ 360:cliente-tab-documentos, 390:cliente-tab-documentos, 412:cliente-tab-documentos
+[4] LETRA<16 textarea#au-fin.textarea «»  ⇒ 360:dialogo-registrar-autorizacion, 390:dialogo-registrar-autorizacion, 412:dialogo-registrar-autorizacion
+[4] LETRA<16 input#au-base.input «»  ⇒ 360:dialogo-registrar-autorizacion, 390:dialogo-registrar-autorizacion, 412:dialogo-registrar-autorizacion
+[4] LETRA<16 input#au-hasta.input «»  ⇒ 360:dialogo-registrar-autorizacion, 390:dialogo-registrar-autorizacion, 412:dialogo-registrar-autorizacion
+[4] ERROR locator.waitFor: Timeout 6000ms exceeded.  ⇒ 360:dialogo-subir-documento, 390:dialogo-subir-documento, 412:dialogo-subir-documento
+[4] LETRA<16 input#c-nombre_completo.input «»  ⇒ 360:exp-ficha-tab-formulario, 390:exp-ficha-tab-formulario, 412:exp-ficha-tab-formulario
+[4] LETRA<16 input#c-documento_id.input «»  ⇒ 360:exp-ficha-tab-formulario, 390:exp-ficha-tab-formulario, 412:exp-ficha-tab-formulario
+[4] LETRA<16 input#c-institucion.input «»  ⇒ 360:exp-ficha-tab-formulario, 390:exp-ficha-tab-formulario, 412:exp-ficha-tab-formulario
+[4] LETRA<16 input#c-programa.input «»  ⇒ 360:exp-ficha-tab-formulario, 390:exp-ficha-tab-formulario, 412:exp-ficha-tab-formulario
+[4] LETRA<16 input#c-fecha_emision.input «»  ⇒ 360:exp-ficha-tab-formulario, 390:exp-ficha-tab-formulario, 412:exp-ficha-tab-formulario
+[4] LETRA<16 select#ac-facultad.select.select--chico «Cualquier facultad Presentar l»  ⇒ 360:exp-ficha-tab-poder, 390:exp-ficha-tab-poder, 412:exp-ficha-tab-poder
+[4] LETRA<16 input#ac-fecha.input.input--chico «»  ⇒ 360:exp-ficha-tab-poder, 390:exp-ficha-tab-poder, 412:exp-ficha-tab-poder
+[4] LETRA<16 select#rv-persona.select «Elige un revisor Abogado Tres »  ⇒ 360:dialogo-ficha-revisor, 390:dialogo-ficha-revisor, 412:dialogo-ficha-revisor
+[4] CHICO button.cmdk  224x40  ⇒ 360:proveedor-app-proveedor-catalogo, 360:proveedor-app-proveedor-integraciones, 360:proveedor-app-proveedor-bufetes
+[4] CHICO button.cmdk  254x40  ⇒ 390:proveedor-app-proveedor-catalogo, 390:proveedor-app-proveedor-integraciones, 390:proveedor-app-proveedor-bufetes
+[4] CHICO button.cmdk  276x40  ⇒ 412:proveedor-app-proveedor-catalogo, 412:proveedor-app-proveedor-integraciones, 412:proveedor-app-proveedor-bufetes
+[3] FUERA button.chip-filter «Sin conexión»  ⇒ 360:publica-portada, 390:publica-portada, 412:publica-portada
+[3] FUERA button.chip-filter «Simulado»  ⇒ 360:publica-portada, 390:publica-portada, 412:publica-portada
+[3] FUERA button#t-rev. «Revisor»  ⇒ 360:publica-portada, 390:publica-portada, 412:publica-portada
+[3] FUERA button#t-aud. «Auditor»  ⇒ 360:publica-portada, 390:publica-portada, 412:publica-portada
+[3] CORTADO button.chip-filter «Sin conexión» dentro de div.page  ⇒ 360:publica-portada, 390:publica-portada, 412:publica-portada
+[3] CORTADO button.chip-filter «Simulado» dentro de div.page  ⇒ 360:publica-portada, 390:publica-portada, 412:publica-portada
+[3] CORTADO button#t-rev. «Revisor» dentro de div.page  ⇒ 360:publica-portada, 390:publica-portada, 412:publica-portada
+[3] CORTADO button#t-aud. «Auditor» dentro de div.page  ⇒ 360:publica-portada, 390:publica-portada, 412:publica-portada
+[3] CHICO button.btn.btn--secondary  29x44  ⇒ 360:admin-app-expedientes, 390:admin-app-expedientes, 412:admin-app-expedientes
+[3] CHICO button.btn.btn--ghost  29x44  ⇒ 360:abogado-app-documentos, 390:abogado-app-documentos, 412:abogado-app-documentos
+[2] PÁGINA desborda 2px  ⇒ 360:abogado-app-expedientes, 360:abogado-expedientes-tarjetas
+[2] FUERA button.btn.btn--secondary «Filtros»  ⇒ 360:abogado-app-expedientes, 360:abogado-expedientes-tarjetas
+[2] PÁGINA desborda 22px  ⇒ 360:exp-ficha-tab-poder, 360:dialogo-ficha-revisor
+[2] LETRA<16 select#f-seg.select.select--chico «Seguimiento SNM No presentado »  ⇒ 768:abogado-app-expedientes, 768:abogado-expedientes-tarjetas
+[2] LETRA<16 select#f-vence.select.select--chico «Cualquier plazo En 7 días En 3»  ⇒ 768:abogado-app-expedientes, 768:abogado-expedientes-tarjetas
+[1] FUERA button. «Ir a la modalidad 7 de 7»  ⇒ 360:publica-portada
+[1] FUERA button#t-asi. «Asistente»  ⇒ 360:publica-portada
+[1] CORTADO button. «Ir a la modalidad 7 de 7» dentro de div.page  ⇒ 360:publica-portada
+[1] CORTADO button#t-asi. «Asistente» dentro de div.page  ⇒ 360:publica-portada
+[1] PÁGINA desborda 6px  ⇒ 360:publica-2fa-codigo
+[1] PÁGINA desborda 23px  ⇒ 360:abogado-app-expedientes-nuevo
+[1] FUERA button.btn-sq.btn-sq--ayuda «Más información»  ⇒ 360:exp-ficha-tab-poder
+[1] PÁGINA desborda 8px  ⇒ 360:exp-ficha-tab-revision
+[1] PÁGINA desborda 20px  ⇒ 360:exp-ficha-tab-seguimiento

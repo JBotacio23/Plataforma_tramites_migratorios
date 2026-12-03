@@ -1,0 +1,49 @@
+{
+  "name": "tramites-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cliente web (Vite multipagina). Compila a ../src/main/resources/static",
+  "engines": {
+    "node": ">=24",
+    "npm": ">=11"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "npm run lint:js && npm run lint:css && npm run format:check",
+    "lint:js": "eslint .",
+    "lint:css": "stylelint \"src/**/*.css\"",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "fuentes": "node scripts/copiar-fuentes.mjs",
+    "capturas": "node scripts/capturas.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "contraste": "node scripts/contraste.mjs",
+    "responsive": "node scripts/verificar-responsive.mjs",
+    "axe": "node scripts/axe.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/newsreader": "^5.3.0",
+    "@fontsource/open-sauce-one": "^5.3.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "axe-core": "^4.14.0",
+    "eslint": "9.39.5",
+    "eslint-plugin-sonarjs": "^3.0.7",
+    "globals": "17.13.0",
+    "lighthouse": "^13.5.0",
+    "playwright": "^1.64.1",
+    "prettier": "3.9.10",
+    "sharp": "^0.35.5",
+    "stylelint": "16.26.1",
+    "stylelint-config-standard": "39.0.1",
+    "ts-api-utils": "^2.5.0",
+    "typescript": "^5.9.3",
+    "vite": "7.3.7",
+    "vitest": "3.2.7"
+  }
+}

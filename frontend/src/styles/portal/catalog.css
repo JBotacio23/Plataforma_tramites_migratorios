@@ -1,0 +1,173 @@
+/*
+ * Portal V2 · catalogo de tramites (tarjetas de modalidad) y extras de listas: tarjetas de expediente, celdas de documentos.
+ */
+@layer components {
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cat-card {
+    display: grid;
+    align-content: start;
+    gap: 0.6rem;
+    padding: 1.15rem 1.2rem 1rem;
+    transition:
+      transform 180ms var(--v2-ease),
+      box-shadow 180ms ease;
+  }
+
+  .cat-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+  }
+
+  .cat-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.3rem;
+  }
+
+  .cat-card h2 {
+    margin-block-start: 0.2rem;
+    color: var(--c-text);
+    font-size: var(--t-16);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  .cat-card p {
+    display: -webkit-box;
+    margin: 0;
+    overflow: hidden;
+    color: var(--c-text-2);
+    font-size: var(--t-13);
+    line-height: 1.5;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+
+  .cat-card__pie {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-block-start: 0.4rem;
+    padding-block-start: 0.8rem;
+    border-block-start: 1px solid var(--v2-line);
+    color: var(--c-text-3);
+    font-size: var(--t-12);
+  }
+
+  /* ---------- tarjetas de expediente (vista alternativa) ---------- */
+  .exp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20.5rem), 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .exp-card {
+    gap: 0.6rem;
+    padding: 1rem 1.1rem 0.95rem;
+  }
+
+  .exp-card__cliente {
+    font-size: var(--t-16);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  .exp-card__mod {
+    font-size: var(--t-13);
+  }
+
+  .exp-card__foot {
+    border-block-start-color: var(--v2-line);
+  }
+
+  .exp-card__resp {
+    font-size: var(--t-13);
+  }
+
+  /* ---------- celdas auxiliares de tabla ---------- */
+  .cell-main--n {
+    white-space: nowrap;
+    color: var(--c-text-2);
+    font-size: var(--t-13);
+    font-weight: 500;
+  }
+
+  .dtable .cell-motivo {
+    max-width: 22rem;
+    color: var(--c-text-2);
+    font-size: var(--t-13);
+  }
+
+  .dtable .cell-enlace {
+    color: var(--c-text);
+    font-weight: 600;
+  }
+
+  .dtable .cell-sub {
+    color: var(--c-text-3);
+    font-size: var(--t-12);
+  }
+
+  .dtable .cell-chips {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+
+  .dtable .cell-chips .chip {
+    min-height: 20px;
+    padding: 0 0.5rem 0 0.4rem;
+    font-size: var(--fs-min);
+  }
+
+  .dtable .cell-main[title] {
+    max-width: 18rem;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .dtable .cell-enlace:hover {
+      color: var(--c-primary);
+    }
+  }
+
+  /* resumen en chips (cuarentena) */
+  .resumen-chips {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .resumen-chips b {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .resumen-chips__nota {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-inline-start: 0.4rem;
+    color: var(--c-text-3);
+    font-size: var(--t-13);
+  }
+
+  .cat-card > .chip {
+    justify-self: start;
+  }
+}

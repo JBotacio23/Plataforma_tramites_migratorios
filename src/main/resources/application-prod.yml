@@ -1,0 +1,11 @@
+# Perfil de produccion: cookie segura y sin documentacion interactiva expuesta.
+server:
+  servlet:
+    session:
+      cookie:
+        secure: ${APP_COOKIE_SECURE:true}
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false

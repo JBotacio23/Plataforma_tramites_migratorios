@@ -1,0 +1,15 @@
+# Perfil de pruebas: la BD y la clave de cifrado llegan por @DynamicPropertySource (Testcontainers). Sin secretos reales.
+logging:
+  level:
+    root: WARN
+app:
+  docs-publicas: true
+  base-url: http://localhost
+  limites:
+    auth-por-minuto: 100000
+  # El job de plazos se desactiva ("-"): las pruebas lo invocan explicitamente (AlertaPlazoService.generarTodos).
+  alertas:
+    cron: "-"
+  # La caducidad de comprobaciones se desactiva: las pruebas la invocan explicitamente.
+  verificaciones:
+    caducidad-cron: "-"

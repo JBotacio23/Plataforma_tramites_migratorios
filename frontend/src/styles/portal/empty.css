@@ -1,0 +1,90 @@
+/*
+ * Portal V2 · estados vacios: halo de marca + icono en anillo + titulo + una frase + UNA accion.
+ * Uso: vacioIlustrado({ icono, titulo, texto, accion }) (ui.js). Variante .empty--compacto dentro de pestanas.
+ */
+@layer components {
+  .empty {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    max-width: 30rem;
+    margin-inline: auto;
+    padding: 3rem 1.5rem 3.25rem;
+    text-align: center;
+  }
+
+  .empty::before {
+    inset: 0 18% auto;
+    height: 70%;
+    background: none;
+  }
+
+  .empty__art {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 5.5rem;
+    height: 5.5rem;
+    margin-block-end: 0.5rem;
+  }
+
+  .empty__art .orb {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-color: rgb(19 40 74 / 0.38);
+    border-radius: var(--r-lg);
+    background: var(--c-surface-2);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.2),
+      0 16px 36px -14px rgb(139 84 214 / 0.8);
+  }
+
+  .empty__art .orb .i {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .empty__ring {
+    position: absolute;
+    inset: 0;
+    border: 1px dashed rgb(19 40 74 / 0.3);
+    border-radius: 50%;
+  }
+
+  .empty h2 {
+    font-size: var(--t-20);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+  }
+
+  .empty p {
+    max-width: 38ch;
+    color: var(--c-text-2);
+    font-size: var(--t-14);
+    line-height: 1.5;
+  }
+
+  .empty .btn {
+    margin-block-start: 0.75rem;
+  }
+
+  .empty--error .orb {
+    border-color: rgb(155 44 44 / 0.45);
+    background: color-mix(in srgb, var(--c-danger) 10%, var(--c-surface-1));
+    color: var(--c-danger);
+  }
+
+  .empty--compacto {
+    padding-block: 1.75rem;
+  }
+
+  .empty--compacto .empty__art {
+    width: 4rem;
+    height: 4rem;
+  }
+
+  .empty--compacto .empty__art .orb {
+    width: 2.6rem;
+    height: 2.6rem;
+  }
+}

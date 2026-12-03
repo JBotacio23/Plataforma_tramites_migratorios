@@ -1,0 +1,309 @@
+/* Motion (7.5): halos, logo orbital, reveal, marquee y reduccion de movimiento */
+@layer components {
+  /* A01 (retirado en V4): ya no hay halos de color */
+  .halo-field {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: clip;
+    pointer-events: none;
+  }
+
+  /* Despacho: sin halos. Las capas .halo se conservan en el marcado y no se pintan. */
+  .halo {
+    display: none;
+  }
+
+  .halo--tr {
+    inset: auto -18vmax auto auto;
+    inset-block-start: -22vmax;
+  }
+
+  .halo--bl {
+    inset: auto auto -26vmax -20vmax;
+  }
+
+  .halo--c {
+    inset-block-start: 50%;
+    inset-inline-start: 50%;
+    margin: calc(var(--s, 60vmax) / -2) 0 0 calc(var(--s, 60vmax) / -2);
+  }
+
+  @keyframes halo-drift {
+    0% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    50% {
+      transform: translate3d(4%, 6%, 0) scale(1.1);
+    }
+
+    100% {
+      transform: translate3d(-5%, 2%, 0) scale(0.94);
+    }
+  }
+
+  /* A03 logo: sin resplandor, solo contenedor */
+  .logo-orb {
+    --size: 9rem;
+
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: var(--size);
+    aspect-ratio: 1;
+  }
+
+  .logo-orb img {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  /* el resplandor conico gira con transform (compositor), no animando una custom property en el hilo principal */
+  @keyframes orbit {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+
+  @keyframes flotar {
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+
+  /* A04 reveal en scroll: fade + subida + blur. Visible por defecto: reveal.js solo oculta (data-rv=pre) lo que esta bajo el pliegue y lo revela por observador o por temporizador de seguridad */
+  html.js [data-reveal][data-rv='pre'] {
+    opacity: 0;
+    transform: translateY(26px);
+    filter: blur(5px);
+    transition:
+      opacity 800ms var(--ease-out) calc(var(--i, 0) * 80ms),
+      transform 900ms var(--ease-out) calc(var(--i, 0) * 80ms),
+      filter 800ms var(--ease-out) calc(var(--i, 0) * 80ms);
+  }
+
+  html.js [data-reveal='soft'][data-rv='pre'] {
+    filter: none;
+    transform: translateY(16px);
+  }
+
+  html.js [data-reveal='scale'][data-rv='pre'] {
+    transform: translateY(20px) scale(0.96);
+  }
+
+  html.js [data-reveal='left'][data-rv='pre'] {
+    transform: translateX(-28px);
+  }
+
+  html.js [data-reveal='right'][data-rv='pre'] {
+    transform: translateX(28px);
+  }
+
+  html.js [data-reveal][data-rv='pre'].is-in {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  /* A02, diseño Despacho: el hero se muestra al instante (sin entrada animada) para no retrasar el LCP. */
+  .hero-word {
+    display: inline-block;
+  }
+
+  /* A02 indicador de scroll */
+  .scroll-cue {
+    display: grid;
+    place-items: start center;
+    width: 1.6rem;
+    height: 2.6rem;
+    padding-block-start: 0.5rem;
+    border: 1.5px solid var(--c-border-strong);
+    border-radius: var(--r-pill);
+  }
+
+  .scroll-cue::after {
+    content: '';
+    width: 4px;
+    height: 8px;
+    border-radius: 4px;
+    background: var(--c-primary);
+  }
+
+  @keyframes cue {
+    0% {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+
+    35% {
+      opacity: 1;
+    }
+
+    100% {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+
+  /* A08 iconos que se dibujan */
+  .draw {
+    stroke-dasharray: var(--len, 1);
+    stroke-dashoffset: var(--len, 1);
+    transition: stroke-dashoffset 1s var(--ease-in-out) calc(var(--i, 0) * 90ms);
+  }
+
+  .is-in .draw,
+  .draw.is-in {
+    stroke-dashoffset: 0;
+  }
+
+  html:not(.js) .draw {
+    stroke-dashoffset: 0;
+  }
+
+  /* L02 marquee lento (pausa al hover/foco) */
+  .marquee {
+    overflow: hidden;
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+
+  .marquee__track {
+    display: flex;
+    width: max-content;
+  }
+
+  .marquee__group {
+    display: flex;
+    flex: none;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    padding-inline-end: clamp(1.5rem, 4vw, 3.5rem);
+  }
+
+  .marquee:hover .marquee__track,
+  .marquee:focus-within .marquee__track {
+    animation-play-state: paused;
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* A26 sello simulado: pulso sutil */
+
+  @keyframes pulso {
+    50% {
+      box-shadow: 0 0 0 6px rgb(43 74 122 / 0.12);
+    }
+  }
+
+  /* A30 campana */
+  .ring-bell {
+    animation: campana 600ms var(--ease-out) 2;
+    transform-origin: 50% 10%;
+  }
+
+  @keyframes campana {
+    25% {
+      rotate: 14deg;
+    }
+
+    75% {
+      rotate: -12deg;
+    }
+  }
+
+  /* flotacion generica de tarjetas decorativas */
+
+  /* View Transitions del portal (A21) */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 320ms;
+    animation-timing-function: var(--ease-out);
+  }
+
+  ::view-transition-old(vista) {
+    animation: vt-out 160ms var(--ease-out) both;
+  }
+
+  ::view-transition-new(vista) {
+    animation: vt-in 320ms var(--ease-out) both;
+  }
+
+  @keyframes vt-out {
+    to {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+
+  @keyframes vt-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+
+  /* reduccion de movimiento: sin parallax/pin/desplazamientos; contenido identico */
+  @media (prefers-reduced-motion: reduce) {
+    html:not([data-motion='full']) *,
+    html:not([data-motion='full']) *::before,
+    html:not([data-motion='full']) *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      animation-delay: 0ms !important;
+      transition-duration: 0.01ms !important;
+      transition-delay: 0ms !important;
+      scroll-behavior: auto !important;
+    }
+
+    html:not([data-motion='full']) .halo,
+    html:not([data-motion='full']) .logo-orb::before,
+    html:not([data-motion='full']) .marquee__track {
+      animation: none !important;
+    }
+
+    html:not([data-motion='full']) .skel::after {
+      display: none;
+    }
+  }
+
+  html[data-motion='reduce'] *,
+  html[data-motion='reduce'] *::before,
+  html[data-motion='reduce'] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  html[data-motion='reduce'] .halo,
+  html[data-motion='reduce'] .logo-orb::before,
+  html[data-motion='reduce'] .marquee__track {
+    animation: none !important;
+  }
+
+  html[data-motion='reduce'] .skel::after {
+    display: none;
+  }
+
+  /* Lenis */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
+}

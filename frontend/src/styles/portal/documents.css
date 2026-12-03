@@ -1,0 +1,364 @@
+/* Migrado de los CSS por fase (portal-fNN / portal-shell), ya retirados. */
+@layer components {
+  .subida {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .subida .filedrop {
+    position: relative;
+    transition:
+      border-color var(--dur-2) ease,
+      background-color var(--dur-2) ease,
+      transform var(--dur-3) var(--ease-out);
+  }
+  .subida .filedrop[data-over='true'] {
+    transform: scale(1.01);
+    border-style: solid;
+  }
+  .subida--compacta .filedrop {
+    padding: 1.1rem 1rem;
+    gap: 0.35rem;
+  }
+  .subida--compacta .filedrop__ico {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+  .filedrop__sub {
+    font-size: var(--fs-small);
+  }
+  .filedrop__lim {
+    color: var(--c-text-3);
+    font-size: 0.75rem;
+  }
+  .subida__camara {
+    display: none;
+    justify-self: start;
+  }
+  @media (pointer: coarse) {
+    .subida__camara {
+      display: inline-flex;
+    }
+  }
+  .subida[data-estado='elegido'] .filedrop,
+  .subida[data-estado='subiendo'] .filedrop,
+  .subida[data-estado='listo'] .filedrop,
+  .subida[data-estado='elegido'] .subida__camara,
+  .subida[data-estado='subiendo'] .subida__camara,
+  .subida[data-estado='listo'] .subida__camara {
+    display: none;
+  }
+  .subida__ficha,
+  .subida__progreso {
+    display: grid;
+    gap: 0.8rem;
+    padding: 1rem;
+    border: 1px solid var(--c-border-strong);
+    border-radius: var(--r-lg);
+    background: var(--c-surface-1);
+    animation: entrada-suave var(--dur-3) var(--ease-out);
+  }
+  .subida__ficha[hidden],
+  .subida__progreso[hidden] {
+    display: none;
+  }
+  .subida__archivo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+  .subida__nombre {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+  }
+  .subida__nombre strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .subida__nombre small {
+    color: var(--c-text-3);
+  }
+  .subida__fechas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    gap: 0.8rem;
+  }
+  .subida__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+  }
+  .subida__linea {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--c-text-2);
+    font-size: var(--fs-small);
+  }
+  .subida__linea b {
+    color: var(--c-text);
+    font-variant-numeric: tabular-nums;
+  }
+  .subida .progress {
+    height: 8px;
+  }
+  .subida .progress > i {
+    transition: transform 160ms linear;
+  }
+  .subida .progress[data-analizando='true'] > i {
+    background: var(--c-primary);
+    background-size: 200% 100%;
+    animation: barrido 1.1s linear infinite;
+  }
+  .subida__aviso {
+    --tono: var(--c-info);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    padding: 0.8rem 1rem;
+    border: 1px solid color-mix(in srgb, var(--tono) 45%, transparent);
+    border-radius: var(--r-md);
+    background: color-mix(in srgb, var(--tono) 9%, transparent);
+    color: var(--tono);
+    font-size: var(--fs-small);
+    animation: entrada-suave var(--dur-3) var(--ease-out);
+  }
+  .subida__aviso[data-tone='success'] {
+    --tono: var(--c-success);
+  }
+  .subida__aviso[data-tone='warning'] {
+    --tono: var(--c-warning);
+  }
+  .subida__aviso[data-tone='danger'] {
+    --tono: var(--c-danger);
+  }
+  .subida__aviso div {
+    display: grid;
+    gap: 0.15rem;
+  }
+  .subida__aviso span {
+    color: var(--c-text-2);
+  }
+  .req-docs {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+    align-items: start;
+  }
+  .req-doc {
+    scroll-margin-block: 6rem;
+    transition:
+      border-color var(--dur-3) ease,
+      box-shadow var(--dur-3) ease;
+  }
+  .req-doc[data-aplica='false'] {
+    opacity: 0.6;
+  }
+  .req-doc[data-resalte='true'],
+  .archivo[data-resalte='true'] {
+    border-color: var(--c-primary);
+    box-shadow: 0 0 0 6px rgb(19 40 74 / 0.16);
+  }
+  .req-doc__cab,
+  .poder__cab {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    min-width: 0;
+  }
+  .req-doc__titulo,
+  .poder__titulo {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+  }
+  .req-doc__titulo h3,
+  .poder__titulo h3 {
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+  }
+  .req-doc__titulo small,
+  .poder__titulo small {
+    color: var(--c-text-3);
+    font-size: 0.8125rem;
+  }
+  .req-doc__vacio {
+    font-size: var(--fs-small);
+  }
+  .req-doc__subida {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .req-doc__alt {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: var(--fs-small);
+  }
+  .req-doc__reemplazo[hidden] {
+    display: none;
+  }
+  .archivo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 0.8rem;
+    padding: 0.8rem 0.9rem;
+    border: 1px solid var(--c-border);
+    border-radius: var(--r-md);
+    background: rgb(19 40 74 / 0.035);
+    transition:
+      border-color var(--dur-3) ease,
+      box-shadow var(--dur-3) ease;
+  }
+  .archivo__txt {
+    display: grid;
+    flex: 1 1 14rem;
+    min-width: 0;
+  }
+  .archivo__txt strong {
+    overflow-wrap: anywhere;
+  }
+  .archivo__txt small {
+    color: var(--c-text-3);
+    font-size: 0.8125rem;
+    overflow-wrap: anywhere;
+  }
+  .archivo__chips,
+  .archivo__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .archivo__nota {
+    --tono: var(--c-info);
+    display: flex;
+    flex: 1 0 100%;
+    align-items: flex-start;
+    gap: 0.5rem;
+    color: var(--tono);
+    font-size: 0.8125rem;
+  }
+  .archivo__nota[data-tone='warning'] {
+    --tono: var(--c-warning);
+  }
+  .archivo__nota[data-tone='danger'] {
+    --tono: var(--c-danger);
+  }
+  .archivo__nota[data-tone='neutral'] {
+    --tono: var(--c-text-2);
+  }
+  .archivo__nota span {
+    color: var(--c-text-2);
+  }
+  .elige-doc {
+    display: grid;
+    gap: 0.5rem;
+    padding: 0;
+    border: 0;
+  }
+  .elige-doc__op {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--c-border);
+    border-radius: var(--r-md);
+    cursor: pointer;
+    transition:
+      border-color var(--dur-2) ease,
+      background-color var(--dur-2) ease;
+  }
+  .elige-doc__op:has(input:checked) {
+    border-color: var(--c-primary);
+    background: rgb(19 40 74 / 0.08);
+  }
+  .elige-doc__txt {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+  }
+  .elige-doc__txt small {
+    color: var(--c-text-3);
+  }
+  .poderes {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+    align-items: start;
+  }
+  .poder {
+    transition:
+      border-color var(--dur-3) ease,
+      box-shadow var(--dur-3) ease;
+  }
+  .poder[data-estado-poder='VIGENTE'] {
+    border-color: color-mix(in srgb, var(--c-success) 40%, var(--c-border));
+  }
+  .poder[data-estado-poder='VENCIDO'],
+  .poder[data-estado-poder='RECHAZADA'] {
+    border-color: color-mix(in srgb, var(--c-danger) 38%, var(--c-border));
+  }
+  .poder[data-estado-poder='EN_REVISION'] {
+    border-color: color-mix(in srgb, var(--c-warning) 42%, var(--c-border));
+  }
+  .poder__estado {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .vigencia {
+    display: grid;
+    gap: 0.4rem;
+  }
+  .vigencia__txt {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    color: var(--c-text-3);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .vigencia__txt b {
+    color: var(--c-text);
+  }
+  .poder__meta {
+    display: grid;
+    gap: 0.3rem;
+    color: var(--c-text-3);
+    font-size: 0.8125rem;
+  }
+  .poder__doc {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--c-text-2);
+  }
+  .poder__doc--falta {
+    color: var(--c-warning);
+  }
+  .poder__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .cuarentena .poder__titulo h3 {
+    text-transform: capitalize;
+  }
+  .filtros-doc {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  @media (width >= 1024px) {
+    .filtros-doc {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+    }
+  }
+}

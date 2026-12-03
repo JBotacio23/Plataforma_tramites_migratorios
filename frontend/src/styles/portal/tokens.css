@@ -1,0 +1,58 @@
+/*
+ * Portal · tokens (DIRECCION-V4 «Despacho»). Solo se cargan en /app.
+ * Superficies planas: papel (--v2-bg) -> hoja (tarjeta) -> hundido (pista, hover). Sin degradados ni cristal.
+ * Los tokens de color base viven en 01-tokens.css; aqui solo se derivan los alias del portal.
+ */
+@layer tokens {
+  :root {
+    /* superficies */
+    --v2-bg: var(--c-bg);
+    --v2-surface-1: var(--c-primary); /* barra lateral: marino */
+    --v2-surface-2: var(--c-surface-1); /* tarjeta: hoja */
+    --v2-surface-2-solid: var(--c-surface-1);
+    --v2-surface-3: var(--c-surface-1); /* elevada: hoja con sombra */
+    --v2-inset: var(--c-surface-2); /* hundido */
+    --v2-hover: rgb(19 40 74 / 0.06);
+    --v2-line: var(--c-border);
+    --v2-line-strong: var(--c-border-strong);
+
+    /* borde fino de tarjeta (tecnica padding-box / border-box con color plano) */
+    --v2-edge: linear-gradient(var(--c-border), var(--c-border));
+    --v2-edge-hi: linear-gradient(var(--c-border-strong), var(--c-border-strong));
+
+    /* sombras cálidas */
+    --v2-shadow-1: 0 1px 2px rgb(60 45 20 / 0.06);
+    --v2-shadow-2: 0 1px 2px rgb(60 45 20 / 0.06), 0 4px 14px -6px rgb(60 45 20 / 0.06);
+    --v2-shadow-pop: 0 14px 36px -10px rgb(60 45 20 / 0.2), 0 2px 6px -2px rgb(60 45 20 / 0.08);
+
+    /* acento: marino plano */
+    --v2-accent: var(--c-primary);
+    --v2-active-bg: rgb(19 40 74 / 0.07);
+
+    /* escala tipografica 12/13/14/16/20/24/32/44 */
+    --t-12: 0.75rem;
+    --t-13: 0.8125rem;
+    --t-14: 0.875rem;
+    --t-16: 1rem;
+    --t-20: 1.25rem;
+    --t-24: 1.5rem;
+    --t-32: 2rem;
+    --t-44: 2.75rem;
+
+    /* rejilla */
+    --v2-container: 1320px;
+    --v2-gap: 1.5rem;
+    --v2-pad: 1.25rem;
+    --r-card: 6px;
+    --r-ctl: 6px;
+
+    /* movimiento: UI < 300 ms */
+    --v2-ease: cubic-bezier(0.23, 1, 0.32, 1);
+    --v2-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+    /* capas de popover y paleta por encima de nav */
+    --z-pop: 80;
+    --sidebar-w: 248px;
+    --header-h: 64px;
+  }
+}

@@ -1,0 +1,143 @@
+# Configuracion base. NUNCA valores secretos aqui: solo ${VARIABLE} (R-02).
+# En desarrollo las variables se leen de .env (raiz del proyecto) si existe; en produccion, del entorno.
+spring:
+  application:
+    name: portal-tramites
+  config:
+    import: "optional:file:.env[.properties]"
+  profiles:
+    default: dev
+  autoconfigure:
+    exclude:
+      # Sin usuario generado en memoria: la autenticacion real llega en la Fase 2.
+      - org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration
+  datasource:
+    # Rol de la aplicacion: tm_app (NOSUPERUSER, NOBYPASSRLS, no duenio) => RLS siempre aplica.
+    url: ${DB_URL}
+    username: ${POSTGRES_APP_USER:tm_app}
+    password: ${POSTGRES_APP_PASSWORD}
+    hikari:
+      maximum-pool-size: 10
+      pool-name: tm-app
+  flyway:
+    # Migraciones con el duenio (tm_owner), nunca con el rol de la aplicacion.
+    url: ${DB_URL}
+    user: ${POSTGRES_OWNER_USER:tm_owner}
+    password: ${POSTGRES_OWNER_PASSWORD}
+    locations: classpath:db/migration
+    validate-on-migrate: true
+    baseline-on-migrate: false
+    out-of-order: false
+    placeholders:
+      app_role: ${POSTGRES_APP_ROLE:${POSTGRES_APP_USER:tm_app}}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  session:
+    jdbc:
+      initialize-schema: never
+      table-name: portal.spring_session   # V5 (esquema portal); tm_app es duenio de nada: DDL con Flyway
+      cleanup-cron: "0 */5 * * * *"
+    timeout: ${APP_SESSION_IDLE_MINUTES:15}m   # inactividad (HU-121); la absoluta la aplica SesionAbsolutaFilter
+  jackson:
+    default-property-inclusion: non_null
+    deserialization:
+      use-big-decimal-for-floats: true   # importes del formulario sin perdida de precision
+  servlet:
+    multipart:
+      # Tope de INFRAESTRUCTURA (= CHECK de BD, 25 MiB). El limite funcional (app.documentos.max-bytes) es menor y
+      # se responde con 413 ARCHIVO_DEMASIADO_GRANDE sin tocar el borrador.
+      max-file-size: 26MB
+      max-request-size: 27MB
+
+server:
+  port: ${APP_PORT:8080}
+  shutdown: graceful
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never
+  tomcat:
+    max-swallow-size: 40MB   # permite responder 413 sin cortar la conexion al rechazar un archivo grande
+  servlet:
+    session:
+      cookie:
+        name: TM_SESION
+        http-only: true
+        same-site: lax
+        secure: ${APP_COOKIE_SECURE:false}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+# Propiedades propias (AppProperties). Los secretos llegan SOLO por entorno/.env (R-02).
+app:
+  base-url: ${APP_BASE_URL:http://localhost:8080}
+  crypto-key: ${APP_CRYPTO_KEY}            # 32 bytes en base64 (AES-256-GCM)
+  docs-publicas: false
+  sesion:
+    idle-minutos: ${APP_SESSION_IDLE_MINUTES:15}
+    absoluta-horas: ${APP_SESSION_ABSOLUTE_HOURS:8}
+  login:
+    max-intentos: ${APP_LOGIN_MAX_ATTEMPTS:5}
+    bloqueo-minutos: ${APP_LOGIN_LOCK_MINUTES:15}
+  limites:
+    auth-por-minuto: ${APP_AUTH_RATE_PER_MINUTE:30}
+  invitacion:
+    dias-validez: 5
+  recuperacion:
+    minutos-validez: 30
+  documentos:
+    max-bytes: ${DOC_MAX_BYTES:10485760}
+    mime-permitidos: ${DOC_ALLOWED_MIME:application/pdf,image/jpeg,image/png}
+    analizador: ${ANALIZADOR:heuristico}          # heuristico | clamav (perfil Compose av)
+    clamav-host: ${CLAMAV_HOST:localhost}
+    clamav-puerto: ${CLAMAV_PORT:3310}
+    max-paquete-bytes: 125829120
+    # Revision diaria de vigencias de documentos adjuntos (HU-068). "-" la desactiva.
+    vigencia-cron: ${APP_DOC_VIGENCIA_CRON:0 30 3 * * *}
+    # PDF subidos: se rechazan los danados, protegidos, sin paginas o en blanco, y los que superan el maximo de
+    # paginas de su tipo (un archivo por documento solicitado, sin juntar varios en un PDF). Limites A VALIDAR con
+    # los abogados del bufete; un tipo sin valor propio usa el general.
+    pdf-max-paginas: ${DOC_PDF_MAX_PAGINAS:50}
+    pdf-max-paginas-por-tipo:
+      ANTECEDENTES_PENALES: 6
+      CERT_MATRIMONIO: 6
+      CONSTANCIA_PENSION: 6
+      CARTA_MATRICULA: 6
+      CERT_DEPOSITO: 6
+      ITINERARIO: 10
+      PRUEBA_PARENTESCO: 10
+      PODER_REPRESENTACION: 10
+      CONTRATO_LABORAL: 20
+  privacidad:
+    # HU-126: plazo de respuesta a solicitudes de derechos, en dias habiles. A VALIDAR con asesoria legal (Ley 81).
+    derechos-plazo-dias-habiles: ${APP_DERECHOS_PLAZO_DIAS_HABILES:10}
+  metricas:
+    # HU-137..142: por debajo de esta muestra el indicador dice "Sin datos suficientes" en vez de un numero.
+    muestra-minima: ${APP_METRICAS_MUESTRA_MINIMA:5}
+  alertas:
+    # Job de plazos cercanos (HU-030): por defecto cada hora al minuto 10 (zona America/Panama). "-" lo desactiva.
+    cron: ${APP_ALERTAS_CRON:0 10 * * * *}
+  verificaciones:
+    # Caducidad diaria de comprobaciones COINCIDE vencidas (HU-086). "-" la desactiva.
+    caducidad-cron: ${APP_COMPROBACION_CRON:0 45 3 * * *}

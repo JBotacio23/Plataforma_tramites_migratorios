@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es-PA">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <title>Portal · Trámites Migratorios</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#f7f4ec" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link
+      rel="preload"
+      href="/fonts/OpenSauceOne-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/fonts/OpenSauceOne-Bold.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script src="/boot.js"></script>
+    <link rel="stylesheet" href="/src/styles/portal.css" />
+    <script type="module" src="/src/js/portal/main.js"></script>
+  </head>
+  <body class="app">
+    <div id="app"></div>
+    <!-- A28 · loader de marca: monograma que se dibuja mientras carga el portal -->
+    <div id="cargando" class="boot-loader" role="status" aria-label="Cargando el portal">
+      <svg viewBox="0 0 64 64" width="72" height="72" aria-hidden="true">
+        <g class="boot-loader__g">
+          <path
+            pathLength="1"
+            d="M23 11h15l10 10v27a4.5 4.5 0 0 1-4.5 4.5h-20.5A4.5 4.5 0 0 1 18.5 48V15.5A4.5 4.5 0 0 1 23 11z"
+          />
+          <path pathLength="1" d="M24 29h15M24 35.5h20M24 42h11" />
+          <g transform="rotate(-20 32 38)"><path pathLength="1" d="M7 38A25 8.5 0 0 0 57 38" /></g>
+        </g>
+      </svg>
+    </div>
+    <noscript>
+      <p style="padding: 2rem; color: #fff">
+        El portal necesita JavaScript para funcionar. Actívalo e inténtalo de nuevo.
+      </p>
+    </noscript>
+  </body>
+</html>

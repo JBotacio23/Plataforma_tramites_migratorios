@@ -1,0 +1,196 @@
+/*
+ * Direccion V3 «Editorial juridico» (docs/diseno/DIRECCION-V3.md): titulares en Newsreader, sello como firma,
+ * eyebrows sin pildora y numeracion de articulo en la landing. El prefijo `html` gana a las reglas de vista sin
+ * tener que tocar cada archivo.
+ */
+@layer components {
+  /* ---------- titulares en serif (nunca por debajo de 20 px) ---------- */
+  html
+    :is(
+      .hero h1,
+      .section__head h2,
+      .cta-final h2,
+      .verify__copy h2,
+      .auth__head h1,
+      .auth__claim,
+      .nf__code,
+      .view-head h1,
+      .caso-head h1,
+      .cli-head h1,
+      .inicio-head h1,
+      .rev-cab h2
+    ) {
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
+    font-weight: 600;
+    letter-spacing: -0.012em;
+  }
+
+  html :is(.hero h1, .cta-final h2) {
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  /* las palabras destacadas del titular pasan a cursiva de la serif en lugar de un color distinto */
+  html .hero h1 em,
+  html .section__head h2 em {
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  /* ---------- eyebrows: texto, sin pildora ni punto ---------- */
+  html .eyebrow {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  html .eyebrow::before {
+    display: none;
+  }
+
+  /* en el portal el eyebrow de la cabecera repetia el titulo («CARTERA» sobre «Expedientes») */
+  html .page-head .view-head__txt > .eyebrow,
+  html .auth__head .eyebrow {
+    display: none;
+  }
+
+  /* landing: «Art. 3 — Seguridad» en serif cursiva, como el articulado de un reglamento */
+  .lp main,
+  body:has(.hero) main {
+    counter-reset: articulo;
+  }
+
+  html .section__head > .eyebrow {
+    color: var(--c-text-2);
+    font-family: var(--font-serif);
+    font-size: var(--t-16, 1rem);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  html .section__head > .eyebrow::before {
+    display: inline;
+    counter-increment: articulo;
+    content: 'Art. ' counter(articulo) ' — ';
+    width: auto;
+    height: auto;
+    margin: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  /*
+   * ---------- el sello notarial (DIRECCION-V4): SIMULADO, DEMO, A validar, Aprobado, NO ENVIADO AL SNM ----------
+   * Borde doble dorado (borde + contorno separado 2 px), mayusculas espaciadas, tinta dorada y -1,5 grados.
+   * Un sello por bloque. El dorado claro solo dibuja el borde; el texto usa el dorado tinta (5,9:1).
+   */
+  html .chip--sello,
+  html .demo-pill {
+    --tone: var(--c-gold-ink);
+
+    min-height: 22px;
+    margin: 3px;
+    padding: 0.1rem 0.6rem;
+    border: 1.5px solid var(--c-gold);
+    border-radius: 2px;
+    outline: 1px solid var(--c-gold);
+    outline-offset: 2px;
+    background: transparent;
+    box-shadow: none;
+    color: var(--c-gold-ink);
+    font-size: var(--fs-min);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    rotate: var(--sello-giro);
+  }
+
+  html .chip--sello .i {
+    display: none;
+  }
+
+  html .demo-pill {
+    margin-inline: 0.5rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html .chip--sello,
+    html .demo-pill {
+      rotate: none;
+    }
+  }
+
+  /*
+   * ---------- movimiento con causa: nada en bucle (DIRECCION-V3 §6) ----------
+   * Las piezas que se movian sin fin quedan quietas en su estado final; las que cuentan algo (relleno de pasos
+   * del login, contadores) se reproducen una sola vez. El halo del hero y el del CTA final siguen, pero quietos.
+   */
+  html .halo,
+  html .logo-orb::before,
+  html .logo-orb img,
+  html .float-a,
+  html .float-b,
+  html .hero__stage::before,
+  html .seal .ring,
+  html .cta-final::before,
+  html .ap-card--verdict,
+  html .ap-card--chain,
+  html .sec-diagram .bounce,
+  html .plan--rec::before,
+  html .pulse-soft {
+    animation: none;
+  }
+
+  html .ap-steps i::after,
+  html .ap-list li span::after,
+  html .ap-card--chain i::after {
+    animation-iteration-count: 1;
+    animation-fill-mode: forwards;
+  }
+
+  /* la marquesina de entidades pasa a fila quieta: se lee sin perseguirla */
+  html .marquee {
+    mask-image: none;
+  }
+
+  html .marquee__track {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: auto;
+    animation: none;
+  }
+
+  html .marquee__group[aria-hidden='true'] {
+    display: none;
+  }
+
+  html .hero__cue {
+    display: none;
+  }
+
+  /* la navegacion de la landing no parte «Cómo funciona» en dos lineas a 1024 px */
+  html .site-nav a {
+    white-space: nowrap;
+  }
+
+  /* movil: el logo 3D gigante cedia la primera pantalla; el producto (maqueta) aparece justo bajo el CTA */
+  @media (width < 640px) {
+    html .hero__logo {
+      display: none;
+    }
+
+    html .hero h1 {
+      font-size: clamp(2.25rem, 10vw, 3rem);
+    }
+
+    html .hero__stage {
+      margin-block-start: 1rem;
+    }
+  }
+}

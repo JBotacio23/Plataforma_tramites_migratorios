@@ -1,0 +1,6 @@
+# HTTPS local (perfil tls). Certificado interno de Caddy; solo para pruebas locales.
+localhost {
+	tls internal
+	reverse_proxy host.docker.internal:8080
+	header Strict-Transport-Security "max-age=31536000"
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Plataforma de Trámites Migratorios",
+  "short_name": "Trámites",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0E1540",
+  "theme_color": "#0E1540"
+}

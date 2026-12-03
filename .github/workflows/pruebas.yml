@@ -1,0 +1,65 @@
+# Pruebas antes de producción. Vercel construye con -DskipTests: este flujo es el que ejecuta las pruebas.
+# Para que BLOQUEE la publicación, en Vercel: Settings → Deployment Checks → agregar el check «Pruebas».
+name: Pruebas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pruebas-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pruebas:
+    name: Pruebas
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Frontend · dependencias
+        run: npm ci --no-audit --no-fund
+        working-directory: frontend
+
+      - name: Frontend · lint, pruebas y contraste
+        run: |
+          npm run lint
+          npm test
+          npm run contraste
+        working-directory: frontend
+
+      # Algunas pruebas del servidor comprueban las páginas compiladas, así que el frontend se compila antes.
+      - name: Frontend · compilar
+        run: npm run build
+        working-directory: frontend
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+
+      # JUnit con PostgreSQL real (Testcontainers; el runner de Ubuntu ya trae Docker).
+      - name: Servidor · pruebas
+        run: mvn -B -ntp verify -DskipFrontend
+
+      - name: Guardar informes si falla
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: informes-surefire
+          path: target/surefire-reports
+          retention-days: 7

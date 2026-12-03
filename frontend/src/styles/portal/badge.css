@@ -1,0 +1,145 @@
+/*
+ * Portal · chips de estado y sello notarial (DIRECCION-V4). Dos tamanos: md (26 px) y sm (20 px).
+ * Chip: siempre icono + texto, radio 4, fondo tintado del tono. Sello (.chip--sello): borde doble dorado,
+ * mayusculas espaciadas y -1,5 grados; un sello por bloque (SIMULADO, DEMO, A validar, Aprobado, NO ENVIADO AL SNM).
+ */
+@layer components {
+  .chip {
+    min-height: 26px;
+    gap: 0.35rem;
+    padding: 0.1rem 0.65rem 0.1rem 0.5rem;
+    border-color: color-mix(in srgb, var(--tone) 28%, transparent);
+    border-radius: var(--r-sm);
+    background: color-mix(in srgb, var(--tone) 10%, var(--c-surface-1));
+    font-size: var(--t-12);
+    font-weight: 600;
+    letter-spacing: 0.005em;
+  }
+
+  .chip .i {
+    width: 0.85rem;
+    height: 0.85rem;
+  }
+
+  .chip--sm {
+    min-height: 20px;
+    gap: 0.25rem;
+    padding: 0 0.5rem 0 0.4rem;
+    font-size: var(--fs-min);
+  }
+
+  .chip--sm .i {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+
+  .chip--quieto {
+    border-style: dashed;
+    background: transparent;
+  }
+
+  .chip[data-tone='neutral'] {
+    --tone: var(--c-text-2);
+  }
+
+  .chip-filter {
+    min-height: 32px;
+    padding-inline: 0.8rem;
+    border-color: var(--v2-line-strong);
+    border-radius: var(--r-md);
+    font-size: var(--t-13);
+  }
+
+  .chip-filter[aria-pressed='true'] {
+    border-color: var(--c-primary);
+    background: var(--c-primary);
+    color: var(--c-on-primary);
+  }
+
+  .avatar {
+    border: 1px solid var(--c-border-strong);
+    background: var(--c-surface-2);
+    color: var(--c-primary);
+    font-weight: 700;
+  }
+
+  /* contador numerico en tarjetas (conteos de filtros, secciones) */
+  .count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.3rem;
+    height: 1.3rem;
+    padding: 0 0.4rem;
+    border-radius: var(--r-sm);
+    background: var(--c-surface-2);
+    color: var(--c-text-2);
+    font-size: var(--fs-min);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* chip de icono: cuadrado tintado (iconos de modulo / estado) */
+  .ico-chip {
+    --tone: var(--c-primary);
+
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border: 1px solid color-mix(in srgb, var(--tone) 28%, transparent);
+    border-radius: var(--r-md);
+    background: color-mix(in srgb, var(--tone) 10%, var(--c-surface-1));
+    color: var(--tone);
+  }
+
+  .ico-chip .i {
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+
+  .ico-chip--sm {
+    width: 28px;
+    height: 28px;
+    border-radius: var(--r-md);
+  }
+
+  .ico-chip[data-tone='success'] {
+    --tone: var(--c-success);
+  }
+
+  .ico-chip[data-tone='warning'] {
+    --tone: var(--c-warning);
+  }
+
+  .ico-chip[data-tone='danger'] {
+    --tone: var(--c-danger);
+  }
+
+  .ico-chip[data-tone='info'] {
+    --tone: var(--c-info);
+  }
+
+  .ico-chip[data-tone='neutral'] {
+    --tone: var(--c-text-2);
+  }
+
+  /* los orbes de las fases anteriores toman la forma de chip de icono */
+  .orb {
+    width: 34px;
+    height: 34px;
+    border-color: var(--c-border);
+    border-radius: var(--r-md);
+    background: var(--c-surface-2);
+  }
+
+  .orb--sm {
+    width: 30px;
+    height: 30px;
+  }
+
+  .orb .i {
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+}

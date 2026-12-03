@@ -1,0 +1,29 @@
+# Secretos y entorno (R-02)
+.env
+.env.*
+!.env.example
+secrets/*
+!secrets/.gitkeep
+
+# Build
+target/
+node_modules/
+frontend/node_modules/
+.scannerwork/
+src/main/resources/static/*
+!src/main/resources/static/.gitkeep
+
+# QA (reportes generados)
+qa/reports/*
+!qa/reports/.gitkeep
+
+# IDE / SO
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+*.log
+
+# Respaldos de base de datos (contienen datos; nunca al repositorio)
+respaldos/

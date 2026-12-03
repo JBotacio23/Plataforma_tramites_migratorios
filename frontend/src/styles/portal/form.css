@@ -1,0 +1,277 @@
+/*
+ * Portal V2 · pestaña Formulario del expediente (B2).
+ * Cabecera, navegación por secciones, secciones como tarjetas, campos condicionales y tarjeta de avance
+ * (se monta en la columna «Próximo paso»). Migrado desde portal-f56.css.
+ */
+@layer components {
+  .form-din {
+    align-items: start;
+  }
+
+  .form-cab {
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  .form-cab__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .form-cab__fuente {
+    margin-inline-start: auto;
+    color: var(--c-text-3);
+    font-size: var(--t-12);
+  }
+
+  /* ---------- navegación por secciones ---------- */
+  .form-nav {
+    position: sticky;
+    inset-block-start: calc(var(--header-h) + 4.75rem);
+    z-index: 5;
+    display: flex;
+    gap: 0.25rem;
+    padding: 0.3rem;
+    border: 1px solid var(--v2-line);
+    border-radius: var(--r-md);
+    background: var(--v2-surface-1);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .form-nav__item {
+    display: flex;
+    flex: 1 1 auto;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding-inline: 0.75rem;
+    border-radius: 10px;
+    color: var(--c-text-2);
+    font-size: var(--t-13);
+    font-weight: 600;
+    white-space: nowrap;
+    transition:
+      background-color 160ms ease,
+      color 160ms ease,
+      transform 160ms var(--v2-ease);
+  }
+
+  .form-nav__item:active {
+    transform: scale(0.97);
+  }
+
+  .form-nav__item[aria-current='true'] {
+    background: var(--v2-active-bg);
+    box-shadow: inset 0 0 0 1px rgb(19 40 74 / 0.2);
+    color: var(--c-text);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .form-nav__item:hover {
+      background: var(--v2-hover);
+      color: var(--c-text);
+    }
+  }
+
+  .form-nav__marca {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--c-primary);
+    transition: background-color 200ms ease;
+  }
+
+  .form-nav__item[data-estado='ok'] .form-nav__marca {
+    background: var(--c-success);
+  }
+
+  .form-nav__item[data-estado='neutral'] .form-nav__marca {
+    background: var(--c-text-3);
+    box-shadow: none;
+  }
+
+  .form-nav__n {
+    color: var(--c-text-3);
+    font-size: var(--t-12);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- secciones y campos ---------- */
+  .form-din .form-sec {
+    scroll-margin-block-start: calc(var(--header-h) + 8.5rem);
+  }
+
+  .form-din .form-sec .panel__head {
+    padding-block-end: 0.5rem;
+    border-block-end: 1px solid var(--v2-line);
+  }
+
+  .form-din .form-sec .panel__head h2 {
+    font-size: var(--t-16);
+    font-weight: 600;
+  }
+
+  .campos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr));
+    column-gap: 1.25rem;
+  }
+
+  /* campo condicional: se pliega con altura + opacidad, sin saltos del resto */
+  .cond {
+    display: grid;
+    grid-template-rows: 1fr;
+    min-width: 0;
+    opacity: 1;
+    transition:
+      grid-template-rows 320ms var(--ease-out),
+      opacity 240ms ease;
+  }
+
+  .cond--ancho {
+    grid-column: 1 / -1;
+  }
+
+  .cond__in {
+    min-height: 0;
+    padding: 0.3rem 0.3rem 1rem;
+    margin: -0.3rem;
+    overflow: visible;
+    transition:
+      padding 320ms var(--ease-out),
+      translate 320ms var(--ease-out);
+  }
+
+  .cond[data-oculto='true'] {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+    transition:
+      grid-template-rows 280ms var(--ease-out),
+      opacity 160ms ease,
+      visibility 0s linear 280ms;
+  }
+
+  .cond[data-oculto='true'] .cond__in {
+    overflow: hidden;
+    padding-block: 0;
+    translate: 0 -6px;
+  }
+
+  .cond[data-resalte='true'] .input,
+  .cond[data-resalte='true'] .select,
+  .cond[data-resalte='true'] .textarea {
+    border-color: var(--c-primary);
+    box-shadow: 0 0 0 6px rgb(19 40 74 / 0.2);
+  }
+
+  .req-marca {
+    display: none;
+    margin-inline-start: 0.2rem;
+    color: var(--c-danger);
+    font-style: normal;
+  }
+
+  .cond[data-requerido='true'] .req-marca {
+    display: inline;
+  }
+
+  [data-sec-prog] {
+    transition:
+      color var(--dur-3) ease,
+      background-color var(--dur-3) ease,
+      border-color var(--dur-3) ease;
+  }
+
+  /* requisitos que aplican (se recalculan al cambiar respuestas) */
+  .reqs--chicos li {
+    flex-wrap: nowrap;
+    padding-block: 0.6rem;
+    transition: opacity var(--dur-3) ease;
+  }
+
+  .reqs--chicos li[data-aplica='false'] {
+    opacity: 0.55;
+  }
+
+  .reqs--chicos li[data-aplica='false'] strong {
+    text-decoration: line-through;
+    text-decoration-color: var(--c-text-3);
+  }
+
+  /* ---------- tarjeta de avance en la columna derecha ---------- */
+  .form-avance {
+    gap: 0.85rem;
+  }
+
+  .pct {
+    color: var(--c-primary);
+    font-size: var(--t-24);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  .form-avance__falta {
+    display: grid;
+    gap: 0.4rem;
+    padding-block-start: 0.85rem;
+    border-block-start: 1px solid var(--v2-line);
+  }
+
+  .faltantes {
+    display: grid;
+    gap: 0.1rem;
+    max-height: 11rem;
+    overflow-y: auto;
+  }
+
+  .faltante {
+    display: flex;
+    gap: 0.55rem;
+    align-items: center;
+    width: 100%;
+    min-height: 34px;
+    padding: 0.2rem 0.5rem;
+    border-radius: 8px;
+    color: var(--c-text-2);
+    font-size: var(--t-13);
+    text-align: start;
+    transition:
+      background-color var(--dur-2) ease,
+      transform 160ms var(--v2-ease);
+  }
+
+  .faltante small {
+    margin-inline-start: auto;
+    color: var(--c-text-3);
+    font-size: var(--fs-min);
+  }
+
+  .faltante:active {
+    transform: scale(0.98);
+  }
+
+  .faltante--doc {
+    color: var(--c-warning);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .faltante:hover {
+      background: var(--v2-hover);
+      color: var(--c-text);
+    }
+  }
+
+  .faltantes__ok {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+    color: var(--c-success);
+    font-size: var(--t-13);
+  }
+}

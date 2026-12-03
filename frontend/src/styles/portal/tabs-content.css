@@ -1,0 +1,305 @@
+/*
+ * Portal V2 · contenido de las pestanas del expediente (formulario, documentos, comprobaciones, poder, revision,
+ * seguimiento, historial). Un solo ritmo: tarjetas surface-2, filas densas separadas por linea fina,
+ * acciones alineadas a la derecha y explicaciones largas fuera de la vista (popover "?").
+ */
+@layer components {
+  .view:has(.view__inner--caso) {
+    padding-block-start: 1.1rem;
+  }
+
+  .caso-main .stack {
+    --stack: 1rem;
+  }
+
+  .caso-main .panel__head {
+    gap: 0.5rem 0.75rem;
+  }
+
+  .caso-main .barra-pestana__acc,
+  .caso-main .panel__acc {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  /* cabecera de panel con acciones: titulo a la izquierda, acciones alineadas a la derecha */
+  .caso-main .panel__head > h2 {
+    margin-inline-end: auto;
+  }
+
+  /* ---------- comprobaciones ---------- */
+  .integs {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .integ {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--v2-line);
+    border-radius: var(--r-md);
+    background: var(--v2-inset);
+  }
+
+  .integ__sigla {
+    display: grid;
+    place-items: center;
+    flex: none;
+    min-width: 2.5rem;
+    height: 28px;
+    padding-inline: 0.4rem;
+    border: 1px solid var(--v2-line-strong);
+    border-radius: 8px;
+    color: var(--c-primary);
+    font-size: var(--fs-min);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .integ__txt {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+    line-height: 1.25;
+  }
+
+  .integ__txt strong {
+    overflow: hidden;
+    font-size: var(--t-14);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .integ__txt small {
+    color: var(--c-text-3);
+    font-size: var(--t-12);
+  }
+
+  .comps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+    gap: 1rem;
+  }
+
+  .comp {
+    align-content: start;
+    gap: 0.75rem;
+  }
+
+  .comp[data-estado='NO_COINCIDE'],
+  .comp[data-estado='CADUCADA'],
+  .comp[data-estado='INVALIDADA'] {
+    border-inline-start: 0;
+    background: color-mix(in srgb, rgb(155 44 44) 7%, var(--v2-surface-2));
+    border-color: rgb(155 44 44 / 0.5);
+  }
+
+  .comp__cab {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .comp__titulo {
+    display: grid;
+    flex: 1;
+    gap: 0.25rem;
+    min-width: 0;
+  }
+
+  .comp__titulo h3 {
+    color: var(--c-text);
+    font-size: var(--t-14);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .comp__titulo small {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--c-text-3);
+    font-size: var(--t-12);
+  }
+
+  .comp__estado {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.35rem;
+  }
+
+  .comp__explica {
+    color: var(--c-text-2);
+    font-size: var(--t-13);
+    line-height: 1.5;
+  }
+
+  .datos--compacto {
+    grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+    gap: 0.6rem 1rem;
+    padding: 0.7rem 0.8rem;
+    border-radius: var(--r-md);
+    background: var(--v2-inset);
+  }
+
+  .datos--compacto dd {
+    font-size: var(--t-13);
+  }
+
+  .comp__acciones {
+    flex-wrap: wrap;
+  }
+
+  .comp__aviso {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0.55rem 0.75rem;
+    border: 1px dashed var(--v2-line-strong);
+    border-radius: var(--r-md);
+    color: var(--c-text-2);
+    font-size: var(--t-13);
+  }
+
+  .hist-doc summary,
+  .comp__hist summary {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 30px;
+    color: var(--c-text-3);
+    font-size: var(--t-13);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .leyenda {
+    display: grid;
+    gap: 0.5rem;
+    margin-block-end: 0.6rem;
+  }
+
+  .leyenda li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  /* ---------- documentos ---------- */
+  .req-doc {
+    gap: 0.75rem;
+  }
+
+  .req-doc__titulo,
+  .req-doc__cab {
+    gap: 0.6rem;
+  }
+
+  .archivo {
+    border-radius: var(--r-md);
+    background: var(--v2-inset);
+  }
+
+  .archivo__acciones {
+    justify-content: flex-end;
+  }
+
+  /* ---------- revision y seguimiento ---------- */
+  .accion-panel {
+    border: 1px solid transparent;
+  }
+
+  .accion-panel[data-tono='danger'] {
+    background: color-mix(in srgb, rgb(155 44 44) 7%, var(--v2-surface-2));
+    border-color: rgb(155 44 44 / 0.5);
+  }
+
+  .accion-panel[data-tono='success'] {
+    background: color-mix(in srgb, rgb(47 107 74) 7%, var(--v2-surface-2));
+    border-color: rgb(47 107 74 / 0.5);
+  }
+
+  .check-item,
+  .docs-dec > li,
+  .snm-item {
+    border-color: var(--v2-line);
+  }
+
+  .historial__titulo {
+    font-size: var(--t-14);
+  }
+
+  .historial__meta,
+  .historial__motivo {
+    font-size: var(--t-13);
+  }
+
+  .veredicto {
+    border-radius: var(--r-md);
+  }
+}
+
+@layer components {
+  .caso-main .integs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .caso-main .integ {
+    display: flex;
+  }
+
+  .caso-main .empty {
+    padding-block: 1.25rem;
+  }
+
+  .caso-main .empty__art .orb {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+
+  .caso-main .empty__ring {
+    display: none;
+  }
+
+  .caso-main .empty::before {
+    inset-block-start: 0;
+    height: 80%;
+  }
+
+  .caso-main .empty h2 {
+    font-size: var(--t-16);
+  }
+}
+
+@layer components {
+  .actuar .panel__head {
+    flex-wrap: nowrap;
+  }
+
+  .actuar__ctl {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-inline-start: auto;
+  }
+
+  .actuar__ctl .select,
+  .actuar__ctl .input {
+    width: auto;
+    min-height: 32px;
+    padding-block: 0.2rem;
+    font-size: var(--t-13);
+  }
+}
+
+@layer components {
+  .caso-main .doble-estado {
+    display: none;
+  }
+}

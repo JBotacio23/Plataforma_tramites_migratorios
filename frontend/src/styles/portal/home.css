@@ -1,0 +1,269 @@
+/* Migrado de los CSS por fase (portal-fNN / portal-shell), ya retirados. */
+@layer components {
+  .busca-lista {
+    display: grid;
+    gap: 0.5rem;
+    max-height: 22rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .cliente-opcion {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    width: 100%;
+    min-height: 60px;
+    padding: 0.55rem 0.9rem;
+    border: 1px solid var(--c-border);
+    border-radius: var(--r-md);
+    background: rgb(19 40 74 / 0.03);
+    color: var(--c-text);
+    text-align: start;
+    transition:
+      border-color var(--dur-2) ease,
+      background-color var(--dur-2) ease,
+      transform 160ms var(--ease-out);
+  }
+  .cliente-opcion:active {
+    transform: scale(0.985);
+  }
+  .cliente-opcion[aria-pressed='true'] {
+    border-color: var(--c-primary);
+    background: rgb(19 40 74 / 0.1);
+  }
+  .saludo {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .kpi[data-tono='danger'] .kpi__value {
+    color: var(--c-danger);
+  }
+  .kpi[data-tono='warning'] .kpi__value {
+    color: var(--c-warning);
+  }
+  .kpi[data-tono='success'] .kpi__value {
+    color: var(--c-success);
+  }
+  .dist {
+    display: flex;
+    gap: 3px;
+    height: 0.9rem;
+    border-radius: var(--r-pill);
+    overflow: hidden;
+  }
+  .dist > i {
+    min-width: 6px;
+    border-radius: 3px;
+    background: var(--seg, var(--c-primary));
+    transform-origin: left;
+    animation: llenar 800ms var(--ease-out) both;
+  }
+  .dist > i:nth-child(2) {
+    animation-delay: 90ms;
+  }
+  .dist > i:nth-child(3) {
+    animation-delay: 180ms;
+  }
+  .dist > i:nth-child(4) {
+    animation-delay: 270ms;
+  }
+  .dist-leyenda {
+    display: grid;
+    gap: 0.35rem;
+  }
+  .dist-leyenda a {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 44px;
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--r-md);
+    color: var(--c-text-2);
+    font-size: var(--fs-small);
+    transition: background-color var(--dur-2) ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .dist-leyenda a:hover {
+      background: rgb(19 40 74 / 0.07);
+    }
+  }
+  .dist-leyenda a > i {
+    flex: none;
+    width: 0.7rem;
+    height: 0.7rem;
+    border-radius: 50%;
+    background: var(--seg, var(--c-primary));
+  }
+  .dist-leyenda b {
+    margin-inline-start: auto;
+    color: var(--c-text);
+    font-variant-numeric: tabular-nums;
+  }
+  .fecha-chapa {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 3.1rem;
+    padding-block: 0.3rem;
+    border: 1px solid var(--c-border-strong);
+    border-radius: var(--r-md);
+    background: rgb(19 40 74 / 0.05);
+    line-height: 1.1;
+    text-align: center;
+  }
+  .fecha-chapa b {
+    color: var(--c-primary);
+    font-size: 1.1875rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .fecha-chapa span {
+    color: var(--c-text-3);
+    font-size: var(--fs-min);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .fecha-chapa[data-vencido='true'] {
+    border-color: rgb(155 44 44 / 0.55);
+    background: rgb(155 44 44 / 0.08);
+  }
+  .fecha-chapa[data-vencido='true'] b {
+    color: var(--c-danger);
+  }
+  .accesos-tramite {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: 0.7rem;
+  }
+  .acceso-tramite {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    min-height: 64px;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid var(--c-border);
+    border-radius: var(--r-lg);
+    background: var(--c-surface-1);
+    color: var(--c-text);
+    transition:
+      transform var(--dur-3) var(--ease-out),
+      border-color var(--dur-3) ease;
+  }
+  .acceso-tramite:active {
+    transform: scale(0.985);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .acceso-tramite:hover {
+      transform: translateY(-2px);
+      border-color: var(--c-border-strong);
+    }
+  }
+  .acceso-tramite strong {
+    font-size: var(--fs-small);
+    line-height: 1.25;
+  }
+  .acceso-tramite small {
+    display: block;
+    color: var(--c-text-3);
+    font-size: 0.75rem;
+  }
+  .evento {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 1rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--c-border);
+    border-radius: var(--r-lg);
+    background: var(--c-surface-1);
+    color: inherit;
+    transition:
+      transform var(--dur-3) var(--ease-out),
+      border-color var(--dur-3) ease;
+  }
+  .evento:active {
+    transform: scale(0.985);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .evento:hover {
+      border-color: var(--c-border-strong);
+      transform: translateY(-2px);
+    }
+  }
+  .kpi {
+    position: relative;
+    transition:
+      transform var(--dur-3) var(--ease-out),
+      border-color var(--dur-3) ease;
+  }
+  .kpi__link {
+    color: inherit;
+  }
+  .kpi__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+  .kpi:has(.kpi__link:focus-visible) {
+    outline: 2px solid var(--c-primary);
+    outline-offset: 3px;
+  }
+  .kpi:has(.kpi__link:active) {
+    transform: scale(0.98);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .kpi:has(.kpi__link):hover {
+      transform: translateY(-3px);
+      border-color: var(--c-border-strong);
+    }
+  }
+  .cita-motivo {
+    margin: 0;
+    padding: 0.8rem 1rem;
+    border-inline-start: 3px solid var(--c-danger);
+    border-radius: var(--r-sm);
+    background: rgb(155 44 44 / 0.07);
+  }
+  .cita-motivo p {
+    color: var(--c-text);
+  }
+  .cita-motivo footer {
+    margin-block-start: 0.35rem;
+    color: var(--c-text-3);
+    font-size: 0.8125rem;
+  }
+  .evento[data-tipo='CITA'] .fecha-chapa {
+    border-color: var(--c-primary);
+  }
+  .kpis {
+    display: flex;
+    gap: 0.75rem;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 0.25rem var(--gutter) 0.5rem;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+  }
+  .kpis > .kpi {
+    flex: none;
+    width: 10.5rem;
+    scroll-snap-align: start;
+  }
+  @media (width >= 768px) {
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-inline: 0;
+      padding: 0;
+      overflow: visible;
+    }
+    .kpis > .kpi {
+      width: auto;
+    }
+  }
+  @media (width >= 1100px) {
+    .kpis {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+}

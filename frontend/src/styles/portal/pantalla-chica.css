@@ -1,0 +1,74 @@
+/*
+ * Portal · pantallas pequeñas (HU-132). Los contenedores en rejilla no podian encoger por debajo del ancho de su
+ * contenido y empujaban la pagina: las acciones del borde derecho y la barra inferior quedaban fuera de la pantalla.
+ */
+@layer components {
+  .view__inner,
+  .panel-datos,
+  .flujo__main,
+  .listbar,
+  .cli-head,
+  .cli-head__id {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @media (width < 640px) {
+    .listbar__row > *,
+    .listbar__fin,
+    .listbar__fin > * {
+      min-width: 0;
+    }
+
+    .listbar__fin {
+      flex-wrap: wrap;
+    }
+
+    /* el nombre completo del cliente se lee entero, en varias lineas */
+    .cli-head h1 {
+      overflow-wrap: anywhere;
+      white-space: normal;
+    }
+
+    /* el boton de ayuda pasa a la linea siguiente en vez de salirse de la tarjeta */
+    .actuar .panel__head {
+      flex-wrap: wrap;
+    }
+
+    .actuar .panel__head > * {
+      min-width: 0;
+    }
+
+    .cli-head__acciones {
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    /*
+     * Cabecera del expediente compactada al bajar: en una sola columna. En dos, el titulo quedaba con ancho cero,
+     * se partia letra a letra y la cabecera fija tapaba casi toda la pantalla.
+     */
+    .caso-head[data-stuck='true'] .caso-head__id {
+      grid-auto-flow: row;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .caso-head[data-stuck='true'] .caso-head__codigo {
+      display: none;
+    }
+
+    .caso-head[data-stuck='true'] h1 {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* el buscador de la barra superior no muestra el atajo de teclado: se montaba sobre la pastilla DEMO */
+    .cmdk .kbd-group {
+      display: none;
+    }
+
+    .pasos {
+      flex-direction: column;
+    }
+  }
+}

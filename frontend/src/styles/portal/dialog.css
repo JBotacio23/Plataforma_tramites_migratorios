@@ -1,0 +1,342 @@
+/* Migrado de los CSS por fase (portal-fNN / portal-shell), ya retirados. */
+@layer components {
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    color: var(--c-text-2);
+    font-size: 0.8125rem;
+  }
+  .legend li {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .nivel {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.75rem;
+    height: 1.75rem;
+    padding-inline: 0.3rem;
+    border: 1px solid var(--c-border);
+    border-radius: 0.55rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  .nivel[data-nivel='P'] {
+    border-color: rgb(47 107 74 / 0.5);
+    background: rgb(47 107 74 / 0.12);
+    color: var(--c-success);
+  }
+  .nivel[data-nivel='C'] {
+    border-color: rgb(43 74 122 / 0.5);
+    background: rgb(43 74 122 / 0.12);
+    color: var(--c-info);
+  }
+  .nivel[data-nivel='A'] {
+    border-color: rgb(19 40 74 / 0.6);
+    background: rgb(19 40 74 / 0.16);
+    color: var(--c-primary);
+  }
+  .nivel[data-nivel='R'] {
+    border-color: rgb(138 90 0 / 0.5);
+    background: rgb(138 90 0 / 0.12);
+    color: var(--c-warning);
+  }
+  .nivel[data-nivel='N'] {
+    color: var(--c-text-3);
+    opacity: 0.7;
+  }
+  .dialog--form {
+    width: min(var(--dlg-w, 34rem), calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem);
+    overflow: hidden;
+  }
+  .dialog--form .dialog__body {
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .dialog__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .dialog__head > div {
+    display: grid;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+  .dialog__fields {
+    display: grid;
+    gap: 1rem;
+  }
+  .dialog__fields:empty {
+    display: none;
+  }
+  @media (width < 640px) {
+    .dialog--form {
+      width: 100%;
+      max-width: 100%;
+      margin-block-end: 0;
+      border-end-start-radius: 0;
+      border-end-end-radius: 0;
+      transform: translateY(32px);
+    }
+    .dialog--form[open] {
+      transform: none;
+    }
+  }
+  @media (width < 640px) {
+    @starting-style {
+      .dialog--form[open] {
+        opacity: 0;
+        transform: translateY(32px);
+      }
+    }
+  }
+  @media (width < 640px) {
+    .dialog--form .dialog__body {
+      padding-block-end: calc(1.25rem + var(--safe-b));
+    }
+    .dialog--form .dialog__foot {
+      flex-direction: column-reverse;
+    }
+    .dialog--form .dialog__foot .btn {
+      width: 100%;
+    }
+  }
+  .rolepicks {
+    display: grid;
+    gap: 0.5rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .rolepick {
+    align-items: center;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--c-border);
+    border-radius: var(--r-md);
+    background: rgb(19 40 74 / 0.03);
+    transition:
+      border-color var(--dur-2) ease,
+      background-color var(--dur-2) ease,
+      transform 160ms var(--ease-out);
+  }
+  .rolepick:has(input:checked) {
+    border-color: var(--c-primary);
+    background: rgb(19 40 74 / 0.12);
+  }
+  .rolepick:active {
+    transform: scale(0.985);
+  }
+  .rolepick__txt {
+    display: grid;
+    gap: 0.1rem;
+  }
+  .rolepick__txt small {
+    color: var(--c-text-3);
+    font-size: 0.8125rem;
+  }
+  .field__hint.is-error {
+    color: var(--c-danger);
+  }
+  .manage-list {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .manage-item {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    width: 100%;
+    min-height: 56px;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid var(--c-border);
+    border-radius: var(--r-md);
+    background: rgb(19 40 74 / 0.03);
+    color: var(--c-text);
+    text-align: start;
+    transition:
+      border-color var(--dur-2) ease,
+      background-color var(--dur-2) ease,
+      transform 160ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .manage-item:not(:disabled):hover {
+      border-color: var(--c-border-strong);
+      background: rgb(19 40 74 / 0.08);
+    }
+  }
+  .manage-item:not(:disabled):active {
+    transform: scale(0.985);
+  }
+  .manage-item:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+  .manage-item__txt {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+  }
+  .manage-item__txt small {
+    color: var(--c-text-3);
+    font-size: 0.8125rem;
+  }
+  .manage-item.is-danger strong {
+    color: var(--c-danger);
+  }
+  .linkbox {
+    display: grid;
+    gap: 0.7rem;
+  }
+  .linkbox__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .linkbox__row .input {
+    flex: 1 1 14rem;
+    min-width: 0;
+    font-size: 0.875rem;
+  }
+  .linkbox [data-hecho='true'] {
+    border-color: var(--c-success);
+    color: var(--c-success);
+  }
+  .form-grid {
+    align-items: start;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+  @media (width >= 1024px) {
+    .form-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .field--search .input {
+    min-height: 48px;
+    padding-inline-end: 2.9rem;
+    border-radius: var(--r-pill);
+  }
+  .field--search .search__kbd {
+    inset-inline-end: 1rem;
+  }
+  .form-sec .panel__head {
+    padding-block-end: 0.35rem;
+  }
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .pill {
+    position: relative;
+    cursor: pointer;
+  }
+  .pill input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .pill span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    padding-inline: 1.1rem;
+    border: 1px solid var(--c-border-strong);
+    border-radius: var(--r-pill);
+    background: rgb(255 255 255 / 0.04);
+    color: var(--c-text-2);
+    font-weight: 600;
+    font-size: var(--fs-small);
+    transition:
+      background-color var(--dur-2) ease,
+      border-color var(--dur-2) ease,
+      color var(--dur-2) ease,
+      transform 160ms var(--ease-out);
+  }
+  .pill:active span {
+    transform: scale(0.97);
+  }
+  .pill input:checked + span {
+    border-color: var(--c-primary);
+    background: rgb(19 40 74 / 0.16);
+    color: var(--c-primary);
+  }
+  .pill--ok input:checked + span {
+    border-color: var(--c-success);
+    background: color-mix(in srgb, var(--c-success) 14%, transparent);
+    color: var(--c-success);
+  }
+  .pill--no input:checked + span {
+    border-color: var(--c-danger);
+    background: color-mix(in srgb, var(--c-danger) 14%, transparent);
+    color: var(--c-danger);
+  }
+  .pill input:focus-visible + span {
+    outline: 2px solid var(--c-primary);
+    outline-offset: 2px;
+  }
+  .pill input:disabled + span {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .checks,
+  .facultades {
+    display: grid;
+    gap: 0.1rem;
+    padding: 0;
+    border: 0;
+  }
+  .facultades legend {
+    margin-block-end: 0.35rem;
+  }
+  fieldset.field {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .form-grid2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 1rem;
+  }
+  .select--chico,
+  .input--chico {
+    min-height: 44px;
+    padding-block: 0.45rem;
+    font-size: var(--fs-small);
+  }
+  .motivos {
+    display: grid;
+    gap: 0.6rem;
+    margin-block-start: 0.8rem;
+  }
+  .motivos li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.55rem;
+    color: var(--c-danger);
+  }
+  .motivos li span {
+    display: grid;
+    gap: 0.15rem;
+  }
+  .motivos b {
+    color: var(--c-text);
+    font-size: var(--fs-small);
+  }
+  .motivos small {
+    color: var(--c-text-2);
+    font-size: 0.8125rem;
+  }
+}

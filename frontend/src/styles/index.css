@@ -1,0 +1,13 @@
+/* Nucleo del sistema de diseno: orden de capas, tokens, fuentes, base, componentes y movimiento. */
+@import './00-layers.css';
+@import './01-tokens.css';
+@import './02-fonts.css';
+@import './02-base.css';
+@import './components/brand.css';
+@import './components/actions.css';
+@import './components/forms.css';
+@import './components/containers.css';
+@import './components/data.css';
+@import './components/overlays.css';
+@import './components/editorial.css';
+@import './motion.css';

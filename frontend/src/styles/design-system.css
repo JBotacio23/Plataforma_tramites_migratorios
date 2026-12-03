@@ -1,0 +1,152 @@
+@import './index.css';
+
+/* Pagina interna de revision del sistema de diseno (solo desarrollo) */
+@layer components {
+  .ds__shell {
+    display: grid;
+    min-height: 100vh;
+  }
+
+  .ds__toc {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: var(--z-sticky);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.5rem var(--gutter);
+    border-block-end: 1px solid var(--c-border);
+    background: var(--veil);
+    overflow-x: auto;
+  }
+
+  .ds__toc nav {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  .ds__toc nav a {
+    display: inline-flex;
+    text-decoration: none;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 0.85rem;
+    border-radius: var(--r-pill);
+    color: var(--c-text-2);
+    font-size: var(--fs-small);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .ds__main {
+    width: min(100% - 2 * var(--gutter), 1100px);
+    margin-inline: auto;
+    padding-block: 2.5rem 6rem;
+  }
+
+  .ds__head {
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+    margin-block-end: 3rem;
+  }
+
+  .ds__sec {
+    display: grid;
+    gap: 1rem;
+    margin-block-end: 3.5rem;
+    scroll-margin-top: 5rem;
+  }
+
+  .ds__grid {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .ds__halo {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+    gap: 0.75rem;
+  }
+
+  .swatch {
+    display: grid;
+    gap: 0.35rem;
+    padding: 0.6rem;
+    border: 1px solid var(--c-border);
+    border-radius: var(--r-md);
+    font-size: 0.75rem;
+  }
+
+  .swatch i {
+    display: block;
+    height: 3rem;
+    border: 1px solid var(--c-border);
+    border-radius: 0.6rem;
+    background: var(--c);
+  }
+
+  .swatch code {
+    color: var(--c-text-3);
+  }
+
+  .icon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+    gap: 0.75rem;
+  }
+
+  .icon-grid span {
+    display: grid;
+    justify-items: center;
+    gap: 0.4rem;
+    padding: 0.7rem 0.25rem;
+    border-radius: var(--r-md);
+    color: var(--c-text-2);
+    font-size: var(--fs-min);
+    text-align: center;
+  }
+
+  .icon-grid .i {
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--c-primary);
+  }
+
+  @media (width >= 768px) {
+    .ds__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ds__grid--3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (width >= 1280px) {
+    .ds__shell {
+      grid-template-columns: 15rem minmax(0, 1fr);
+    }
+
+    .ds__toc {
+      inset-block-start: 0;
+      align-items: flex-start;
+      flex-direction: column;
+      height: 100vh;
+      padding: 1.5rem 1rem;
+      border-block-end: 0;
+      border-inline-end: 1px solid var(--c-border);
+      overflow-y: auto;
+    }
+
+    .ds__toc nav {
+      flex-direction: column;
+      width: 100%;
+    }
+  }
+}

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Cargando">
+  <style>.t{fill:none;stroke:#E9C4F4;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:d 1.4s cubic-bezier(.65,0,.35,1) infinite alternate}.t2{animation-delay:.25s}@keyframes d{to{stroke-dashoffset:0}}@media (prefers-reduced-motion:reduce){.t{animation:none;stroke-dashoffset:0}}</style>
+  <path class="t" pathLength="1" d="M23 11h15l10 10v27a4.5 4.5 0 0 1-4.5 4.5h-20.5A4.5 4.5 0 0 1 18.5 48V15.5A4.5 4.5 0 0 1 23 11z"/>
+  <path class="t t2" pathLength="1" d="M24 29h15M24 35.5h20M24 42h11"/>
+  <g transform="rotate(-20 32 38)"><path class="t t2" pathLength="1" d="M7 38A25 8.5 0 0 0 57 38"/></g></svg>

@@ -1,0 +1,144 @@
+/*
+ * Portal · botones (DIRECCION-V4). Primario: marino relleno con texto marfil (una sola accion primaria por vista);
+ * secundario: contorno marino; terciario: texto. Alturas: md 38, sm 30. Radio 6. Foco: anillo marino de 2 px.
+ */
+@layer components {
+  .btn {
+    min-height: 38px;
+    gap: 0.5rem;
+    padding: 0.45rem 1rem;
+    border-radius: var(--r-ctl);
+    font-size: var(--t-14);
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  .btn .i {
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+
+  .btn--sm {
+    min-height: 30px;
+    gap: 0.4rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: var(--r-md);
+    font-size: var(--t-13);
+  }
+
+  .btn--sm .i {
+    width: 0.95rem;
+    height: 0.95rem;
+  }
+
+  .btn--primary {
+    border-color: var(--c-primary);
+    background: var(--c-primary);
+    box-shadow: none;
+    color: var(--c-on-primary);
+    text-shadow: none;
+  }
+
+  .btn--secondary {
+    border-color: var(--c-primary);
+    background: transparent;
+    box-shadow: none;
+    color: var(--c-primary);
+  }
+
+  .btn--ghost {
+    color: var(--c-primary);
+  }
+
+  .btn--danger {
+    border-color: var(--c-danger);
+    background: transparent;
+    color: var(--c-danger);
+  }
+
+  .btn:focus-visible {
+    outline: 2px solid var(--c-primary);
+    outline-offset: 2px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn--primary:hover {
+      border-color: var(--c-primary-hover);
+      background: var(--c-primary-hover);
+      box-shadow: none;
+      transform: none;
+    }
+
+    .btn--secondary:hover {
+      background: var(--c-surface-2);
+    }
+
+    .btn--danger:hover {
+      background: color-mix(in srgb, var(--c-danger) 8%, transparent);
+    }
+
+    .btn--ghost:hover {
+      background: var(--v2-hover);
+      color: var(--c-primary);
+    }
+  }
+
+  .btn-icon {
+    border-radius: var(--r-ctl);
+  }
+
+  /* boton de icono cuadrado y discreto (menu "⋯", cerrar, copiar) */
+  .btn-sq {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 32px;
+    height: 32px;
+    border: 1px solid transparent;
+    border-radius: var(--r-md);
+    color: var(--c-text-2);
+    transition:
+      background-color var(--dur-2) ease,
+      border-color var(--dur-2) ease,
+      color var(--dur-2) ease,
+      transform 160ms var(--v2-ease);
+  }
+
+  .btn-sq:active {
+    transform: scale(0.94);
+  }
+
+  .btn-sq[aria-expanded='true'],
+  .btn-sq:popover-open {
+    border-color: var(--v2-line-strong);
+    background: var(--v2-hover);
+    color: var(--c-text);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn-sq:hover {
+      border-color: var(--v2-line-strong);
+      background: var(--v2-hover);
+      color: var(--c-text);
+    }
+  }
+
+  .link-arrow {
+    font-size: var(--t-13);
+  }
+
+  /* fila de acciones alineada a la derecha, una sola linea */
+  .acciones {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    flex-wrap: nowrap;
+  }
+
+  /* destructiva discreta: texto en tono peligro y separada de las demas acciones */
+  .btn--peligro {
+    margin-inline-start: 0.75rem;
+    color: var(--c-danger);
+  }
+}

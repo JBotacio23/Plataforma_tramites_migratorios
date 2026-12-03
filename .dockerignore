@@ -1,0 +1,13 @@
+.git
+.env
+.env.*
+secrets
+target
+node_modules
+frontend/node_modules
+src/main/resources/static
+qa/reports
+docs
+documentacion
+README.md
+brand

@@ -1,0 +1,129 @@
+/*
+ * Portal V2 · Equipo y Auditoría (B2). Usan las primitivas de lista de B1 (lista.js + toolbar/table/empty);
+ * aquí solo lo propio: barra de auditoría, resultado de la cadena de hash y notas de Equipo.
+ */
+@layer components {
+  .view__inner > [data-form-filtros] {
+    margin-block: 1.25rem 1rem;
+  }
+
+  .listbar__sel {
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: center;
+  }
+
+  .listbar__sel .input--chico {
+    width: 11rem;
+    min-height: 34px;
+    border-radius: 9px;
+    font-size: var(--t-13);
+  }
+
+  .listbar__fechas {
+    color: var(--c-text-3);
+  }
+
+  .listbar__fechas .input--chico {
+    width: 9.25rem;
+  }
+
+  tr[data-evento] {
+    cursor: pointer;
+  }
+
+  /* resultado de la verificación de la cadena de hash */
+  .chain-result {
+    --tone: var(--c-success);
+
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-block-start: 1.25rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid color-mix(in srgb, var(--tone) 40%, transparent);
+    border-radius: var(--r-card);
+    background: color-mix(in srgb, var(--tone) 9%, transparent);
+  }
+
+  .chain-result[data-ok='false'] {
+    --tone: var(--c-danger);
+  }
+
+  .chain-result .orb {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--r-md);
+    background: color-mix(in srgb, var(--tone) 18%, transparent);
+    color: var(--tone);
+  }
+
+  .chain-result strong {
+    font-size: var(--t-16);
+  }
+
+  /* equipo: invitaciones */
+  .eq-pasos {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .eq-nota {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    margin: 0;
+    color: var(--c-text-3);
+    font-size: var(--t-12);
+  }
+
+  .segmented button {
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nt__t {
+    min-width: 4.5rem;
+    text-align: end;
+  }
+}
+
+@layer components {
+  .view__inner > [data-form-filtros] {
+    margin-block: 0.5rem 0.25rem;
+  }
+
+  [data-cadena]:empty {
+    display: none;
+  }
+
+  .listbar__sel .select {
+    max-width: 13rem;
+  }
+
+  /* consola del proveedor: conectores */
+  .integ-card .datos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .integ-card .dato dt {
+    letter-spacing: 0.08em;
+  }
+}
+
+@layer components {
+  .chain-result > div {
+    display: grid;
+    gap: 0.15rem;
+  }
+
+  .chain-result span:not(.orb) {
+    color: var(--c-text-2);
+    font-size: var(--t-13);
+  }
+}

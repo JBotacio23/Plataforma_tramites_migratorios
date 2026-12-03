@@ -1,0 +1,46 @@
+/*
+ * Open Sauce One (OFL) self-hosted via @fontsource (subset latin). Plan A del 7.3 sin descarga externa:
+ * los woff2 se copian de node_modules a public/fonts con `npm run fuentes`.
+ */
+@font-face {
+  font-family: 'Open Sauce One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/OpenSauceOne-Regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Open Sauce One';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/OpenSauceOne-SemiBold.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Open Sauce One';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/OpenSauceOne-Bold.woff2') format('woff2');
+}
+
+/* Newsreader (OFL): serif de titulares, direccion editorial juridica (S6-UI B). Variable de peso. */
+@font-face {
+  font-family: Newsreader;
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/fonts/Newsreader-Variable.woff2') format('woff2');
+}
+
+/* Fallback con metricas ajustadas para evitar CLS mientras carga la fuente */
+@font-face {
+  font-family: 'Open Sauce Fallback';
+  src: local('Arial'), local('Helvetica Neue'), local('Segoe UI');
+  size-adjust: 103%;
+  ascent-override: 93%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}

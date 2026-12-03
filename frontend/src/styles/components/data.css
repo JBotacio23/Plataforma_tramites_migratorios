@@ -1,0 +1,375 @@
+/* Datos (7.4): ChipEstado, tabla->tarjetas, skeleton, estado vacio, paginador, filtros */
+@layer components {
+  /* ChipEstado: siempre icono + color + texto (WCAG 1.4.1) */
+  .chip {
+    --tone: var(--c-neutral);
+
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 1.75rem;
+    padding: 0.15rem 0.7rem 0.15rem 0.55rem;
+    border: 1px solid color-mix(in srgb, var(--tone) 42%, transparent);
+    border-radius: var(--r-sm);
+    background: color-mix(in srgb, var(--tone) 12%, transparent);
+    color: var(--tone);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .chip .i {
+    width: 0.95rem;
+    height: 0.95rem;
+  }
+
+  .chip[data-tone='success'] {
+    --tone: var(--c-success);
+  }
+
+  .chip[data-tone='warning'] {
+    --tone: var(--c-warning);
+  }
+
+  .chip[data-tone='danger'] {
+    --tone: var(--c-danger);
+  }
+
+  .chip[data-tone='info'] {
+    --tone: var(--c-info);
+  }
+
+  .chip[data-tone='violet'] {
+    --tone: var(--c-primary);
+  }
+
+  .chip--dashed {
+    border-style: dashed;
+  }
+
+  .chip--sello {
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+  }
+
+  /* filtros en chips */
+  .chip-filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    padding-inline: 1rem;
+    border: 1px solid var(--c-border-strong);
+    border-radius: var(--r-md);
+    color: var(--c-text-2);
+    font-size: var(--fs-small);
+    font-weight: 600;
+    transition:
+      background-color var(--dur-2) ease,
+      color var(--dur-2) ease,
+      border-color var(--dur-2) ease,
+      transform 160ms var(--ease-out);
+  }
+
+  .chip-filter:active {
+    transform: scale(0.96);
+  }
+
+  .chip-filter[aria-pressed='true'] {
+    border-color: var(--c-primary);
+    background: rgb(19 40 74 / 0.14);
+    color: var(--c-primary);
+  }
+
+  /* tabla: columnas >= 768 px; tarjetas < 768 px sin duplicar DOM (data-label) */
+  .table-wrap {
+    border: 1px solid var(--c-border);
+    border-radius: var(--r-lg);
+    background: var(--c-surface-1);
+    overflow: hidden;
+  }
+
+  .table {
+    width: 100%;
+    font-size: var(--fs-small);
+  }
+
+  .table caption {
+    padding: 1rem 1.25rem 0.25rem;
+    color: var(--c-text-2);
+    font-size: var(--fs-small);
+    text-align: start;
+  }
+
+  .table th {
+    padding: 0.85rem 1.25rem;
+    border-block-end: 1px solid var(--c-border);
+    color: var(--c-text-2);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: var(--tracking-label);
+    text-align: start;
+    text-transform: uppercase;
+  }
+
+  .table td {
+    padding: 0.95rem 1.25rem;
+    border-block-end: 1px solid rgb(19 40 74 / 0.08);
+    vertical-align: middle;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .table tbody tr:last-child td {
+    border-block-end: 0;
+  }
+
+  .table td .cell-main {
+    display: block;
+    color: var(--c-text);
+    font-weight: 600;
+  }
+
+  .table td .cell-sub {
+    color: var(--c-text-3);
+    font-size: 0.8125rem;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .table tbody tr {
+      transition: background-color var(--dur-2) ease;
+    }
+
+    .table tbody tr:hover {
+      background: rgb(19 40 74 / 0.05);
+    }
+  }
+
+  @media (width < 768px) {
+    .table-wrap {
+      border: 0;
+      background: none;
+      box-shadow: none;
+      overflow: visible;
+    }
+
+    .table thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+
+    .table,
+    .table tbody,
+    .table tr,
+    .table td {
+      display: block;
+    }
+
+    .table caption {
+      padding-inline: 0.25rem;
+    }
+
+    .table tr {
+      margin-block-end: 0.75rem;
+      padding: 0.35rem 1rem;
+      border: 1px solid var(--c-border);
+      border-radius: var(--r-lg);
+      background: var(--c-surface-1);
+    }
+
+    .table td {
+      display: grid;
+      grid-template-columns: minmax(0, 6.5rem) minmax(0, 1fr);
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.6rem 0;
+      border-block-end: 1px solid rgb(19 40 74 / 0.08);
+    }
+
+    .table td:last-child {
+      border-block-end: 0;
+    }
+
+    /* celdas sin dato («—»): en la tarjeta apilada no ocupan una fila (S6-UI H-03) */
+    .table td[data-vacio] {
+      display: none;
+    }
+
+    .table td::before {
+      content: attr(data-label);
+      color: var(--c-text-3);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: var(--tracking-label);
+      text-transform: uppercase;
+    }
+
+    .table td[data-label='']::before {
+      display: none;
+    }
+
+    .table td[data-label=''] {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .pager {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 1.25rem;
+    border-block-start: 1px solid var(--c-border);
+    color: var(--c-text-2);
+    font-size: var(--fs-small);
+  }
+
+  /* skeleton */
+  .skel {
+    position: relative;
+    display: block;
+    height: 1rem;
+    border-radius: 8px;
+    background: rgb(19 40 74 / 0.09);
+    overflow: hidden;
+  }
+
+  .skel::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgb(19 40 74 / 0.14), transparent);
+    translate: -100% 0;
+    animation: shimmer 1.4s var(--ease-in-out) infinite;
+  }
+
+  .skel--title {
+    width: 55%;
+    height: 1.6rem;
+  }
+
+  .skel--block {
+    height: 5.5rem;
+    border-radius: var(--r-lg);
+  }
+
+  .skel--circle {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+  }
+
+  @keyframes shimmer {
+    to {
+      translate: 100% 0;
+    }
+  }
+
+  /* estado vacio ilustrado */
+  .empty {
+    display: grid;
+    justify-items: center;
+    gap: 0.85rem;
+    max-width: 30rem;
+    margin-inline: auto;
+    padding: clamp(1.75rem, 1rem + 4vw, 3.5rem) 1rem;
+    text-align: center;
+  }
+
+  .empty__art {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 8.5rem;
+    height: 8.5rem;
+    margin-block-end: 0.5rem;
+  }
+
+  .empty__art > svg {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .empty__art .draw {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+
+  .empty h2,
+  .empty h3 {
+    color: var(--c-text);
+    font-size: 1.1875rem;
+  }
+
+  .empty p {
+    color: var(--c-text-2);
+    font-size: var(--fs-small);
+  }
+
+  .empty--error h2,
+  .empty--error h3 {
+    color: var(--c-danger);
+  }
+
+  /* lista de elementos tipo fila (maquetas del portal) */
+  .rowlist {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rowlist > li {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    min-height: 3.75rem;
+    padding: 0.7rem 0;
+    border-block-end: 1px solid rgb(19 40 74 / 0.09);
+  }
+
+  .rowlist > li:last-child {
+    border-block-end: 0;
+  }
+
+  .rowlist .grow {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .rowlist .main {
+    display: block;
+    overflow: hidden;
+    color: var(--c-text);
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .rowlist .sub {
+    display: block;
+    overflow: hidden;
+    color: var(--c-text-3);
+    font-size: 0.8125rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .avatar {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--c-border-strong);
+    border-radius: 50%;
+    background: var(--c-surface-3);
+    color: var(--c-primary);
+    font-size: 0.8125rem;
+    font-weight: 700;
+  }
+}

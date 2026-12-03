@@ -1,0 +1,79 @@
+/*
+ * Portal · objetivos tactiles (S6-UI H-06). En punteros gruesos ningun control queda por debajo de 44 px
+ * (40 px los botones sm, que siempre van en filas con separacion). Capa utilities: gana a los componentes.
+ */
+@layer utilities {
+  @media (pointer: coarse) {
+    .btn,
+    .btn-sq,
+    .btn-icon,
+    .chip-filter,
+    .form-nav__item,
+    .vseg button,
+    .check-fila,
+    .rail__item,
+    .tabs [role='tab'],
+    .select,
+    .input {
+      min-height: 44px;
+    }
+
+    .btn,
+    .btn-sq,
+    .btn-icon {
+      min-width: 44px;
+    }
+
+    /* con menos de 16 px, iOS amplia la pagina al tocar un campo y deja controles fuera de la vista */
+    .app input:not([type='checkbox'], [type='radio']),
+    .app select,
+    .app textarea,
+    dialog input:not([type='checkbox'], [type='radio']),
+    dialog select,
+    dialog textarea {
+      font-size: 1rem;
+    }
+
+    .cmdk {
+      height: 44px;
+    }
+
+    /* la pastilla DEMO conserva su aspecto y gana area tactil */
+    .demo-pill {
+      position: relative;
+    }
+
+    .demo-pill::after {
+      content: '';
+      position: absolute;
+      inset: -10px 0;
+    }
+
+    .btn--sm,
+    .select--chico,
+    .input--chico,
+    .listbar__sel .select,
+    .rev-tab,
+    .faltante,
+    .tog {
+      min-height: 44px;
+    }
+
+    .btn--sm {
+      padding-inline: 0.85rem;
+    }
+
+    /* enlaces que hacen de boton: area de 44 px sin cambiar su aspecto */
+    .link-arrow,
+    .dtable td a,
+    .caso-head__cliente a,
+    .cli-head a:not(.btn, .btn-sq),
+    .lista-plazos a,
+    .actividad a,
+    .dist-leyenda a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+  }
+}

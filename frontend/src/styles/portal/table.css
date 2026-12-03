@@ -1,0 +1,217 @@
+/*
+ * Portal V2 · tabla densa de listas. Se usa sobre .table-wrap.dtable > table.table (card.css).
+ * Celdas: .cell-persona (avatar + nombre + sub), .cell-codigo (mono), .cell-num (derecha, tabular),
+ * .cell-fecha (relativa), .cell-fin (accion de fila al final, con flecha al pasar el raton).
+ */
+@layer components {
+  .dtable.table-wrap {
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .dtable .table {
+    min-width: 60rem;
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+    font-size: var(--t-14);
+  }
+
+  .dtable .table th {
+    padding: 0.6rem 0.65rem;
+    border-block-end: 1px solid var(--v2-line);
+    background: var(--v2-inset);
+    color: var(--c-text-3);
+    font-size: var(--fs-min);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-align: start;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .dtable .table td {
+    padding: 0.55rem 0.65rem;
+    border-block-end: 1px solid var(--v2-line);
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+
+  .dtable .table tbody tr:last-child td {
+    border-block-end: 0;
+  }
+
+  .dtable .table tbody tr[data-href] {
+    cursor: pointer;
+  }
+
+  .dtable .table tbody tr {
+    transition: background-color 120ms ease;
+  }
+
+  .dtable .table td:first-child {
+    position: relative;
+  }
+
+  .dtable .table td:first-child::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 2px;
+    background: var(--c-primary);
+    opacity: 0;
+    transition: opacity 120ms ease;
+  }
+
+  .dtable .table tbody tr:focus-within td:first-child::before {
+    opacity: 1;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .dtable .table tbody tr:hover {
+      background: var(--v2-hover);
+    }
+
+    .dtable .table tbody tr:hover td:first-child::before {
+      opacity: 1;
+    }
+
+    .dtable .table tbody tr:hover .cell-fin .i--flecha {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .dtable .col-num,
+  .dtable .cell-num {
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+
+  .dtable .cell-codigo {
+    color: var(--c-text-2);
+    font-size: var(--t-13);
+    white-space: nowrap;
+  }
+
+  .dtable .cell-fecha {
+    color: var(--c-text-2);
+    font-size: var(--t-13);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .dtable .cell-muted {
+    color: var(--c-text-3);
+  }
+
+  .dtable .cell-fin {
+    width: 1%;
+    text-align: end;
+    white-space: nowrap;
+  }
+
+  .dtable .cell-fin .i--flecha {
+    width: 1rem;
+    height: 1rem;
+    color: var(--c-text-3);
+    opacity: 0.35;
+    transform: translateX(-3px);
+    transition:
+      opacity 140ms ease,
+      transform 160ms var(--v2-ease);
+    vertical-align: middle;
+  }
+
+  /* persona: avatar + nombre + subtitulo */
+  .cell-persona {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-width: 0;
+    color: inherit;
+  }
+
+  .cell-persona .avatar {
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    font-size: var(--fs-min);
+  }
+
+  .cell-persona > span:last-child {
+    display: grid;
+    min-width: auto;
+  }
+
+  .cell-persona .cell-main {
+    color: var(--c-text);
+    font-size: var(--t-14);
+    font-weight: 600;
+    white-space: normal;
+  }
+
+  .cell-persona .cell-sub {
+    color: var(--c-text-3);
+    font-size: var(--t-12);
+    white-space: normal;
+  }
+
+  .dtable .ciclo-mini {
+    width: 4.5rem;
+  }
+
+  /* pie con paginacion */
+  .pager {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.5rem 1rem;
+    color: var(--c-text-3);
+    font-size: var(--t-13);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pager .btn {
+    min-height: 30px;
+    padding-inline: 0.65rem;
+    font-size: var(--t-13);
+  }
+
+  .dtable .pager {
+    border-block-start: 1px solid var(--v2-line);
+    background: var(--v2-inset);
+  }
+
+  .cell-persona .cell-main,
+  .cell-persona .cell-sub {
+    max-width: 26rem;
+    white-space: nowrap;
+  }
+
+  .dtable .table td.cell-motivo,
+  .dtable .table td.cell-wrap {
+    white-space: normal;
+  }
+
+  .dtable .table th:first-child,
+  .dtable .table td:first-child {
+    padding-inline-start: 1rem;
+  }
+
+  .dtable .table th:last-child,
+  .dtable .table td:last-child {
+    padding-inline-end: 1rem;
+  }
+
+  .dtable .chip {
+    white-space: nowrap;
+  }
+
+  @media (width < 1360px) {
+    .dtable .col-resp {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,199 @@
+/* Acciones: botones, iconos, enlaces (7.4) */
+@layer components {
+  .i {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex: none;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    overflow: visible;
+  }
+
+  .i--sm {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .i--lg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .btn {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 44px;
+    padding: 0.6rem 1.35rem;
+    border: 1px solid transparent;
+    border-radius: var(--r-md);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.1;
+    white-space: nowrap;
+    transition:
+      transform 160ms var(--ease-out),
+      background-color var(--dur-2) ease,
+      border-color var(--dur-2) ease,
+      box-shadow var(--dur-3) ease,
+      color var(--dur-2) ease;
+  }
+
+  .btn:active {
+    transform: scale(0.97);
+  }
+
+  .btn--primary {
+    border-color: var(--c-primary);
+    background: var(--c-primary);
+    color: var(--c-on-primary);
+  }
+
+  .btn--secondary {
+    border-color: var(--c-primary);
+    border-width: 1.5px;
+    background: transparent;
+    color: var(--c-primary);
+  }
+
+  .btn--ghost {
+    color: var(--c-text-2);
+  }
+
+  .btn--danger {
+    border-color: rgb(155 44 44 / 0.5);
+    background: rgb(155 44 44 / 0.08);
+    color: var(--c-danger);
+  }
+
+  .btn--lg {
+    min-height: 56px;
+    padding: 0.5rem 0.5rem 0.5rem 1.7rem;
+    font-size: 1rem;
+  }
+
+  .btn--lg.btn--no-ico {
+    padding-inline: 1.9rem;
+  }
+
+  .btn--block {
+    width: 100%;
+  }
+
+  /* icono anidado en su propio circulo (button-in-button) */
+  .btn__ico {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: rgb(247 244 236 / 0.18);
+    transition: transform 420ms var(--ease-drawer);
+  }
+
+  .btn--secondary .btn__ico {
+    background: rgb(19 40 74 / 0.12);
+  }
+
+  .btn[aria-busy='true'] {
+    pointer-events: none;
+    color: transparent;
+  }
+
+  .btn[aria-busy='true'] > * {
+    opacity: 0;
+  }
+
+  .btn[aria-busy='true']::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 50%;
+    border: 2px solid rgb(247 244 236 / 0.3);
+    border-top-color: var(--c-on-primary);
+    animation: giro 0.7s linear infinite;
+  }
+
+  .btn:disabled,
+  .btn[aria-disabled='true'] {
+    opacity: 0.45;
+    pointer-events: none;
+  }
+
+  .btn-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    color: var(--c-text-2);
+    transition:
+      transform 160ms var(--ease-out),
+      background-color var(--dur-2) ease,
+      color var(--dur-2) ease;
+  }
+
+  .btn-icon:active {
+    transform: scale(0.94);
+  }
+
+  .btn-icon--outline {
+    border: 1px solid var(--c-border-strong);
+  }
+
+  .link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--c-primary);
+    font-weight: 600;
+  }
+
+  .link-arrow .i {
+    transition: transform var(--dur-3) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn--primary:hover {
+      border-color: var(--c-primary-hover);
+      background: var(--c-primary-hover);
+    }
+
+    .btn--secondary:hover {
+      background: var(--c-surface-2);
+    }
+
+    .btn--ghost:hover,
+    .btn-icon:hover {
+      background: rgb(19 40 74 / 0.09);
+      color: var(--c-primary);
+    }
+
+    .btn--danger:hover {
+      background: rgb(155 44 44 / 0.16);
+    }
+
+    .btn:hover .btn__ico {
+      transform: translate(3px, -1px) scale(1.06);
+    }
+
+    .link-arrow:hover .i {
+      transform: translateX(4px);
+    }
+  }
+
+  @keyframes giro {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+}

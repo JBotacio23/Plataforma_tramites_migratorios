@@ -1,0 +1,313 @@
+@import './index.css';
+@import './auth-api.css';
+@import './auth-v2.css';
+
+/* Paginas publicas de acceso: login, recuperar, invitacion, 404, alcance (7.10.2) */
+@layer components {
+  .auth {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+
+  .auth__shell {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  .auth__brand {
+    position: relative;
+    display: grid;
+    align-content: space-between;
+    gap: 1.5rem;
+    padding: calc(var(--safe-t) + 1.25rem) var(--gutter) 1.5rem;
+    overflow: clip;
+  }
+
+  .auth__brand-top {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  @media (width < 420px) {
+    .auth__brand-top .brand__txt,
+    .scope-page__top .brand__txt {
+      display: none;
+    }
+  }
+
+  .auth__brand-body {
+    position: relative;
+    z-index: 1;
+    display: none;
+    gap: 1.5rem;
+    max-width: 30rem;
+  }
+
+  .auth__claim {
+    color: var(--c-primary);
+    font-size: var(--fs-h1);
+    font-weight: 700;
+    line-height: var(--lh-tight);
+    letter-spacing: var(--tracking-title);
+    text-wrap: balance;
+  }
+
+  .auth__brand-body p {
+    color: var(--c-text-2);
+    font-size: var(--fs-lead);
+  }
+
+  .auth__points {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .auth__points li {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    color: var(--c-text-2);
+    font-size: var(--fs-small);
+  }
+
+  .auth__brand-foot {
+    position: relative;
+    z-index: 1;
+    display: none;
+    color: var(--c-text-3);
+    font-size: 0.8125rem;
+  }
+
+  .auth__panel {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    align-content: start;
+    justify-items: center;
+    padding: 0.5rem var(--gutter) calc(var(--safe-b) + 2.5rem);
+  }
+
+  .auth__card {
+    --bz-r: 8px;
+
+    width: min(100%, 28.5rem);
+  }
+
+  .auth__card .bezel__core {
+    display: grid;
+    gap: 1.4rem;
+    padding: clamp(1.4rem, 1rem + 2vw, 2.25rem);
+  }
+
+  .auth__head {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .auth__head h1 {
+    font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.125rem);
+  }
+
+  .auth__head p {
+    color: var(--c-text-2);
+    font-size: var(--fs-small);
+  }
+
+  .auth__form {
+    display: grid;
+    gap: 1.1rem;
+  }
+
+  .auth__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    font-size: var(--fs-small);
+  }
+
+  .auth__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--c-primary);
+    font-weight: 600;
+  }
+
+  .auth__alt {
+    padding-block-start: 1.25rem;
+    border-block-start: 1px solid var(--c-border);
+    color: var(--c-text-2);
+    font-size: var(--fs-small);
+    text-align: center;
+  }
+
+  .auth__steps > [hidden] {
+    display: none;
+  }
+
+  .form-summary {
+    display: grid;
+    gap: 0.35rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid rgb(155 44 44 / 0.5);
+    border-radius: var(--r-md);
+    background: rgb(155 44 44 / 0.08);
+    color: var(--c-danger);
+    font-size: var(--fs-small);
+  }
+
+  .form-summary:focus-visible {
+    outline-offset: 3px;
+  }
+
+  .form-summary ul {
+    padding-inline-start: 1.1rem;
+    list-style: disc;
+  }
+
+  .org-card {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--c-border-strong);
+    border-radius: var(--r-lg);
+    background: rgb(19 40 74 / 0.05);
+  }
+
+  .org-card strong {
+    display: block;
+    color: var(--c-text);
+  }
+
+  .org-card span {
+    color: var(--c-text-3);
+    font-size: 0.8125rem;
+  }
+
+  @media (width >= 960px) {
+    .auth__shell {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    }
+
+    .auth__brand {
+      padding: calc(var(--safe-t) + 2.5rem) clamp(2rem, 5vw, 5rem) 2.5rem;
+      border-inline-end: 1px solid var(--c-border);
+      background: var(--lp-hundido);
+    }
+
+    .auth__brand-body,
+    .auth__brand-foot {
+      display: grid;
+    }
+
+    .auth__panel {
+      align-content: center;
+      padding-block: 2.5rem;
+    }
+  }
+
+  /* 404 */
+  .nf {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: calc(var(--safe-t) + 2rem) var(--gutter) calc(var(--safe-b) + 2rem);
+    text-align: center;
+    overflow: clip;
+  }
+
+  .nf__inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    justify-items: center;
+    gap: 1.25rem;
+    max-width: 34rem;
+  }
+
+  .nf__code {
+    color: var(--c-primary);
+    font-size: clamp(6rem, 4rem + 14vw, 12rem);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+  }
+
+  /* /alcance */
+  .scope-page {
+    position: relative;
+    padding: calc(var(--safe-t) + 2rem) 0 calc(var(--safe-b) + 4rem);
+  }
+
+  .scope-page__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-block-end: clamp(2rem, 1rem + 4vw, 4rem);
+  }
+
+  .scope-groups {
+    display: grid;
+    gap: 1rem;
+    margin-block-start: 2.5rem;
+  }
+
+  .scope-group {
+    display: grid;
+    gap: 0.9rem;
+    padding: clamp(1.25rem, 1rem + 1vw, 1.9rem);
+    border: 1px solid var(--c-border);
+    border-radius: var(--r-xl);
+    background: var(--c-surface-1);
+  }
+
+  .scope-group header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+  }
+
+  .scope-group h2 {
+    font-size: 1.375rem;
+  }
+
+  .scope-group ul {
+    display: grid;
+    gap: 0.6rem;
+    color: var(--c-text-2);
+    font-size: var(--fs-small);
+  }
+
+  .scope-group li {
+    display: flex;
+    gap: 0.65rem;
+  }
+
+  .scope-group li .i {
+    margin-top: 0.15rem;
+    color: var(--c-primary);
+  }
+
+  @media (width >= 900px) {
+    .scope-groups {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}
