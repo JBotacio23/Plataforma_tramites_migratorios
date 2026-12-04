@@ -1,0 +1,176 @@
+{
+ "medidas": {
+  "bugs": "13",
+  "lines": "59837",
+  "new_coverage": "84.0",
+  "new_security_hotspots": "0",
+  "security_rating": "1.0",
+  "new_duplicated_lines_density": "0.3944",
+  "vulnerabilities": "0",
+  "new_technical_debt": "205",
+  "new_vulnerabilities": "0",
+  "coverage": "84.0",
+  "code_smells": "358",
+  "branch_coverage": "71.3",
+  "new_security_rating": "1.0",
+  "new_lines": "70740",
+  "security_hotspots": "0",
+  "ncloc": "48878",
+  "major_violations": "222",
+  "info_violations": "18",
+  "minor_violations": "55",
+  "duplicated_lines_density": "0.5",
+  "critical_violations": "71",
+  "sqale_index": "3059",
+  "new_reliability_rating": "1.0",
+  "new_code_smells": "24",
+  "security_hotspots_reviewed": "100.0",
+  "new_maintainability_rating": "1.0",
+  "blocker_violations": "5",
+  "new_bugs": "0",
+  "alert_status": "OK",
+  "reliability_rating": "3.0",
+  "sqale_rating": "1.0",
+  "security_review_rating": "1.0",
+  "line_coverage": "89.1"
+ },
+ "gate": {
+  "projectStatus": {
+   "status": "OK",
+   "conditions": [
+    {
+     "status": "OK",
+     "metricKey": "new_reliability_rating",
+     "comparator": "GT",
+     "periodIndex": 1,
+     "errorThreshold": "1",
+     "actualValue": "1"
+    },
+    {
+     "status": "OK",
+     "metricKey": "new_security_rating",
+     "comparator": "GT",
+     "periodIndex": 1,
+     "errorThreshold": "1",
+     "actualValue": "1"
+    },
+    {
+     "status": "OK",
+     "metricKey": "new_maintainability_rating",
+     "comparator": "GT",
+     "periodIndex": 1,
+     "errorThreshold": "1",
+     "actualValue": "1"
+    },
+    {
+     "status": "OK",
+     "metricKey": "new_coverage",
+     "comparator": "LT",
+     "periodIndex": 1,
+     "errorThreshold": "70",
+     "actualValue": "84.0"
+    },
+    {
+     "status": "OK",
+     "metricKey": "new_duplicated_lines_density",
+     "comparator": "GT",
+     "periodIndex": 1,
+     "errorThreshold": "3",
+     "actualValue": "0.3944"
+    },
+    {
+     "status": "OK",
+     "metricKey": "new_blocker_violations",
+     "comparator": "GT",
+     "periodIndex": 1,
+     "errorThreshold": "0",
+     "actualValue": "0"
+    },
+    {
+     "status": "OK",
+     "metricKey": "new_critical_violations",
+     "comparator": "GT",
+     "periodIndex": 1,
+     "errorThreshold": "0",
+     "actualValue": "0"
+    }
+   ],
+   "periods": [
+    {
+     "index": 1,
+     "mode": "PREVIOUS_VERSION",
+     "date": "2026-11-08T04:15:33+0000"
+    }
+   ],
+   "ignoredConditions": false,
+   "period": {
+    "mode": "PREVIOUS_VERSION",
+    "date": "2026-11-08T04:15:33+0000"
+   },
+   "caycStatus": "over-compliant"
+  }
+ },
+ "analisis": [
+  [
+   "2026-12-04T02:11:43+0000",
+   [
+    "1.0.0"
+   ]
+  ],
+  [
+   "2026-12-02T04:42:11+0000",
+   [
+    "Passed"
+   ]
+  ],
+  [
+   "2026-12-02T04:23:04+0000",
+   [
+    "Failed"
+   ]
+  ],
+  [
+   "2026-11-23T01:35:23+0000",
+   [
+    "Passed"
+   ]
+  ],
+  [
+   "2026-11-22T21:21:03+0000",
+   [
+    "Failed"
+   ]
+  ],
+  [
+   "2026-11-17T02:59:32+0000",
+   [
+    "Passed"
+   ]
+  ],
+  [
+   "2026-11-17T02:52:30+0000",
+   [
+    "Failed"
+   ]
+  ],
+  [
+   "2026-11-08T04:15:33+0000",
+   []
+  ]
+ ],
+ "incidencias": {
+  "severities": {
+   "MAJOR": 222,
+   "CRITICAL": 71,
+   "MINOR": 55,
+   "INFO": 18,
+   "BLOCKER": 5
+  },
+  "types": {
+   "CODE_SMELL": 358,
+   "BUG": 13,
+   "VULNERABILITY": 0
+  }
+ },
+ "hotspots_por_revisar": 5
+}

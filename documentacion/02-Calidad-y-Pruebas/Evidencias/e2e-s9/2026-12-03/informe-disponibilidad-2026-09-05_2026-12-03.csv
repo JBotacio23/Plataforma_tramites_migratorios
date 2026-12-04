@@ -1,0 +1,4 @@
+entidad,nombre,consultas,coincide,no_coincide,sin_conexion,desconocido,simuladas,manuales,reales
+CSS,Caja de Seguro Social,0,0,0,0,0,0,0,0
+RP,Registro Público,0,0,0,0,0,0,0,0
+TE,Tribunal Electoral,65,41,11,12,1,64,1,0

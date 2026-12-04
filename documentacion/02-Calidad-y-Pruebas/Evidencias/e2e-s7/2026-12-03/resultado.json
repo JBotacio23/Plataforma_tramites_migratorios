@@ -1,0 +1,24 @@
+{
+  "fecha": "2026-12-03",
+  "base": "http://localhost:8080",
+  "resultados": [
+    {
+      "id": "TC-S6-01",
+      "nombre": "Ficha académica: Coincide, Invalidada y No coincide",
+      "ok": true,
+      "ms": 11571
+    },
+    {
+      "id": "TC-S6-02",
+      "nombre": "Sin conexión nunca es No coincide (D06)",
+      "ok": true,
+      "ms": 6534
+    },
+    {
+      "id": "TC-S6-03",
+      "nombre": "Práctica individual: un solo abogado principal (D05)",
+      "ok": true,
+      "ms": 2030
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "fecha": "2026-12-03",
+  "base": "http://localhost:8080",
+  "resultados": [
+    {
+      "id": "TC-S9-01",
+      "nombre": "Incidente: rechaza datos personales, se contiene y se cierra con medidas",
+      "ok": true,
+      "ms": 3171
+    },
+    {
+      "id": "TC-S9-02",
+      "nombre": "Solicitud de derechos con su plazo en días hábiles",
+      "ok": true,
+      "ms": 12273
+    },
+    {
+      "id": "TC-S9-03",
+      "nombre": "Indicadores con «Sin datos suficientes», SIMULADO aparte y exportación CSV",
+      "ok": true,
+      "ms": 29606
+    }
+  ]
+}

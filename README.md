@@ -81,22 +81,32 @@ restauración y recuperación: Documentos 2 y 7.
 
 ## Documentación
 
-Empiece por [el índice general](documentacion/00-Indice-General.docx).
+Empiece por [`documentacion/LEEME.docx`](documentacion/LEEME.docx) y por [el índice general](documentacion/01-Documentacion-del-Software/00-Indice-General.docx).
+
+### 1. Documentación del software (`documentacion/01-Documentacion-del-Software/`)
 
 | Documento | Archivo |
 |---|---|
-| Manual de usuario | `documentacion/01-Manual-de-Usuario.docx` |
-| Instalación y configuración | `documentacion/02-Manual-de-Instalacion-y-Configuracion.docx` |
-| Arquitectura | `documentacion/03-Documento-de-Arquitectura.docx` |
-| API e interfaces | `documentacion/04-Especificacion-de-API-e-Interfaces.docx` |
-| Modelo de datos | `documentacion/05-Modelo-de-Datos.docx` |
-| Plan de pruebas y resultados | `documentacion/06-Plan-de-Pruebas-y-Resultados.docx` |
-| Despliegue y recuperación | `documentacion/07-Guia-de-Despliegue-y-Recuperacion-DR.docx` |
-| Dependencias y licencias | `documentacion/08-Inventario-de-Dependencias-y-Licencias-SBOM.docx` |
-| Credenciales y accesos (sin secretos) | `documentacion/09-Matriz-de-Credenciales-y-Accesos.docx` |
-| Requisitos (SRS/SDD) | `documentacion/10-Documento-de-Requisitos-SRS-SDD.docx` |
-| Acta de entrega y recepción | `documentacion/11-Acta-de-Entrega-Recepcion.docx` |
-| Anexos y evidencias | `documentacion/Anexos/`, `documentacion/Evidencias/` |
+| Manual de usuario | `01-Manual-de-Usuario.docx` |
+| Instalación y configuración | `02-Manual-de-Instalacion-y-Configuracion.docx` |
+| Arquitectura | `03-Documento-de-Arquitectura.docx` |
+| API e interfaces | `04-Especificacion-de-API-e-Interfaces.docx` |
+| Modelo de datos | `05-Modelo-de-Datos.docx` |
+| Plan de pruebas y resultados | `06-Plan-de-Pruebas-y-Resultados.docx` |
+| Despliegue y recuperación | `07-Guia-de-Despliegue-y-Recuperacion-DR.docx` |
+| Dependencias y licencias | `08-Inventario-de-Dependencias-y-Licencias-SBOM.docx` |
+| Credenciales y accesos (sin secretos) | `09-Matriz-de-Credenciales-y-Accesos.docx` |
+| Requisitos (SRS/SDD) | `10-Documento-de-Requisitos-SRS-SDD.docx` |
+| Acta de entrega y recepción | `11-Acta-de-Entrega-Recepcion.docx` |
+| Anexos A a G y contrato OpenAPI | `Anexos/` |
+
+### 2. Calidad y pruebas (`documentacion/02-Calidad-y-Pruebas/`)
+
+| Documento | Archivo |
+|---|---|
+| Reporte ejecutivo de pruebas y evaluación ISO/IEC 25010 | `01-Reporte-Ejecutivo-de-Pruebas.docx` |
+| Informe de SonarQube (métricas, 13 bugs y deuda técnica) | `02-Informe-SonarQube.docx` |
+| Evidencias por fecha: E2E, pantallas pequeñas, Lighthouse y SonarQube | `Evidencias/` |
 
 ## Seguridad
 

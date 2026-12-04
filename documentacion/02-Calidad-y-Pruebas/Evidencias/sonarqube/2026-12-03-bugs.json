@@ -1,0 +1,122 @@
+{
+ "total": 13,
+ "bugs": [
+  {
+   "severity": "MAJOR",
+   "rule": "javascript:S3923",
+   "line": 130,
+   "effort": "15min",
+   "message": "This conditional operation returns the same value whether the condition is \"true\" or \"false\".",
+   "creationDate": "2026-11-08T04:15:33+0000",
+   "archivo": "portal-tramites:frontend/src/js/portal/pestanas/formulario.js"
+  },
+  {
+   "severity": "MAJOR",
+   "rule": "javascript:S3923",
+   "line": 102,
+   "effort": "15min",
+   "message": "This conditional operation returns the same value whether the condition is \"true\" or \"false\".",
+   "creationDate": "2026-11-08T04:15:33+0000",
+   "archivo": "portal-tramites:frontend/src/js/portal/pestanas/poderes.js"
+  },
+  {
+   "severity": "MAJOR",
+   "rule": "java:S6218",
+   "line": 64,
+   "effort": "5min",
+   "message": "Override equals, hashCode and toString to consider array's content in the method",
+   "creationDate": "2026-11-08T04:15:33+0000",
+   "archivo": "portal-tramites:src/main/java/pa/tramites/portal/comun/IdempotenciaService.java"
+  },
+  {
+   "severity": "MAJOR",
+   "rule": "java:S2201",
+   "line": 63,
+   "effort": "10min",
+   "message": "The return value of \"orElseThrow\" must be used.",
+   "creationDate": "2026-11-08T04:15:33+0000",
+   "archivo": "portal-tramites:src/main/java/pa/tramites/portal/documentos/app/DescargaService.java"
+  },
+  {
+   "severity": "MAJOR",
+   "rule": "java:S2201",
+   "line": 275,
+   "effort": "10min",
+   "message": "The return value of \"orElseThrow\" must be used.",
+   "creationDate": "2026-11-08T04:15:33+0000",
+   "archivo": "portal-tramites:src/main/java/pa/tramites/portal/documentos/app/DocumentoService.java"
+  },
+  {
+   "severity": "MAJOR",
+   "rule": "java:S6218",
+   "line": 60,
+   "effort": "5min",
+   "message": "Override equals, hashCode and toString to consider array's content in the method",
+   "creationDate": "2026-11-08T04:15:33+0000",
+   "archivo": "portal-tramites:src/main/java/pa/tramites/portal/documentos/app/PaqueteService.java"
+  },
+  {
+   "severity": "MAJOR",
+   "rule": "java:S2259",
+   "line": 181,
+   "effort": "10min",
+   "message": "A \"NullPointerException\" could be thrown; \"getProperty()\" can return null.",
+   "creationDate": "2026-11-08T04:15:33+0000",
+   "archivo": "portal-tramites:src/main/java/pa/tramites/portal/integraciones/app/IntegracionService.java"
+  },
+  {
+   "severity": "MAJOR",
+   "rule": "java:S6218",
+   "line": 25,
+   "effort": "5min",
+   "message": "Override equals, hashCode and toString to consider array's content in the method",
+   "creationDate": "2026-11-08T04:15:33+0000",
+   "archivo": "portal-tramites:src/main/java/pa/tramites/portal/revision/app/RevisionRepositorio.java"
+  },
+  {
+   "severity": "MAJOR",
+   "rule": "java:S6218",
+   "line": 24,
+   "effort": "5min",
+   "message": "Override equals, hashCode and toString to consider array's content in the method",
+   "creationDate": "2026-11-08T04:15:33+0000",
+   "archivo": "portal-tramites:src/main/java/pa/tramites/portal/verificaciones/app/VerificacionRepositorio.java"
+  },
+  {
+   "severity": "MAJOR",
+   "rule": "java:S6218",
+   "line": 32,
+   "effort": "5min",
+   "message": "Override equals, hashCode and toString to consider array's content in the method",
+   "creationDate": "2026-11-08T04:15:33+0000",
+   "archivo": "portal-tramites:src/main/java/pa/tramites/portal/verificaciones/app/VerificacionRepositorio.java"
+  },
+  {
+   "severity": "MAJOR",
+   "rule": "java:S2259",
+   "line": 200,
+   "effort": "10min",
+   "message": "A \"NullPointerException\" could be thrown; \"estado\" is nullable here.",
+   "creationDate": "2026-11-08T04:15:33+0000",
+   "archivo": "portal-tramites:src/main/java/pa/tramites/portal/verificaciones/app/VerificacionService.java"
+  },
+  {
+   "severity": "MAJOR",
+   "rule": "java:S6218",
+   "line": 67,
+   "effort": "5min",
+   "message": "Override equals, hashCode and toString to consider array's content in the method",
+   "creationDate": "2026-11-08T04:15:33+0000",
+   "archivo": "portal-tramites:src/main/java/pa/tramites/portal/verificaciones/app/VerificacionTx.java"
+  },
+  {
+   "severity": "MAJOR",
+   "rule": "java:S6218",
+   "line": 241,
+   "effort": "5min",
+   "message": "Override equals, hashCode and toString to consider array's content in the method",
+   "creationDate": "2026-11-08T04:15:33+0000",
+   "archivo": "portal-tramites:src/main/java/pa/tramites/portal/verificaciones/app/VerificacionTx.java"
+  }
+ ]
+}
