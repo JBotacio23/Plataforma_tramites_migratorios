@@ -5,10 +5,12 @@ import { nodos } from '../core/html.js';
 import { aplicarMovimiento, fijarReduccion, movimientoReducido } from '../motion/movimiento.js';
 import { iniciarReveal } from '../motion/reveal.js';
 import { iniciarFlujo } from './flow.js';
+import { iniciarSpeedInsights } from '../core/speed-insights.js';
 
 document.documentElement.classList.add('js');
 document.documentElement.dataset.js = 'listo';
 aplicarMovimiento();
+iniciarSpeedInsights();
 
 /* ---------- Cabecera: se oculta al bajar, aparece al subir (A19) + progreso de scroll ---------- */
 function actualizarCabecera(cab, barra, estado) {
