@@ -6,11 +6,13 @@ import { aplicarMovimiento } from '../motion/movimiento.js';
 import { crearRouter } from './router.js';
 import { montarShell } from './shell.js';
 import { iniciarTema } from './tema.js';
+import { iniciarSpeedInsights } from '../core/speed-insights.js';
 
 document.documentElement.classList.add('js');
 document.documentElement.dataset.js = 'listo';
 aplicarMovimiento();
 iniciarTema();
+iniciarSpeedInsights();
 
 function quitarCargador() {
   const cargador = document.getElementById('cargando');

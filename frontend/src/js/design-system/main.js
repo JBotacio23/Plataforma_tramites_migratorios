@@ -11,9 +11,11 @@ import { toast } from '../components/toast.js';
 import { h, montar } from '../core/html.js';
 import { icono } from '../core/iconos.js';
 import { aplicarMovimiento, fijarReduccion, movimientoReducido } from '../motion/movimiento.js';
+import { iniciarSpeedInsights } from '../core/speed-insights.js';
 
 document.documentElement.classList.add('js');
 aplicarMovimiento();
+iniciarSpeedInsights();
 
 const TOKENS = [
   ['--c-bg', 'Papel'],

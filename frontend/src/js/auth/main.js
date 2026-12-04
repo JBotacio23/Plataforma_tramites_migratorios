@@ -13,10 +13,12 @@ import { icono } from '../core/iconos.js';
 import { destinoSeguro, tokenDeEnlace } from '../core/navegacion.js';
 import { ROLES } from '../core/sesion.js';
 import { aplicarMovimiento } from '../motion/movimiento.js';
+import { iniciarSpeedInsights } from '../core/speed-insights.js';
 
 document.documentElement.classList.add('js');
 document.documentElement.dataset.js = 'listo';
 aplicarMovimiento();
+iniciarSpeedInsights();
 
 iniciarMostrarClave();
 
